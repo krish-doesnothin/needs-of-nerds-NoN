@@ -1,0 +1,27 @@
+{% extends "base_app.html" %}
+{% block title %}Achievements — Needs Of Nerds{% endblock %}
+{% block page_title %}Achievements{% endblock %}
+{% block page_sub %}{{ earned_count }} of {{ total }} badges unlocked.{% endblock %}
+
+{% block content %}
+<div class="card" style="margin-bottom: 18px;">
+  <div class="flex-between">
+    <div><span class="eyebrow">Badge collection</span><h2 style="margin: 0;">Milestones from real activity</h2></div>
+    <span class="pill cyan">{{ earned_count }}/{{ total }}</span>
+  </div>
+  <div class="bar lg mt-2"><span style="width: {% widthratio earned_count total 100 %}%"></span></div>
+</div>
+
+<div class="badge-grid">
+  {% for row in rows %}
+  <div class="badge {% if row.earned %}earned{% endif %}">
+    <span class="icon">{{ row.achievement.icon }}</span>
+    <strong>{{ row.achievement.name }}</strong>
+    <small>{{ row.achievement.description }}</small>
+    <div class="mt-1"><span class="tag {% if row.earned %}green{% else %}muted{% endif %}">{% if row.earned %}+{{ row.achievement.xp_reward }} XP{% else %}{{ row.achievement.get_metric_display }} {{ row.achievement.threshold }}{% endif %}</span></div>
+  </div>
+  {% empty %}
+  <p class="muted">Achievements are being configured.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "base_app.html" %}
+{% block title %}{{ project.title }} — Needs Of Nerds{% endblock %}
+{% block page_title %}{{ project.title }}{% endblock %}
+{% block page_sub %}{{ project.level_label }} project · {{ project.estimated_hours }}h estimated{% endblock %}
+
+{% block content %}
+<div class="grid side">
+  <div>
+    <article class="card">
+      <div class="flex-between">
+        <div class="flex">
+          <span class="tag {% if project.level == 'beginner' %}basic{% elif project.level == 'intermediate' %}intermediate{% else %}advanced{% endif %}">{{ project.level_label }}</span>
+          <span class="tag muted">{{ project.technologies }}</span>
+        </div>
+        {% if progress.completed %}<span class="tag green">Completed ✓</span>{% endif %}
+      </div>
+      <div class="mt-2" style="color: #C7CEEA;">{{ project.description|linebreaks }}</div>
+      <div class="grid two">
+        <div>
+          <h3>Learning objectives</h3>
+          <ul class="small" style="color: #C2C9E6; padding-left: 18px;">{% for item in project.objectives %}<li>{{ item }}</li>{% endfor %}</ul>
+        </div>
+        <div>
+          <h3>Required concepts</h3>
+          <div class="btn-row">{% for concept in project.concepts %}<span class="tag cyan">{{ concept }}</span>{% endfor %}</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card mt-2">
+      <h2>Step-by-step instructions</h2>
+      <div class="list">
+        {% for step in project.steps %}
+        <div class="list-row" style="align-items: flex-start;">
+          <span class="dot">{{ forloop.counter }}</span>
+          <div class="grow"><small style="color: #C7CEEA; font-size: .86rem;">{{ step }}</small></div>
+        </div>
+        {% endfor %}
+      </div>
+    </article>
+
+    {% if project.code_example %}
+    <article class="card mt-2">
+      <h2>Source code example</h2>
+      <pre class="code">{{ project.code_example }}</pre>
+      {% if project.expected_output %}
+      <h3>Expected output</h3>
+      <div class="output-block">{{ project.expected_output }}</div>
+      {% endif %}
+    </article>
+    {% endif %}
+  </div>
+
+  <aside style="display: flex; flex-direction: column; gap: 16px;">
+    <article class="card">
+      <h3>Completion tracking</h3>
+      {% if progress.completed %}
+      <p class="small muted">Marked complete on {{ progress.completed_at|date:"M j, Y" }}.</p>
+      <span class="tag green">+120 XP awarded</span>
+      {% else %}
+      <p class="small muted">Finish building the project, then mark it complete to earn 120 XP. This is stored per account.</p>
+      <form method="post" action="{% url 'projects:detail' project.slug %}">
+        {% csrf_token %}
+        <button class="btn btn-primary btn-block" type="submit">Mark as complete →</button>
+      </form>
+      {% endif %}
+    </article>
+    {% if project.language %}
+    <article class="card flat">
+      <h3>Related course</h3>
+      <p class="small muted">This project uses {{ project.language.name }}. The chapters behind it are here.</p>
+      <a class="btn btn-ghost btn-block btn-sm" href="{% url 'courses:detail' project.language.slug %}">{{ project.language.name }} course →</a>
+      <a class="btn btn-ghost btn-block btn-sm mt-1" href="{% url 'playgrounds:detail' project.language.slug %}">Open playground</a>
+    </article>
+    {% endif %}
+    <article class="card flat">
+      <h3>More projects</h3>
+      <a class="btn btn-ghost btn-block btn-sm" href="{% url 'projects:list' %}">Project library →</a>
+    </article>
+  </aside>
+</div>
+{% endblock %}

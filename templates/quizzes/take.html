@@ -1,0 +1,67 @@
+{% extends "base_app.html" %}
+{% block title %}{{ chapter.title }} quiz — Needs Of Nerds{% endblock %}
+{% block page_title %}{{ language.name }} Quiz — Chapter {{ chapter.order }}{% endblock %}
+{% block page_sub %}{{ chapter.title }} · {{ questions|length }} questions · pass mark {{ pass_percent }}%{% endblock %}
+
+{% block content %}
+<form method="post" action="{% url 'quizzes:take' chapter.id %}">
+  {% csrf_token %}
+  <div class="grid side">
+    <div>
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="flex-between">
+          <div>
+            <span class="eyebrow">Chapter quiz</span>
+            <h2 style="margin: 0;">{{ chapter.title }}</h2>
+          </div>
+          <span class="pill cyan">{{ questions|length }} questions</span>
+        </div>
+        <p class="small muted mt-1" style="margin-bottom: 0;">Passing marks the chapter complete, awards XP and unlocks the next chapter. You can retry if you score below {{ pass_percent }}%.</p>
+      </div>
+
+      {% for question in questions %}
+      <fieldset class="quiz-question">
+        <legend class="small muted" style="padding: 0 6px;">Question {{ forloop.counter }} of {{ questions|length }} · {{ question.get_kind_display }}</legend>
+        <h3>{{ question.prompt }}</h3>
+        {% if question.code %}<pre class="code">{{ question.code }}</pre>{% endif %}
+        {% for choice in question.choices %}
+        <label class="option">
+          <input type="radio" name="q{{ question.id }}" value="{{ forloop.counter0 }}" required>
+          <span>{{ choice }}</span>
+        </label>
+        {% endfor %}
+      </fieldset>
+      {% endfor %}
+
+      <div class="card flex-between">
+        <a class="btn btn-ghost" href="{% url 'courses:chapter' language.slug chapter.slug %}">← Back to chapter</a>
+        <button class="btn btn-primary" type="submit">Submit answers →</button>
+      </div>
+    </div>
+
+    <aside style="display: flex; flex-direction: column; gap: 16px;">
+      <article class="card">
+        <h3>Quiz rules</h3>
+        <ul class="small" style="color: #C2C9E6; padding-left: 18px; margin: 0;">
+          <li>Minimum pass: {{ pass_percent }}%.</li>
+          <li>Below {{ pass_percent }}%: retry with full explanations.</li>
+          <li>At or above {{ pass_percent }}%: chapter unlocked.</li>
+          <li>100% earns a bonus XP award.</li>
+          <li>All grading happens on the server.</li>
+        </ul>
+        {% if best %}
+        <div class="callout cyan mt-2" style="margin-bottom: 0;">
+          <h4>Your best attempt</h4>
+          {{ best.percent }}% · {{ best.score }}/{{ best.total }} correct
+        </div>
+        {% endif %}
+      </article>
+      <article class="card flat">
+        <h3>Before you submit</h3>
+        <p class="small muted">If you are unsure, re-read the explanation, definitions and code example for this chapter.</p>
+        <a class="btn btn-ghost btn-sm btn-block" href="{% url 'courses:chapter' language.slug chapter.slug %}">Review chapter</a>
+      </article>
+    </aside>
+  </div>
+</form>
+{% endblock %}

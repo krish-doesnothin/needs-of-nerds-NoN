@@ -1,0 +1,55 @@
+{% extends "base_app.html" %}
+{% block title %}Leaderboard — Needs Of Nerds{% endblock %}
+{% block page_title %}Leaderboard{% endblock %}
+{% block page_sub %}XP earned from real milestones only — repeats do not count.{% endblock %}
+
+{% block content %}
+<div class="grid two">
+  <article class="card">
+    <div class="card-title"><h2>This week</h2><span class="pill xp">{{ my_weekly }} XP earned</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Nerd</th><th>Level</th><th>XP</th></tr></thead>
+        <tbody>
+          {% for row in weekly %}
+          <tr>
+            <td><strong>{{ row.rank }}</strong></td>
+            <td><span class="flex"><span class="avatar" style="width: 30px; height: 30px; flex-basis: 30px; font-size: .7rem;">{{ row.initials }}</span> {{ row.name }}</span></td>
+            <td class="small muted">{{ row.level }}</td>
+            <td><span class="tag cyan">{{ row.points }} XP</span></td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="4" class="muted">No XP earned this week yet. Be the first.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card-title"><h2>This month</h2><span class="pill">{{ my_monthly }} XP earned</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Nerd</th><th>Level</th><th>XP</th></tr></thead>
+        <tbody>
+          {% for row in monthly %}
+          <tr>
+            <td><strong>{{ row.rank }}</strong></td>
+            <td><span class="flex"><span class="avatar" style="width: 30px; height: 30px; flex-basis: 30px; font-size: .7rem;">{{ row.initials }}</span> {{ row.name }}</span></td>
+            <td class="small muted">{{ row.level }}</td>
+            <td><span class="tag cyan">{{ row.points }} XP</span></td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="4" class="muted">No XP earned this month yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</div>
+
+<div class="callout cyan mt-3">
+  <h4>How ranking works</h4>
+  Only XP events inside the period count. Chapter completion, quiz passes, perfect scores, practice submissions and projects each award XP once, so retaking a quiz cannot inflate your position.
+</div>
+{% endblock %}

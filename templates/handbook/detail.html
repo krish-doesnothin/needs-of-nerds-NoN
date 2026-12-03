@@ -1,0 +1,46 @@
+{% extends "base_app.html" %}
+{% block title %}{{ entry.title }} — Handbook — Needs Of Nerds{% endblock %}
+{% block page_title %}{{ entry.title }}{% endblock %}
+{% block page_sub %}{{ entry.category_label }}{% if entry.language %} · {{ entry.language.name }}{% endif %}{% endblock %}
+
+{% block content %}
+<div class="grid side">
+  <article class="card">
+    {% if entry.summary %}<p style="color: #C7CEEA; font-size: 1rem;">{{ entry.summary }}</p>{% endif %}
+    <div style="color: #C7CEEA;">{{ entry.content|linebreaks }}</div>
+    {% if entry.code %}
+    <div class="code-head"><span>{{ entry.language.name|default:"Example" }}</span><span>reference</span></div>
+    <pre class="code">{{ entry.code }}</pre>
+    {% endif %}
+
+    <div class="divider"></div>
+    <form class="inline-form" method="post" action="{% url 'handbook:bookmark' entry.pk %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{% url 'handbook:detail' entry.pk %}">
+      <button class="btn {% if saved %}btn-ghost{% else %}btn-primary{% endif %} btn-sm" type="submit">{% if saved %}★ Remove bookmark{% else %}☆ Bookmark this reference{% endif %}</button>
+      <a class="btn btn-ghost btn-sm" href="{% url 'handbook:index' %}">Back to handbook</a>
+    </form>
+  </article>
+
+  <aside style="display: flex; flex-direction: column; gap: 16px;">
+    <article class="card flat">
+      <h3>Related references</h3>
+      <div class="list">
+        {% for item in related %}
+        <a class="nav-course" href="{% url 'handbook:detail' item.pk %}"><span>{{ item.title }}</span></a>
+        {% empty %}
+        <p class="small muted" style="margin: 0;">No related entries.</p>
+        {% endfor %}
+      </div>
+    </article>
+    <article class="card flat">
+      <h3>Keep building</h3>
+      <p class="small muted">Apply this reference in the playground or the matching course.</p>
+      {% if entry.language %}
+      <a class="btn btn-ghost btn-block btn-sm" href="{% url 'courses:detail' entry.language.slug %}">{{ entry.language.name }} course →</a>
+      <a class="btn btn-ghost btn-block btn-sm mt-1" href="{% url 'playgrounds:detail' entry.language.slug %}">Playground →</a>
+      {% endif %}
+    </article>
+  </aside>
+</div>
+{% endblock %}
