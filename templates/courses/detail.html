@@ -31,10 +31,7 @@
         {% elif progress.total and progress.done == progress.total %}
           <span class="pill cyan">Course complete — every chapter passed ✓</span>
         {% endif %}
-        <a class="btn btn-ghost" href="{% url 'playgrounds:detail' language.slug %}">{{ language.name }} Playground</a>
-        {% if request.user.is_authenticated %}
-        <a class="btn btn-ghost" href="{% url 'practice:submissions' %}">My submissions</a>
-        {% endif %}
+
       </div>
     </article>
 
@@ -52,7 +49,7 @@
             <div class="grow">
               <strong>{{ state.chapter.title }}</strong>
               <small>
-                {{ state.chapter.minutes }} min read · {{ state.chapter.problems.count }} practice tasks{% if state.best %} · best quiz {{ state.best.percent }}%{% endif %}
+                {{ state.chapter.minutes }} min read{% if state.best %} · best quiz {{ state.best.percent }}%{% endif %}
               </small>
             </div>
             {% if state.completed %}

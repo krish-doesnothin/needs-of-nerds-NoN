@@ -155,7 +155,6 @@ code, pre, .mono { font-family: "JetBrains Mono", "Fira Code", Consolas, "Courie
   white-space: nowrap;
 }
 .pill.xp { background: rgba(118, 46, 255, 0.16); border-color: rgba(155, 92, 255, 0.4); }
-.pill.streak { background: rgba(255, 198, 92, 0.12); border-color: rgba(255, 198, 92, 0.35); color: #FFD98F; }
 .pill.cyan { background: rgba(54, 217, 255, 0.1); border-color: rgba(54, 217, 255, 0.35); color: #A8EEFF; }
 
 .content { padding: clamp(20px, 3.4vw, 38px) clamp(18px, 4vw, 42px) 64px; }

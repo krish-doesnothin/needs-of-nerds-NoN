@@ -20,7 +20,7 @@
           <span class="tag cyan">XP awarded</span>
           {% if attempt.percent == 100 %}<span class="tag">Perfect score bonus</span>{% endif %}
         </div>
-        <p class="small muted mt-2" style="margin-bottom: 0;">The next chapter is unlocked. Keep the streak going.</p>
+        <p class="small muted mt-2" style="margin-bottom: 0;">The next chapter is unlocked. Keep going.</p>
       {% else %}
         <p class="small muted">You need 60% to unlock the next chapter. Read the explanations below, revise the chapter, then retry.</p>
       {% endif %}
@@ -75,11 +75,6 @@
       <p class="small muted mt-2" style="margin-bottom: 0;">Submitted {{ attempt.created_at|date:"M j, Y · H:i" }} · attempt stored in your history.</p>
     </article>
 
-    <article class="card flat">
-      <h3>Practice this chapter</h3>
-      <p class="small muted">{{ attempt.chapter.problems.count }} programming tasks are attached to this chapter.</p>
-      <a class="btn btn-ghost btn-block btn-sm" href="{% url 'courses:chapter' attempt.chapter.language.slug attempt.chapter.slug %}#practice">Open tasks →</a>
-    </article>
   </aside>
 </div>
 {% endblock %}

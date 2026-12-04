@@ -51,10 +51,9 @@
     </article>
     <article class="card flat">
       <h3>Keep building</h3>
-      <p class="small muted">Apply this handbook in the playground or the matching course.</p>
+      <p class="small muted">Apply this handbook in the matching course.</p>
       {% if entry.language %}
       <a class="btn btn-ghost btn-block btn-sm" href="{% url 'courses:detail' entry.language.slug %}">{{ entry.language.name }} course →</a>
-      <a class="btn btn-ghost btn-block btn-sm mt-1" href="{% url 'playgrounds:detail' entry.language.slug %}">Playground →</a>
       {% endif %}
     </article>
   </aside>

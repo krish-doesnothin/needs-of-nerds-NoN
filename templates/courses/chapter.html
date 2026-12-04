@@ -70,35 +70,6 @@
       {% endif %}
     </article>
 
-    <article class="card mt-2">
-      <div class="flex-between">
-        <div>
-          <span class="eyebrow">Programming question bank</span>
-          <h2 style="margin: 0;">Practice after this chapter</h2>
-        </div>
-        <span class="tag muted">{{ problems|length }} tasks</span>
-      </div>
-      <p class="small muted mt-1">Write your program in the editor on each task page. Solutions are stored in your account.</p>
-
-      {% for level_key, level_label in difficulty_levels %}
-        <div class="section-heading" style="margin-top: 18px;"><h2 style="font-size: .92rem;">{{ level_label }}</h2><span class="line"></span></div>
-        <div class="list">
-          {% for problem in problems %}
-            {% if problem.difficulty == level_key %}
-            <div class="list-row">
-              <span class="dot">{{ forloop.counter }}</span>
-              <div class="grow">
-                <strong>{{ problem.title }}</strong>
-                <small>{{ problem.concepts }}{% if problem.id in submissions %} · submitted ✓{% endif %}</small>
-              </div>
-              <a class="btn btn-ghost btn-sm" href="{% url 'practice:problem' problem.id %}">{% if problem.id in submissions %}Review{% else %}Solve{% endif %} →</a>
-            </div>
-            {% endif %}
-          {% endfor %}
-        </div>
-      {% endfor %}
-    </article>
-
     <div class="card mt-2 flex-between">
       <div>
         {% if previous_chapter %}
@@ -147,12 +118,6 @@
         </a>
         {% endfor %}
       </div>
-    </article>
-
-    <article class="card flat">
-      <h3>Playground</h3>
-      <p class="small muted">Experiment with {{ language.name }} syntax in the dedicated editor. Code you save stays attached to your account.</p>
-      <a class="btn btn-ghost btn-block btn-sm" href="{% url 'playgrounds:detail' language.slug %}">Open {{ language.name }} playground →</a>
     </article>
   </aside>
 </div>

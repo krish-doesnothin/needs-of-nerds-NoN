@@ -1,7 +1,6 @@
-"""All XP, streak and achievement logic lives here: the server stays authoritative."""
+"""All XP and achievement logic lives here: the server stays authoritative."""
 from django.db import transaction
 from django.db.models import F
-from django.utils import timezone
 
 from accounts.models import Profile
 
@@ -13,18 +12,6 @@ XP = {
     "project": 120,
     "challenge": 30,
 }
-
-
-def touch_streak(profile):
-    today = timezone.localdate()
-    if profile.last_active == today:
-        return
-    if profile.last_active == today - timezone.timedelta(days=1):
-        profile.streak += 1
-    else:
-        profile.streak = 1
-    profile.last_active = today
-    profile.save(update_fields=["streak", "last_active"])
 
 
 @transaction.atomic
@@ -41,7 +28,6 @@ def award_xp(user, key, kind, amount=None, note=""):
     if created:
         Profile.objects.filter(pk=profile.pk).update(xp=F("xp") + amount)
         profile.refresh_from_db()
-    touch_streak(profile)
     evaluate_achievements(user, profile)
     return created
 
@@ -62,7 +48,6 @@ def evaluate_achievements(user, profile=None):
         "submissions": Submission.objects.filter(user=user).count(),
         "projects": ProjectProgress.objects.filter(user=user, completed=True).count(),
         "xp": profile.xp,
-        "streak": profile.streak,
     }
     finished = 0
     for enrollment in Enrollment.objects.filter(user=user).select_related("language"):

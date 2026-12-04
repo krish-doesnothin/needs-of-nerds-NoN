@@ -1,7 +1,5 @@
 from accounts.models import get_profile
 from courses.models import Language
-from gamification.models import UserAchievement
-from practice.services import daily_challenge
 
 
 def platform(request):
@@ -16,6 +14,4 @@ def platform(request):
         context["sidebar_courses"] = Language.objects.filter(
             enrollments__user=request.user
         ).select_related("category")[:6]
-        context["badge_count"] = UserAchievement.objects.filter(user=request.user).count()
-        context["challenge"] = daily_challenge(request.user)
     return context

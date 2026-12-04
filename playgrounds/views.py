@@ -4,7 +4,6 @@ from django.shortcuts import get_object_or_404, redirect, render
 
 from courses.models import Language
 from courses.progress import ensure_enrollment
-from gamification.service import touch_streak
 from playgrounds.models import CodeSnippet, Playground
 from accounts.models import get_profile
 
@@ -39,7 +38,6 @@ def playground(request, slug):
                 title=title or f"{language.name} snippet",
             )
             code = submitted
-            touch_streak(get_profile(request.user))
             if action == "preview":
                 preview = submitted
                 messages.info(request, "Saved. Render the markup below to check the layout.")

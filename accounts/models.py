@@ -74,12 +74,6 @@ class Profile(models.Model):
     def level(self):
         return self.level_info()
 
-    @property
-    def streak_alive(self):
-        if not self.last_active:
-            return False
-        return self.last_active >= timezone.localdate() - timezone.timedelta(days=1)
-
 
 def get_profile(user):
     profile, _ = Profile.objects.get_or_create(user=user)

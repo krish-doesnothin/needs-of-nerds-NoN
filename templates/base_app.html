@@ -24,15 +24,11 @@
       <span class="nav-label">Learn</span>
       <a class="nav-link {% if current == 'dashboard:home' %}active{% endif %}" href="{% url 'dashboard:home' %}"><i>▦</i> Dashboard</a>
       <a class="nav-link {% if current == 'courses:list' or current == 'courses:detail' or current == 'courses:chapter' %}active{% endif %}" href="{% url 'courses:list' %}"><i>▤</i> Courses</a>
-      <a class="nav-link {% if current == 'practice:submissions' or current == 'practice:problem' %}active{% endif %}" href="{% url 'practice:submissions' %}"><i>⌘</i> My Practice</a>
-      <a class="nav-link {% if current == 'projects:list' or current == 'projects:detail' %}active{% endif %}" href="{% url 'projects:list' %}"><i>◈</i> Projects</a>
       <a class="nav-link {% if current == 'handbook:index' or current == 'handbook:detail' %}active{% endif %}" href="{% url 'handbook:index' %}"><i>❐</i> Handbook</a>
     </nav>
 
     <nav class="nav-group">
       <span class="nav-label">Progress</span>
-      <a class="nav-link {% if current == 'gamification:leaderboard' %}active{% endif %}" href="{% url 'gamification:leaderboard' %}"><i>★</i> Leaderboard</a>
-      <a class="nav-link {% if current == 'gamification:achievements' %}active{% endif %}" href="{% url 'gamification:achievements' %}"><i>✦</i> Achievements</a>
       <a class="nav-link {% if current == 'accounts:profile' %}active{% endif %}" href="{% url 'accounts:profile' %}"><i>⚙</i> Profile</a>
       {% if request.user.is_staff %}
       <a class="nav-link {% if current == 'dashboard:manage' %}active{% endif %}" href="{% url 'dashboard:manage' %}"><i>◱</i> Admin panel</a>
@@ -63,11 +59,7 @@
     <nav class="mobile-nav">
       <a class="{% if current == 'dashboard:home' %}active{% endif %}" href="{% url 'dashboard:home' %}">Dashboard</a>
       <a class="{% if current == 'courses:list' %}active{% endif %}" href="{% url 'courses:list' %}">Courses</a>
-      <a class="{% if current == 'practice:submissions' %}active{% endif %}" href="{% url 'practice:submissions' %}">Practice</a>
-      <a class="{% if current == 'projects:list' %}active{% endif %}" href="{% url 'projects:list' %}">Projects</a>
       <a class="{% if current == 'handbook:index' %}active{% endif %}" href="{% url 'handbook:index' %}">Handbook</a>
-      <a class="{% if current == 'gamification:leaderboard' %}active{% endif %}" href="{% url 'gamification:leaderboard' %}">Leaderboard</a>
-      <a class="{% if current == 'gamification:achievements' %}active{% endif %}" href="{% url 'gamification:achievements' %}">Badges</a>
       <a class="{% if current == 'accounts:profile' %}active{% endif %}" href="{% url 'accounts:profile' %}">Profile</a>
       {% if request.user.is_staff %}<a href="{% url 'dashboard:manage' %}">Admin</a>{% endif %}
     </nav>
@@ -79,7 +71,6 @@
       </div>
       <div class="topbar-right">
         {% if profile %}
-        <span class="pill streak">🔥 {{ profile.streak }} day streak</span>
         <span class="pill xp">◈ {{ profile.xp }} XP</span>
         {% endif %}
         {% block topbar_actions %}{% endblock %}

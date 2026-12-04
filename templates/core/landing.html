@@ -13,9 +13,7 @@
     <div class="landing-links">
       <a href="#languages">Languages</a>
       <a href="#journey">Journey</a>
-      <a href="#projects">Projects</a>
       <a href="#why">Why us</a>
-      <a href="#achievements">Achievements</a>
     </div>
     <div class="landing-actions">
       {% if request.user.is_authenticated %}
@@ -33,13 +31,12 @@
       <h1>Your Coding<br>Journey <span class="accent">Starts Here.</span></h1>
       <p class="hero-lead">
         Master programming from your very first line of code to advanced, professional work.
-        Structured lessons, chapter quizzes, real practice tasks and portfolio projects — all in
+        Structured lessons, chapter quizzes and a PDF handbook for every section — all in
         one focused platform.
       </p>
       <div class="hero-points">
         <span>{{ stats.languages }} full courses</span>
         <span>{{ stats.chapters }} chapters</span>
-        <span>{{ stats.problems }} practice tasks</span>
       </div>
       <div class="hero-cta">
         {% if request.user.is_authenticated %}
@@ -88,8 +85,6 @@
   <section class="stats-strip" aria-label="Platform statistics">
     <div class="stat"><i>▤</i><div><strong>{{ stats.languages }}</strong><span>Courses &amp; languages</span></div></div>
     <div class="stat"><i>◈</i><div><strong>{{ stats.chapters }}</strong><span>Structured chapters</span></div></div>
-    <div class="stat"><i>⌘</i><div><strong>{{ stats.problems }}</strong><span>Practice problems</span></div></div>
-    <div class="stat"><i>★</i><div><strong>{{ stats.projects }}</strong><span>Guided projects</span></div></div>
   </section>
 
   <section class="section" id="languages">
@@ -127,41 +122,17 @@
       </article>
       <article class="journey-card">
         <span class="step">Step 02</span>
-        <h3>Write and submit code</h3>
-        <p>Every chapter ships with a problem bank across three difficulties. Save solutions to your account from the in-browser editor.</p>
+        <h3>Open the handbook</h3>
+        <p>Every chapter has a matching handbook section with its own PDF — syntax, definitions, commands and common errors, one click away.</p>
         <span class="num">2</span>
       </article>
       <article class="journey-card">
         <span class="step">Step 03</span>
         <h3>Pass the quiz, earn XP</h3>
-        <p>Score 60% or higher to complete the chapter and unlock the next one. Perfect scores and milestones earn badges.</p>
+        <p>Score 60% or higher to complete the chapter and unlock the next one. Perfect scores earn bonus XP.</p>
         <span class="num">3</span>
       </article>
     </div>
-  </section>
-
-  <section class="section" id="projects">
-    <div class="section-head">
-      <span class="eyebrow">Featured projects</span>
-      <h2>Build something you can show.</h2>
-      <p>Guided builds with objectives, required concepts and step-by-step instructions.</p>
-    </div>
-    <div class="grid three">
-      {% for project in projects %}
-      <article class="project-tile">
-        <div class="project-visual">{{ project.language.icon|default:"◈" }}</div>
-        <div class="body">
-          <span class="tag {% if project.level == 'beginner' %}basic{% elif project.level == 'intermediate' %}intermediate{% else %}advanced{% endif %}">{{ project.level_label }}</span>
-          <h3>{{ project.title }}</h3>
-          <p>{{ project.tagline }}</p>
-          <div class="foot"><a class="small" href="{% url 'projects:detail' project.slug %}">View project →</a></div>
-        </div>
-      </article>
-      {% empty %}
-      <p class="muted">Projects are being prepared.</p>
-      {% endfor %}
-    </div>
-    <div class="center mt-3"><a class="btn btn-ghost" href="{% url 'projects:list' %}">Open the project library →</a></div>
   </section>
 
   <section class="section" id="why">
@@ -172,35 +143,16 @@
     </div>
     <div class="why-grid">
       <article class="why-card"><div class="ico">▤</div><h3>Structured roadmaps</h3><p>Three clear levels per language, ordered so each chapter only depends on what you already know.</p></article>
-      <article class="why-card"><div class="ico">◈</div><h3>Progress that is real</h3><p>Completion, quiz scores, XP and streaks live in the database — never in a cookie you can edit.</p></article>
-      <article class="why-card"><div class="ico">⌘</div><h3>Practice per chapter</h3><p>Problem banks with input format, sample data, hints and the concept each task tests.</p></article>
-      <article class="why-card"><div class="ico">✦</div><h3>Honest playgrounds</h3><p>Editors for every language store your code. Execution stays disabled until a sandboxed runtime exists.</p></article>
+      <article class="why-card"><div class="ico">◈</div><h3>Progress that is real</h3><p>Completion, quiz scores and XP live in the database — never in a cookie you can edit.</p></article>
       <article class="why-card"><div class="ico">❐</div><h3>Handbook on hand</h3><p>PDF handbooks for syntax, definitions, commands and common errors — open or bookmark any section while you build.</p></article>
-      <article class="why-card"><div class="ico">★</div><h3>Motivation with rules</h3><p>XP is awarded once per milestone, so grinding the same quiz cannot inflate your rank.</p></article>
-    </div>
-  </section>
-
-  <section class="section" id="achievements">
-    <div class="section-head">
-      <span class="eyebrow">Student achievements</span>
-      <h2>Small wins, tracked properly.</h2>
-      <p>Badges unlock automatically from real activity on the platform.</p>
-    </div>
-    <div class="achievement-strip">
-      {% for achievement in achievements %}
-      <div class="ach-preview">
-        <span class="icon">{{ achievement.icon }}</span>
-        <strong>{{ achievement.name }}</strong>
-        <small>+{{ achievement.xp_reward }} XP</small>
-      </div>
-      {% endfor %}
+      <article class="why-card"><div class="ico">★</div><h3>Motivation with rules</h3><p>XP is awarded once per milestone, so repeating the same quiz cannot inflate your XP.</p></article>
     </div>
   </section>
 
   <section class="cta-band">
     <span class="eyebrow">Ready when you are</span>
     <h2>Think. Code. Create. Conquer.</h2>
-    <p>Create a free account and start chapter one of any language today. Your streak, XP and progress stay with you.</p>
+    <p>Create a free account and start chapter one of any language today. Your XP and progress stay with you.</p>
     <div class="btn-row">
       {% if request.user.is_authenticated %}
         <a class="btn btn-primary" href="{% url 'dashboard:home' %}">Continue learning →</a>
@@ -215,18 +167,15 @@
   <footer class="footer">
     <div>
       <a class="brand" href="{% url 'core:landing' %}"><span class="brand-mark">&lt;/&gt;</span><span>Needs Of Nerds<small>Think. Code. Create. Conquer.</small></span></a>
-      <p>A gamified programming academy: structured courses, chapter quizzes, practice banks and real projects.</p>
+      <p>A gamified programming academy: structured courses, chapter quizzes and PDF handbooks.</p>
     </div>
     <div>
       <h4>Learn</h4>
       <a href="{% url 'courses:list' %}">All courses</a>
-      <a href="{% url 'projects:list' %}">Projects</a>
       <a href="{% url 'handbook:index' %}">Handbook</a>
     </div>
     <div>
       <h4>Progress</h4>
-      <a href="{% url 'gamification:leaderboard' %}">Leaderboard</a>
-      <a href="{% url 'gamification:achievements' %}">Achievements</a>
       <a href="{% url 'dashboard:home' %}">Dashboard</a>
     </div>
     <div>

@@ -4,7 +4,7 @@
 {% block page_sub %}Track your progress and continue your learning journey.{% endblock %}
 
 {% block content %}
-<div class="grid four" style="margin-bottom: 18px;">
+<div class="grid two" style="margin-bottom: 18px;">
   <div class="card stat-card">
     <span class="stat-icon">◈</span>
     <div><div class="value">{{ profile.xp }}</div><div class="label">Total XP</div></div>
@@ -12,14 +12,6 @@
   <div class="card stat-card">
     <span class="stat-icon" style="background: rgba(54,217,255,.14); border-color: rgba(54,217,255,.3);">✦</span>
     <div><div class="value">{{ level.number }}</div><div class="label">{{ level.name }}</div></div>
-  </div>
-  <div class="card stat-card">
-    <span class="stat-icon" style="background: rgba(255,198,92,.12); border-color: rgba(255,198,92,.3);">🔥</span>
-    <div><div class="value">{{ profile.streak }}</div><div class="label">Day streak</div></div>
-  </div>
-  <div class="card stat-card">
-    <span class="stat-icon" style="background: rgba(56,230,160,.12); border-color: rgba(56,230,160,.3);">★</span>
-    <div><div class="value">{{ earned_count }}</div><div class="label">Badges earned</div></div>
   </div>
 </div>
 
@@ -92,104 +84,11 @@
       </div>
     </article>
 
-    <div class="grid two">
-      <article class="card">
-        <div class="card-title"><h3>Quiz performance</h3><a class="card-link" href="{% url 'courses:list' %}">Practice →</a></div>
-        <div class="grid two" style="gap: 12px;">
-          <div><div class="value" style="font-size: 1.5rem; font-weight: 700;">{{ quiz_stats.passed }}</div><small>quizzes passed</small></div>
-          <div><div class="value" style="font-size: 1.5rem; font-weight: 700;">{{ quiz_stats.average }}%</div><small>average score</small></div>
-        </div>
-        <div class="divider"></div>
-        <div class="list">
-          {% for attempt in recent_attempts %}
-          <div class="list-row" style="padding: 8px 0;">
-            <div class="grow"><strong style="font-size: .82rem;">{{ attempt.chapter.title }}</strong><small>{{ attempt.created_at|date:"M j" }}</small></div>
-            <span class="tag {% if attempt.passed %}basic{% else %}advanced{% endif %}">{{ attempt.percent }}%</span>
-          </div>
-          {% empty %}
-          <p class="small muted">No attempts yet.</p>
-          {% endfor %}
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-title"><h3>Coding practice</h3><a class="card-link" href="{% url 'practice:submissions' %}">Submissions →</a></div>
-        <div class="value" style="font-size: 1.8rem; font-weight: 700;">{{ submission_count }}</div>
-        <small class="muted">solutions stored on the platform</small>
-        <div class="divider"></div>
-        <div class="list">
-          {% for submission in recent_submissions %}
-          <div class="list-row" style="padding: 8px 0;">
-            <div class="grow"><strong style="font-size: .82rem;">{{ submission.problem.title }}</strong><small>{{ submission.problem.chapter.language.name }} · {{ submission.created_at|date:"M j" }}</small></div>
-          </div>
-          {% empty %}
-          <p class="small muted">No submissions yet — every chapter has tasks.</p>
-          {% endfor %}
-        </div>
-      </article>
-    </div>
-
-    <article class="card">
-      <div class="card-title"><h2>Projects progress</h2><a class="card-link" href="{% url 'projects:list' %}">Project library →</a></div>
-      <div class="flex-between" style="margin-bottom: 12px;">
-        <span class="small muted">{{ projects_done }} of {{ project_total }} projects completed</span>
-        <span class="tag cyan">{{ projects_done }} done</span>
-      </div>
-      <div class="bar"><span style="width: {% widthratio projects_done project_total 100 %}%"></span></div>
-      <div class="list mt-2">
-        {% for row in project_rows %}
-        <div class="list-row" style="padding: 8px 0;">
-          <span class="dot">◈</span>
-          <div class="grow"><strong style="font-size: .85rem;">{{ row.project.title }}</strong><small>{{ row.project.level_label }}</small></div>
-          {% if row.completed %}<span class="tag green">Done</span>{% else %}<a class="btn btn-ghost btn-sm" href="{% url 'projects:detail' row.project.slug %}">Open</a>{% endif %}
-        </div>
-        {% empty %}
-        <p class="small muted">Start a guided project to build something real.</p>
-        {% endfor %}
-      </div>
-    </article>
   </div>
 
   <aside style="display: flex; flex-direction: column; gap: 18px;">
-    {% if challenge %}
-    <article class="card glow">
-      <span class="eyebrow">Daily challenge</span>
-      <h3 style="margin-bottom: 4px;">{{ challenge.problem.title }}</h3>
-      <p class="small muted">{{ challenge.problem.chapter.language.name }} · {{ challenge.problem.get_difficulty_display }}</p>
-      <div class="output-block" style="font-size: .78rem;">
-        {{ challenge.problem.statement|truncatewords:26 }}
-      </div>
-      {% if challenge.submitted %}
-        <span class="tag green">Submitted ✓</span>
-        <a class="btn btn-ghost btn-block btn-sm mt-1" href="{% url 'practice:problem' challenge.problem.id %}">Review solution</a>
-      {% else %}
-        <a class="btn btn-primary btn-block" href="{% url 'practice:problem' challenge.problem.id %}">Try it now →</a>
-      {% endif %}
-    </article>
-    {% endif %}
-
     <article class="card">
-      <div class="card-title"><h3>Achievements</h3><a class="card-link" href="{% url 'gamification:achievements' %}">All →</a></div>
-      <div class="badge-grid">
-        {% for item in earned %}
-        <div class="badge earned">
-          <span class="icon">{{ item.achievement.icon }}</span>
-          <strong>{{ item.achievement.name }}</strong>
-        </div>
-        {% empty %}
-        <p class="small muted">Complete a chapter to earn your first badge.</p>
-        {% endfor %}
-      </div>
-      {% if next_badge %}
-      <div class="callout cyan mt-2" style="margin-bottom: 0;">
-        <h4>Next badge</h4>
-        {{ next_badge.name }} — {{ next_badge.description }}
-      </div>
-      {% endif %}
-    </article>
-
-    <article class="card">
-      <div class="card-title"><h3>XP activity</h3><a class="card-link" href="{% url 'gamification:leaderboard' %}">Leaderboard →</a></div>
+      <div class="card-title"><h3>XP activity</h3></div>
       <div class="list">
         {% for event in xp_events %}
         <div class="list-row" style="padding: 8px 0;">

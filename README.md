@@ -38,7 +38,7 @@ custom administration overview.
 - Dedicated playground per language with save, submit-for-review, reset and (for HTML/CSS)
   a sandboxed markup preview.
 - Quiz gating at 60%, server-side grading, attempt history and weak-concept feedback.
-- XP, seven levels, streaks, badges and weekly/monthly leaderboards with one-time XP awards.
+- XP, seven levels and badges with one-time XP awards.
 - Projects library (beginner → advanced) with completion tracking.
 - Handbook with syntax, definitions, commands/errors, revision notes and interview
   questions, searchable and bookmarkable.
@@ -63,7 +63,7 @@ static/css/          design system, landing, auth
 courses/content/     authored course data (one module per language)
 ```
 
-Progress, XP, streaks and unlocking are stored in SQLite through the ORM — never in cookies.
+Progress, XP and unlocking are stored in SQLite through the ORM — never in cookies.
 Every XP award uses a unique event key, so repeating a quiz or resubmitting a task cannot farm
 points.
 
