@@ -19,7 +19,6 @@ def handbook_index(request):
             Q(title__icontains=query)
             | Q(summary__icontains=query)
             | Q(content__icontains=query)
-            | Q(code__icontains=query)
         )
     if category:
         entries = entries.filter(category=category)

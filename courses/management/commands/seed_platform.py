@@ -167,39 +167,22 @@ class Command(BaseCommand):
         )
 
     def _seed_handbook(self, language, spec):
-        chapters = spec["chapters"]
-        syntax = "\n\n".join(ch["syntax"] for ch in chapters[:6])
-        definitions = "\n".join(
-            f"{term['term']} — {term['meaning']}"
-            for chapter in chapters
-            for term in chapter["terms"]
-        )
-        errors = "\n".join(f"- {mistake}" for chapter in chapters for mistake in chapter["mistakes"])
-        notes = "\n".join(f"- {chapter['summary']}" for chapter in chapters)
-        interview = "\n\n".join(
-            f"Q: {question['prompt']}\nA: {question['choices'][question['correct_index']]}\n"
-            f"{question['explanation']}"
-            for chapter in chapters
-            for question in chapter["quiz"][:1]
-        )
-
+        """Create the section rows only; the PDF link is added by the admin."""
         entries = [
-            ("syntax", f"{language.name} syntax reference", "The syntax used across this course, chapter by chapter.", syntax, 1),
-            ("definitions", f"{language.name} key definitions", "Every important term defined in this course.", definitions, 2),
-            ("errors", f"{language.name} common errors", "Mistakes learners hit most often, and how to avoid them.", errors, 3),
-            ("notes", f"{language.name} revision notes", "A one-line summary of every chapter for quick revision.", notes, 4),
-            ("interview", f"{language.name} interview questions", "Concept questions with answers drawn from the chapter quizzes.", interview, 5),
+            ("syntax", f"{language.name} syntax reference", "Syntax used across this course, chapter by chapter.", 1),
+            ("definitions", f"{language.name} key definitions", "Every important term defined in this course.", 2),
+            ("errors", f"{language.name} common errors", "Mistakes learners hit most often, and how to avoid them.", 3),
+            ("notes", f"{language.name} revision notes", "A one-line summary of every chapter for quick revision.", 4),
+            ("interview", f"{language.name} interview questions", "Concept questions with answers from the chapter quizzes.", 5),
         ]
-        for category, title, summary, content, order in entries:
+        for category, title, summary, order in entries:
             HandbookEntry.objects.update_or_create(
                 language=language,
                 category=category,
                 title=title,
                 defaults={
                     "summary": summary[:220],
-                    "content": content,
                     "order": order,
-                    "code": syntax if category == "syntax" else "",
                 },
             )
 

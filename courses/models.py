@@ -63,16 +63,16 @@ class Chapter(models.Model):
     slug = models.SlugField()
     section = models.CharField(max_length=20, choices=SECTIONS, default="beginner")
     order = models.PositiveIntegerField(default=1)
-    objectives = models.JSONField(default=list)
+    objectives = models.JSONField(default=list, blank=True)
     explanation = models.TextField()
     syntax = models.TextField(blank=True)
     example_code = models.TextField(blank=True)
     example_output = models.TextField(blank=True)
     real_world = models.TextField(blank=True)
-    mistakes = models.JSONField(default=list)
-    notes = models.JSONField(default=list)
+    mistakes = models.JSONField(default=list, blank=True)
+    notes = models.JSONField(default=list, blank=True)
     summary = models.TextField(blank=True)
-    terms = models.JSONField(default=list)
+    terms = models.JSONField(default=list, blank=True)
 
     class Meta:
         ordering = ["language", "order"]

@@ -1,6 +1,26 @@
+from django import forms
 from django.contrib import admin
+from django.db import models
 
 from courses.models import Category, Chapter, ChapterProgress, Enrollment, Language
+
+
+class PlainListJSONField(forms.JSONField):
+    """JSON list field that also accepts plain lines of text, and may be left empty."""
+
+    def __init__(self, *args, **kwargs):
+        kwargs.setdefault("required", False)
+        super().__init__(*args, **kwargs)
+
+    def clean(self, value):
+        if value in self.empty_values:
+            return []
+        try:
+            cleaned = super().clean(value)
+        except forms.ValidationError:
+            lines = str(value).replace("\r", "").split("\n")
+            return [line.strip(" -\t") for line in lines if line.strip()]
+        return cleaned if cleaned is not None else []
 
 
 class ChapterInline(admin.StackedInline):
@@ -11,6 +31,7 @@ class ChapterInline(admin.StackedInline):
         "syntax", "example_code", "example_output", "real_world",
         "mistakes", "notes", "summary", "terms",
     )
+    formfield_overrides = {models.JSONField: {"form_class": PlainListJSONField}}
 
 
 @admin.register(Category)
@@ -45,6 +66,7 @@ class ChapterAdmin(admin.ModelAdmin):
     search_fields = ("title", "explanation")
     list_editable = ("order", "section")
     prepopulated_fields = {"slug": ("title",)}
+    formfield_overrides = {models.JSONField: {"form_class": PlainListJSONField}}
 
 
 @admin.register(Enrollment)

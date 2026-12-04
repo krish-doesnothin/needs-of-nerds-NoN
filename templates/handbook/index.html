@@ -1,7 +1,7 @@
 {% extends "base_app.html" %}
 {% block title %}Programming handbook — Needs Of Nerds{% endblock %}
 {% block page_title %}Programming handbook{% endblock %}
-{% block page_sub %}Syntax, definitions, commands, errors and interview notes. {{ entries_count }} entries.{% endblock %}
+{% block page_sub %}PDF handbook for every section — uploaded by the admin. {{ entries_count }} sections.{% endblock %}
 
 {% block content %}
 <form class="filter-bar" method="get" action="{% url 'handbook:index' %}">
@@ -27,19 +27,24 @@
 
 {% for label, entries in grouped.items %}
 <div class="section-heading" style="margin-top: {% if forloop.first %}0{% else %}28px{% endif %};">
-  <h2>{{ label }}</h2><span class="line"></span><span class="small muted">{{ entries|length }} entries</span>
+  <h2>{{ label }}</h2><span class="line"></span><span class="small muted">{{ entries|length }} sections</span>
 </div>
 <div class="grid three" style="margin-top: 14px;">
   {% for entry in entries %}
   <article class="card course-card">
     <div class="flex-between">
       <span class="tag muted">{{ entry.language.name|default:"General" }}</span>
-      {% if entry.id in saved_ids %}<span class="tag">★ Saved</span>{% endif %}
+      {% if entry.has_pdf %}<span class="tag">PDF · {{ entry.pdf_source }}</span>{% else %}<span class="tag muted">PDF pending</span>{% endif %}
     </div>
     <h3>{{ entry.title }}</h3>
     <p class="desc">{{ entry.summary|truncatewords:18 }}</p>
     <div class="foot">
-      <a class="btn btn-ghost btn-sm" href="{% url 'handbook:detail' entry.pk %}">Open reference →</a>
+      {% if entry.has_pdf %}
+      <a class="btn btn-primary btn-sm" href="{{ entry.pdf_url }}" target="_blank" rel="noopener noreferrer">Open PDF ↗</a>
+      <a class="btn btn-ghost btn-sm" href="{% url 'handbook:detail' entry.pk %}">Details</a>
+      {% else %}
+      <a class="btn btn-ghost btn-sm" href="{% url 'handbook:detail' entry.pk %}">Section →</a>
+      {% endif %}
     </div>
   </article>
   {% endfor %}
