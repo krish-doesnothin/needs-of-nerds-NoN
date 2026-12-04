@@ -1,0 +1,149 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Needs of Nerds | Programming Study Hub &amp; Topic Quizzes{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'base/style.css' %}?v={{ asset_version }}">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="{% url 'home' %}" class="brand internal-nav">
+                <span class="brand-mark">&lt;/&gt;</span>
+                <span class="brand-text">
+                    <strong>Needs of Nerds</strong>
+                    <small>VIT Pune Study Hub</small>
+                </span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}#languages" class="internal-nav">All Languages</a></li>
+                <li><a href="{% url 'home' %}#quick-quiz" class="internal-nav">Topic Quizzes</a></li>
+                <li><a href="{% url 'home' %}#resources" class="internal-nav">Resources</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button type="button" class="nav-chip" id="toggleTimerBubbleBtn" aria-pressed="false" title="Toggle Floating Study Timer Bubble">
+                    <span class="timer-dot"></span>
+                    <span>Study Timer: <strong id="navTimerStatus">Off</strong></span>
+                </button>
+
+                <button type="button" class="nav-chip" id="openNotesDrawerBtn" title="Session Scratchpad &amp; Progress">
+                    <span>Session: <strong id="navSessionCount">0</strong> Studied</span>
+                </button>
+
+                <div class="theme-switcher" role="group" aria-label="Appearance Theme">
+                    <button type="button" class="theme-pill active" data-set-theme="midnight" title="Midnight Focus">Midnight</button>
+                    <button type="button" class="theme-pill" data-set-theme="daylight" title="Crisp Daylight">Light</button>
+                    <button type="button" class="theme-pill" data-set-theme="sepia" title="Warm Reading Sepia">Sepia</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Ephemeral Session Warning Strip -->
+    <div class="session-warning-bar" role="status">
+        <div class="container warning-bar-inner">
+            <span>
+                <strong>Current Session Only (No Login):</strong>
+                Your studied topics, quiz scores, timer, and notes are kept only while this tab stays open &mdash; closing or leaving this site will discard them.
+            </span>
+        </div>
+    </div>
+
+    {% block content %}{% endblock %}
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div>
+                <strong>Needs of Nerds (NoN)</strong>
+                <p>Built by VIT Pune students for focused programming study &amp; EDI collaboration &bull; No login required.</p>
+            </div>
+            <div class="footer-links">
+                <a href="{% url 'home' %}#languages" class="internal-nav">All Languages</a>
+                <a href="{% url 'home' %}#quick-quiz" class="internal-nav">Topic Quizzes</a>
+                <a href="{% url 'home' %}#resources" class="internal-nav">Resources</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Hover Study Timer Bubble (Visible when Study Timer is Kept ON) -->
+    <div class="timer-bubble hidden" id="timerBubble" role="region" aria-label="Floating Study Timer">
+        <div class="timer-bubble-expanded hidden" id="timerBubblePopover">
+            <div class="tb-pop-head">
+                <strong>Study Timer</strong>
+                <div class="tb-pop-head-actions">
+                    <button type="button" class="tb-mini-btn" id="timerCollapseBtn" title="Minimize to Bubble">&minus;</button>
+                    <button type="button" class="tb-mini-btn" id="timerOffBtn" title="Turn Off Study Timer">&times;</button>
+                </div>
+            </div>
+            <div class="tb-mode-pills" id="timerModePills">
+                <button type="button" class="tb-mode active" data-minutes="25" data-mode="countdown">25m Focus</button>
+                <button type="button" class="tb-mode" data-minutes="15" data-mode="countdown">15m Sprint</button>
+                <button type="button" class="tb-mode" data-minutes="45" data-mode="countdown">45m Deep</button>
+                <button type="button" class="tb-mode" data-minutes="0" data-mode="stopwatch">Stopwatch</button>
+            </div>
+            <div class="tb-pop-controls">
+                <button type="button" class="btn btn-sm btn-primary" id="timerBubbleStartBtn">Start</button>
+                <button type="button" class="btn btn-sm btn-secondary" id="timerBubbleResetBtn">Reset</button>
+            </div>
+            <p class="tb-hint">Drag the bubble anywhere on screen. Stays active across language pages.</p>
+        </div>
+
+        <div class="timer-bubble-pill" id="timerBubblePill" title="Drag to move or click to open controls">
+            <span class="tb-ring" id="timerRingIndicator"></span>
+            <span class="tb-time-wrap">
+                <small id="timerModeLabel">FOCUS</small>
+                <strong id="timerBubbleTime">25:00</strong>
+            </span>
+            <button type="button" class="tb-play-fab" id="timerQuickPlayBtn" title="Play / Pause Timer" aria-label="Play or Pause Timer">&#9654;</button>
+            <button type="button" class="tb-expand-fab" id="timerExpandBtn" title="Timer Options" aria-label="Timer Options">&#9881;</button>
+        </div>
+    </div>
+
+    <!-- Session Notes & Progress Drawer -->
+    <aside class="session-drawer hidden" id="notesDrawer">
+        <div class="drawer-header">
+            <div>
+                <span class="eyebrow">Current Tab Session Only</span>
+                <h3>Study Progress &amp; Notes</h3>
+            </div>
+            <button type="button" class="close-btn" id="closeNotesDrawerBtn">&times;</button>
+        </div>
+        <div class="drawer-body">
+            <div class="drawer-warn-box">
+                Warning: Closing this tab or leaving the site discards your studied topics, quiz scores, and notes.
+            </div>
+            <div class="session-stats-grid">
+                <div class="s-stat">
+                    <strong id="sdTopicsCount">0</strong>
+                    <span>Topics Studied</span>
+                </div>
+                <div class="s-stat">
+                    <strong id="sdQuizzesCount">0</strong>
+                    <span>Quizzes Done</span>
+                </div>
+                <div class="s-stat">
+                    <strong id="sdBookmarksCount">0</strong>
+                    <span>Saved Links</span>
+                </div>
+            </div>
+
+            <div class="notes-card">
+                <label for="sessionNotesInput"><strong>Quick Study Notes</strong></label>
+                <textarea id="sessionNotesInput" rows="10" placeholder="Write down C++ function notes, syntax reminders, or viva questions for this session..."></textarea>
+            </div>
+        </div>
+    </aside>
+
+    {{ app_payload|json_script:"app-payload" }}
+    <script src="{% static 'base/app.js' %}?v={{ asset_version }}"></script>
+</body>
+</html>

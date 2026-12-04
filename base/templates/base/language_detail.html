@@ -1,0 +1,158 @@
+{% extends "base/base.html" %}
+
+{% block title %}{{ language.name }} Learning Map, Lessons &amp; Quizzes | Needs of Nerds{% endblock %}
+
+{% block content %}
+<!-- Same-Tab Language Switcher Bar -->
+<div class="lang-subbar">
+    <div class="container subbar-inner">
+        <a href="{% url 'home' %}#languages" class="back-link internal-nav">&larr; All Languages</a>
+        <div class="subbar-pills">
+            {% for l in all_languages %}
+            <a href="{% url 'language_detail' l.slug %}" class="subbar-pill internal-nav {% if l.slug == language.slug %}active{% endif %}">
+                {{ l.name }}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Language Hero Header -->
+<header class="lang-hero">
+    <div class="container lang-hero-grid">
+        <div>
+            <div class="lang-hero-badges">
+                <span class="lang-badge" style="--lang-color: {{ language.accent_color }};">{{ language.badge }}</span>
+                <span class="sc-chip">{{ language.difficulty }}</span>
+            </div>
+            <h1>{{ language.name }} Learning Hub</h1>
+            <p class="hero-desc">{{ language.tagline }}</p>
+            <div class="hero-actions">
+                <a href="#learning-map" class="btn btn-primary">View Learning Map</a>
+                <a href="#topic-quiz" class="btn btn-secondary">Topic-Wise Quiz ({{ language.question_count }} Qs)</a>
+                <a href="#lang-resources" class="btn btn-ghost">Learning Resources</a>
+            </div>
+        </div>
+
+        <div class="lang-progress-card">
+            <div class="lp-top">
+                <span>Current Session Progress</span>
+                <strong id="langPageProgressText">0 / {{ language.topics|length }} Topics Studied</strong>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="langPageProgressFill" style="width: 0%;"></div>
+            </div>
+            <p class="lp-note">
+                Click any node on the Learning Map below to jump straight to its lesson and topic quiz.
+            </p>
+        </div>
+    </div>
+</header>
+
+<!-- Visual Learning Map for This Language -->
+<section id="learning-map" class="section">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Step-by-Step Path</span>
+                <h2>{{ language.name }} Learning Map</h2>
+            </div>
+            <p class="section-sub">
+                Follow the map from fundamentals to core mastery. Click any step to read the lesson or jump to its quiz.
+            </p>
+        </div>
+
+        <div class="visual-map-grid" id="visualMapGrid">
+            <!-- Rendered interactively by app.js with session checkmarks -->
+        </div>
+    </div>
+</section>
+
+<!-- Focused Lesson Reader -->
+<section id="lesson-reader" class="section section-alt">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Focused Study</span>
+                <h2>Topic Lesson &amp; Code Examples</h2>
+            </div>
+        </div>
+
+        <div class="study-workspace">
+            <aside class="topic-sidebar">
+                <div class="sidebar-head">
+                    <strong>{{ language.name }} Topics</strong>
+                    <span>{{ language.topics|length }} Topics</span>
+                </div>
+                <div class="topic-list" id="topicList"></div>
+            </aside>
+
+            <article class="lesson-pane" id="lessonPane"></article>
+        </div>
+    </div>
+</section>
+
+<!-- Topic-Wise Quiz for This Language -->
+<section id="topic-quiz" class="section">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Test What You Just Learned</span>
+                <h2>{{ language.name }} Topic-Wise Quizzes</h2>
+            </div>
+            <div class="quiz-session-badge">
+                <span id="quizSessionCompleted">0</span> Topic Quizzes Completed This Session
+            </div>
+        </div>
+
+        <div class="quiz-picker-bar">
+            <div class="picker-field picker-topic">
+                <label for="quizTopicSelect">Select {{ language.name }} Topic to Test</label>
+                <select id="quizTopicSelect" class="select-control"></select>
+            </div>
+            <div class="picker-actions">
+                <button type="button" class="btn btn-secondary" id="restartQuizBtn">Restart Topic Quiz</button>
+            </div>
+        </div>
+
+        <div class="quiz-shell" id="quizShell"></div>
+
+        <div class="quiz-history-wrap hidden" id="quizHistoryWrap">
+            <h4>Your Current Session Quiz Results</h4>
+            <div class="quiz-history-grid" id="quizHistoryGrid"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Curated Resources for This Language -->
+<section id="lang-resources" class="section section-alt">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Official Docs &amp; Compilers</span>
+                <h2>{{ language.name }} Learning Resources</h2>
+            </div>
+            <a href="{% url 'home' %}#resources" class="btn btn-secondary internal-nav">
+                View All {{ total_all_resources }} Engineering Resources &rarr;
+            </a>
+        </div>
+
+        <div class="resource-grid" id="langResourceGrid">
+            {% for resource in lang_resources %}
+            <article class="resource-card {% if resource.is_featured %}is-featured{% endif %}">
+                <div class="res-top">
+                    <span class="domain-tag domain-{{ resource.category.domain }}">{{ resource.category.get_domain_display }}</span>
+                    {% if resource.is_featured %}<span class="featured-tag">Featured</span>{% endif %}
+                </div>
+                <h3>{{ resource.title }}</h3>
+                <p class="res-cat">{{ resource.category.name }}</p>
+                <p class="res-desc">{{ resource.description }}</p>
+                <div class="res-foot">
+                    <a href="{{ resource.link }}" target="_blank" rel="noopener noreferrer" class="res-link">Open Resource &rarr;</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

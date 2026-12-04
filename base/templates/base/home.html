@@ -1,52 +1,280 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Needs of Nerds | 3D Hub</title>
-    <link rel="stylesheet" href="{% static 'base/style.css' %}">
-</head>
-<body>
-    <!-- Floating Glass Navigation -->
-    <nav class="navbar">
-        <div class="logo">Needs of Nerds</div>
-        <ul class="nav-links">
-            <li><a href="#">Dashboard</a></li>
-            <li><a href="#resources">Modules</a></li>
-        </ul>
-    </nav>
+{% extends "base/base.html" %}
 
-    <!-- 3D Hero Section -->
-    <header class="hero">
-        <div class="hero-content 3d-float">
-            <h1>Engineering Survival Kit</h1>
-            <p>Your centralized hub for modules, code, and project resources.</p>
-            <a href="#resources" class="btn-3d">Initialize Workspace</a>
+{% block title %}Needs of Nerds | Programming Languages, Learning Maps &amp; Resources{% endblock %}
+
+{% block content %}
+<!-- Clean Hero Landing Section -->
+<header id="top" class="hero">
+    <div class="hero-ambient"></div>
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <div class="hero-eyebrow">
+                <span class="live-dot"></span>
+                Built for VIT Pune Students &bull; Zero Distractions &bull; No Login Required
+            </div>
+            <h1>
+                Learn Programming Languages.
+                <span class="hero-accent">Master One Topic at a Time.</span>
+            </h1>
+            <p class="hero-desc">
+                Choose a programming language to open its dedicated learning map, concise topic lessons,
+                instant topic-wise quizzes, and curated learning resources &mdash; all seamlessly in this tab.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#languages" class="btn btn-primary">Explore All Languages &darr;</a>
+                <a href="#quick-quiz" class="btn btn-secondary">Take a Topic Quiz</a>
+                <button type="button" class="btn btn-ghost" id="heroStartTimerBtn">Turn On Study Timer</button>
+            </div>
+
+            <div class="hero-metrics">
+                <div class="metric">
+                    <strong>{{ total_languages }}</strong>
+                    <span>Languages</span>
+                </div>
+                <div class="metric">
+                    <strong>{{ total_topics }}</strong>
+                    <span>Mapped Topics</span>
+                </div>
+                <div class="metric">
+                    <strong>{{ total_questions }}+</strong>
+                    <span>Quiz Questions</span>
+                </div>
+                <div class="metric">
+                    <strong>{{ total_resources }}</strong>
+                    <span>Intact Resources</span>
+                </div>
+            </div>
         </div>
-    </header>
 
-    <!-- 3D Database Grid -->
-    <section id="resources" class="resource-section">
-        <div class="resource-grid">
-            {% for resource in resources %}
-            <!-- The Card Container -->
-            <div class="card-3d">
-                <!-- The Content (Pushed outward in 3D space) -->
-                <div class="card-content">
-                    <h3>{{ resource.title }}</h3>
-                    <p>{{ resource.description }}</p>
-                    <a href="{{ resource.link }}" target="_blank" class="btn-3d-small">Access Source</a>
+        <!-- Interactive Study Flow Card -->
+        <div class="hero-showcase">
+            <div class="showcase-card">
+                <div class="showcase-top">
+                    <span class="sc-badge">How Study Works Here</span>
+                    <span class="sc-chip">Same-Tab Pages</span>
+                </div>
+                <div class="showcase-steps">
+                    <div class="sc-step">
+                        <span class="sc-num">1</span>
+                        <div>
+                            <strong>Open Any Language Page</strong>
+                            <p>Click C++, C, Python, Java, JS, or SQL below to open its dedicated page in this tab.</p>
+                        </div>
+                    </div>
+                    <div class="sc-step">
+                        <span class="sc-num">2</span>
+                        <div>
+                            <strong>Follow the Visual Learning Map</strong>
+                            <p>Step through topics like <em>Functions &amp; Overloading</em> with clean code examples.</p>
+                        </div>
+                    </div>
+                    <div class="sc-step">
+                        <span class="sc-num">3</span>
+                        <div>
+                            <strong>Verify with Topic-Wise Quizzes</strong>
+                            <p>Test the exact topic you just studied and keep your Study Timer bubble floating.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="showcase-footer">
+                    <a href="{% url 'language_detail' 'cpp' %}?topic=cpp-functions" class="btn btn-sm btn-primary internal-nav">
+                        Open C++ Page (Functions &amp; Quiz) &rarr;
+                    </a>
                 </div>
             </div>
-            {% empty %}
-            <div class="card-3d">
-                <div class="card-content">
-                    <p>Database is empty. Access the admin panel to populate resources.</p>
-                </div>
+        </div>
+    </div>
+</header>
+
+<!-- Section 1: All Languages + Learning Maps Overview (Opens Dedicated Page per Language in Same Tab) -->
+<section id="languages" class="section">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Pick a Language</span>
+                <h2>All Languages &amp; Learning Maps</h2>
             </div>
+            <p class="section-sub">
+                Click any language card to open its dedicated page in this same tab with a full learning map, lesson reader, topic quizzes, and resources.
+            </p>
+        </div>
+
+        <div class="lang-hub-grid" id="languageGrid">
+            {% for lang in languages %}
+            <a href="{% url 'language_detail' lang.slug %}" class="lang-hub-card internal-nav" data-lang-slug="{{ lang.slug }}">
+                <div class="lang-card-top">
+                    <span class="lang-badge" style="--lang-color: {{ lang.accent_color }};">{{ lang.badge }}</span>
+                    <span class="lang-meta" data-lang-progress="{{ lang.slug }}">0 / {{ lang.topics|length }} studied</span>
+                </div>
+
+                <div>
+                    <h3>{{ lang.name }}</h3>
+                    <p class="lang-tagline">{{ lang.tagline }}</p>
+                </div>
+
+                <!-- Mini Visual Learning Map Preview -->
+                <div class="mini-map" aria-label="{{ lang.name }} learning map preview">
+                    <span class="mini-map-label">Learning Map ({{ lang.topics|length }} steps):</span>
+                    <div class="mini-map-steps">
+                        {% for t in lang.topics %}
+                        <span class="mini-step-pill" data-topic-pill-id="{{ t.id }}">
+                            {{ t.order }}. {{ t.title }}
+                        </span>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="lang-card-foot">
+                    <span>{{ lang.difficulty }} &bull; {{ lang.question_count }} Quiz Qs</span>
+                    <span class="lang-arrow">Open {{ lang.name }} Page &rarr;</span>
+                </div>
+            </a>
             {% endfor %}
         </div>
-    </section>
-</body>
-</html>
+    </div>
+</section>
+
+<!-- Section 2: Quick Topic-Wise Quiz Launcher + In-Place Quiz -->
+<section id="quick-quiz" class="section section-alt">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Test What You Learned</span>
+                <h2>Topic-Wise Quizzes</h2>
+            </div>
+            <div class="quiz-session-badge">
+                <span id="quizSessionCompleted">0</span> Topic Quizzes Completed This Session
+            </div>
+        </div>
+
+        <div class="quiz-picker-bar">
+            <div class="picker-field">
+                <label for="quizLangSelect">Programming Language</label>
+                <select id="quizLangSelect" class="select-control">
+                    {% for lang in languages %}
+                    <option value="{{ lang.slug }}">{{ lang.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="picker-field picker-topic">
+                <label for="quizTopicSelect">Topic to Test</label>
+                <select id="quizTopicSelect" class="select-control"></select>
+            </div>
+
+            <div class="picker-actions">
+                <button type="button" class="btn btn-secondary" id="restartQuizBtn">Restart Quiz</button>
+                <a href="{% url 'language_detail' 'cpp' %}" id="openQuizLangPageBtn" class="btn btn-primary internal-nav">Open Language Page &rarr;</a>
+            </div>
+        </div>
+
+        <div class="quiz-shell" id="quizShell"></div>
+
+        <div class="quiz-history-wrap hidden" id="quizHistoryWrap">
+            <h4>Your Current Session Quiz Results</h4>
+            <div class="quiz-history-grid" id="quizHistoryGrid"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 3: All Curated Learning & Engineering Resources (Intact in Same Tab) -->
+<section id="resources" class="section">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Learning Resources Library</span>
+                <h2>Language Docs &amp; VIT Engineering Resources</h2>
+            </div>
+            <button type="button" class="btn btn-primary" id="openAddResourceBtn">+ Add Resource</button>
+        </div>
+
+        <div class="domain-pills" id="resourceDomainPills">
+            <button type="button" class="pill-btn active" data-domain="all">All Domains</button>
+            {% for d in domains %}
+            <button type="button" class="pill-btn" data-domain="{{ d.code }}">{{ d.label }}</button>
+            {% endfor %}
+        </div>
+
+        <div class="filter-row">
+            <input type="search" id="resourceSearch" class="text-control" placeholder="Search documentation, compilers, simulators, CAD, or project tools...">
+            <select id="resourceCategoryFilter" class="select-control">
+                <option value="all">All Categories</option>
+                {% for cat in categories %}
+                <option value="{{ cat.slug }}" data-domain="{{ cat.domain }}">{{ cat.name }}</option>
+                {% endfor %}
+            </select>
+            <label class="check-chip">
+                <input type="checkbox" id="featuredOnlyToggle">
+                <span>Featured Only</span>
+            </label>
+            <label class="check-chip">
+                <input type="checkbox" id="bookmarkedOnlyToggle">
+                <span>Saved (<span id="bookmarkCount">0</span>)</span>
+            </label>
+        </div>
+
+        <div class="resource-grid" id="resourceGrid">
+            {% for resource in resources %}
+            <article class="resource-card {% if resource.is_featured %}is-featured{% endif %}">
+                <div class="res-top">
+                    <span class="domain-tag domain-{{ resource.category.domain }}">{{ resource.category.get_domain_display }}</span>
+                    {% if resource.is_featured %}<span class="featured-tag">Featured</span>{% endif %}
+                </div>
+                <h3>{{ resource.title }}</h3>
+                <p class="res-cat">{{ resource.category.name }}</p>
+                <p class="res-desc">{{ resource.description }}</p>
+                <div class="res-foot">
+                    <a href="{{ resource.link }}" target="_blank" rel="noopener noreferrer" class="res-link">Open Resource &rarr;</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Add Resource Modal -->
+<div class="modal-backdrop hidden" id="addResourceModal">
+    <div class="modal-card">
+        <div class="modal-header">
+            <div>
+                <span class="eyebrow">No Login Required</span>
+                <h3>Add Study Resource</h3>
+            </div>
+            <button type="button" class="close-btn" id="closeAddResourceBtn">&times;</button>
+        </div>
+        <form id="addResourceForm" class="modal-form">
+            {% csrf_token %}
+            <label>
+                <span>Resource Title</span>
+                <input type="text" name="title" required placeholder="e.g. C++ Functions Cheat Sheet">
+            </label>
+            <label>
+                <span>Category &amp; Domain</span>
+                <select name="category_id" required>
+                    {% for cat in categories %}
+                    <option value="{{ cat.id }}">{{ cat.name }} ({{ cat.get_domain_display }})</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>
+                <span>Direct URL</span>
+                <input type="url" name="link" required placeholder="https://...">
+            </label>
+            <label>
+                <span>Description</span>
+                <textarea name="description" rows="3" required placeholder="Brief summary of why this helps VIT students..."></textarea>
+            </label>
+            <label class="checkbox-row">
+                <input type="checkbox" name="is_featured">
+                <span>Mark as Featured Resource</span>
+            </label>
+            <div class="form-error hidden" id="addResourceError"></div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-ghost" id="cancelAddResourceBtn">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Resource</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
