@@ -18,13 +18,6 @@ COURSE = course(
             mistakes="Assuming a fast language makes O(n²) acceptable; Counting constants as complexity instead of growth",
             notes="Big O is about growth, not exact timings; measure when the constants matter.",
             terms="Time complexity: how operations grow with input; Space complexity: extra memory used",
-            tasks="""
-basic|Single loop|State the complexity of one loop over n items.||O(n)|loops|Count iterations.
-basic|Constant work|State the complexity of reading the first element of a list.||O(1)|complexity|One operation.
-intermediate|Nested loops|State the complexity of two nested loops over n items.||O(n^2)|nested loops|Multiply.
-intermediate|Halving loop|State the complexity of a loop that halves n each step.||O(log n)|logarithm|Divide by two.
-advanced|Space trade-off|Write a function that uses a set to find duplicates in O(n) time.||O(n)|sets|Trade memory for speed.
-""",
             quiz="""
 Which is fastest for large n?|O(1);O(n);O(n²);O(2^n)|0|Constant time does not grow.|Complexity
 What does O(n²) usually indicate?|Nested loops over the input;A single pass;Binary search;Constant work|0|Each element touches every other.|Complexity
@@ -41,13 +34,6 @@ What does O(n²) usually indicate?|Nested loops over the input;A single pass;Bin
             mistakes="Forgetting to move a pointer and looping forever; Ignoring case and spaces in string comparisons",
             notes="Two pointers usually requires sorted or symmetric data; otherwise sort first.",
             terms="Two pointers: maintaining two indexes to scan efficiently; In-place: modifying the input without extra memory",
-            tasks="""
-basic|Linear search|Return the index of a target in a list, or -1.||3|loops|Return early when found.
-basic|Reverse in place|Reverse a list using two pointers.||[3, 2, 1]|two pointers|Swap ends.
-intermediate|Pair sum|Given a sorted list and target, print the pair summing to it.||[2, 4]|two pointers|Move left or right by comparison.
-intermediate|Palindrome|Check a word with two pointers, ignoring case.||palindrome|strings|Lowercase first.
-advanced|Remove duplicates|Remove duplicates from a sorted list in place and print the new length.||3|two pointers|Write index and read index.
-""",
             quiz="""
 How fast is array index access?|O(1);O(n);O(log n);O(n²)|0|Direct offset access.|Arrays
 Why use two pointers?|To reduce nested work to a single pass;To sort faster;To add memory;To avoid loops|0|They eliminate redundant scanning.|Techniques
@@ -64,13 +50,6 @@ Why use two pointers?|To reduce nested work to a single pass;To sort faster;To a
             mistakes="Using list.pop(0) as a queue and paying O(n); Assuming hash map order is meaningful",
             notes="Hash maps degrade to O(n) with terrible hashing; that is rare in practice.",
             terms="LIFO: last in, first out, used by stacks; Hash map: a key-value store with hashed lookup",
-            tasks="""
-basic|Stack operations|Push 1, 2, 3 then pop twice and print the remaining stack.||[1]|stack|pop removes the end.
-basic|Queue operations|Enqueue three items, dequeue one and print it.||first|queue|Use deque.
-intermediate|Balanced brackets|Check bracket nesting with a stack.||balanced|stack|Match closers against the top.
-intermediate|Two-sum|Return the pair of indices summing to a target using a hash map.||[0, 1]|hash map|Store value to index.
-advanced|Sliding window|Find the longest substring without repeating characters.||3|hash map, two pointers|Track the last index of each character.
-""",
             quiz="""
 Which structure is LIFO?|Stack;Queue;Set;Map|0|The last item leaves first.|Stacks
 What is average lookup cost in a hash map?|O(1);O(n);O(log n);O(n²)|0|Hashing finds the bucket directly.|Hash maps
@@ -87,13 +66,6 @@ What is average lookup cost in a hash map?|O(1);O(n);O(log n);O(n²)|0|Hashing f
             mistakes="Recursing without a base case and hitting the recursion limit; Marking nodes after enqueueing instead of before, causing duplicates",
             notes="BFS finds the shortest path in unweighted graphs; DFS uses less memory on deep graphs.",
             terms="Tree: acyclic connected graph with a root; BFS: level-by-level traversal using a queue",
-            tasks="""
-basic|Inorder traversal|Print the values of a binary tree in order.||1 2 3|recursion|Left, node, right.
-basic|Tree height|Compute the height of a binary tree.||2|recursion|max(left, right) + 1.
-intermediate|BFS levels|Print nodes level by level with a queue.||levels|BFS, deque|Track queue length per level.
-intermediate|Count components|Count connected components in an undirected graph.||2|DFS, visited|Loop over all nodes.
-advanced|Shortest path|Find the number of edges on the shortest path between two nodes with BFS.||3|BFS|Store distance with each node.
-""",
             quiz="""
 Which traversal uses a queue?|BFS;DFS;Inorder;Postorder|0|Breadth-first processes level by level.|Graphs
 What is a tree?|An acyclic connected graph;A cycle;A sorted array;A hash map|0|No cycles, one root.|Trees
@@ -110,13 +82,6 @@ What is a tree?|An acyclic connected graph;A cycle;A sorted array;A hash map|0|N
             mistakes="Binary searching unsorted data; Building a DP table without identifying the recurrence first",
             notes="Prefer built-in sort unless you need a specific property such as stability or partial sorting.",
             terms="Binary search: halving a sorted range; Memoisation: caching subproblem results",
-            tasks="""
-basic|Binary search|Find a target in a sorted list and print its index.||2|binary search|Track low and high.
-basic|Insertion sort|Sort a small list with insertion sort.||sorted list|sorting|Shift larger values right.
-intermediate|Merge two lists|Merge two sorted lists into one sorted list.||merged|merge|Compare front elements.
-intermediate|Memoised Fibonacci|Return fib(n) using memoisation and print fib(10).||55|DP, memo|Cache results.
-advanced|Coin change|Find the minimum number of coins to make an amount with DP.||3|DP|Build an array of best counts.
-""",
             quiz="""
 Which sort is O(n log n)?|Merge sort;Bubble sort;Insertion sort;Selection sort|0|Divide and conquer sorts are n log n.|Sorting
 What does memoisation improve?|Repeated subproblem cost;Memory only;Readability only;Sorting order|0|Cached results avoid recomputation.|DP

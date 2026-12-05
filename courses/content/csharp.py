@@ -18,13 +18,6 @@ COURSE = course(
             mistakes="Forgetting the semicolon; Naming the class differently from the file when using older project templates",
             notes="Create a project with dotnet new console and run it with dotnet run.",
             terms=".NET: the runtime and library platform for C#; Namespace: a container that groups related types",
-            tasks="""
-basic|Hello world|Print Hello, nerd! to the console.||Hello, nerd!|Console.WriteLine|End with a semicolon.
-basic|Two lines|Print your name and language on two lines.||Ada\nC#|WriteLine|One call per line.
-intermediate|Write vs WriteLine|Print two words on the same line using Console.Write.||Hello world|Console.Write|Add a final newline.
-intermediate|Arithmetic|Print the sum and product of 6 and 7.||13 42|operators|Use string interpolation.
-advanced|Environment report|Print the .NET version with Environment.Version.||8.0.0|Environment|Convert to string.
-""",
             quiz="""
 Which method prints a line in C#?|Console.WriteLine;print;System.out;echo|0|It writes text plus a newline.|Output
 What does .NET provide?|A runtime and class library;A browser;A database;A CSS framework|0|C# runs on .NET.|Platform
@@ -41,13 +34,6 @@ What does .NET provide?|A runtime and class library;A browser;A database;A CSS f
             mistakes="Using == for strings in a case-sensitive comparison without knowing string.Equals options; Assuming ReadLine returns a number",
             notes="Prefer int.TryParse for user input because it returns false instead of throwing.",
             terms="Type inference: letting the compiler decide a type from the value; Interpolation: embedding expressions in a string with $",
-            tasks="""
-basic|Print variables|Declare an int and a string and print them in one line.||7 Ada|interpolation|Use $"".
-basic|Read a name|Read a name and print Hello, <name>!.||Ada|Console.ReadLine|Store the result.
-intermediate|Sum input|Read two numbers and print their sum.|4 5|9|int.Parse|Parse both inputs.
-intermediate|Safe parse|Try to parse text as an int and print Invalid when it fails.|abc|Invalid|TryParse|Check the boolean result.
-advanced|Temperature table|Print Celsius to Fahrenheit for 0, 20 and 100 degrees.||32 68 212|loops, interpolation|F = C * 9 / 5 + 32.
-""",
             quiz="""
 What does var do?|Infers the type at compile time;Makes a variable dynamic;Creates a constant;Skips type checking|0|The compiler determines the type.|Types
 Which parses text without throwing?|int.TryParse;int.Parse;Convert.ToInt32;double.Parse|0|TryParse returns a boolean.|Parsing
@@ -64,13 +50,6 @@ Which parses text without throwing?|int.TryParse;int.Parse;Convert.ToInt32;doubl
             mistakes="Using = in a condition; Forgetting that integer division truncates",
             notes="Expression-bodied members with => keep one-line methods readable.",
             terms="Expression-bodied method: a method written with =>; foreach: a loop over every element of a collection",
-            tasks="""
-basic|Even or odd|Read an int and print even or odd.||8|even|%, if|Check n % 2 == 0.
-basic|Sum an array|Print the sum of an int array with foreach.||15|arrays, foreach|Accumulate.
-intermediate|Grade switch|Map 1-4 to A-D with a switch expression.|3|C|switch|Use => arms.
-intermediate|Method with default|Write Power(base, exp = 2) and print Power(5) and Power(2, 3).||25 8|methods, defaults|Give exp a default value.
-advanced|Prime check|Read n and print prime or not.|13|prime|for, %|Test up to sqrt(n).
-""",
             quiz="""
 Which loop visits every element of an array?|foreach;for only;while;do|0|foreach iterates a collection.|Loops
 What does a switch expression return?|A value;Nothing;A loop;An exception|0|It is an expression.|Switch
@@ -87,13 +66,6 @@ What does a switch expression return?|A value;Nothing;A loop;An exception|0|It i
             mistakes="Making every setter public and losing validation; Using a field where a property belongs",
             notes="Use init-only setters ({ get; init; }) for values fixed at creation.",
             terms="Property: a member that exposes a value through get and set; Invariant: a rule that must always hold",
-            tasks="""
-basic|Student class|Create a Student class with Name and Xp properties and print them.||Ada 50|class, properties|Use auto-properties.
-basic|Read-only total|Create a class with a read-only property computed in the constructor.||15|properties|Assign it in the constructor.
-intermediate|Validated setter|Add a Score property that throws when the value is below zero.||ArgumentOutOfRangeException|validation|Throw in set.
-intermediate|Method on class|Add an AddXp method that updates the private setter.||75|encapsulation|Use Xp += amount.
-advanced|Record type|Create a record Student(string Name, int Xp) and print it.||Student { Name = Ada, Xp = 50 }|record|Positional record.
-""",
             quiz="""
 Which exposes a value with get and set?|A property;A method;A field only;An event|0|Properties control access to values.|Properties
 What does private set allow?|Reading outside, writing only inside;No access at all;Writing anywhere;Only reading inside|0|It restricts mutation.|Encapsulation
@@ -110,13 +82,6 @@ What does private set allow?|Reading outside, writing only inside;No access at a
             mistakes="Enumerating a deferred query repeatedly inside a loop; Modifying a collection while iterating over it",
             notes="Call ToList() when you need a stable snapshot or multiple enumerations.",
             terms="LINQ: language-integrated query operators over collections; Deferred execution: the query runs when enumerated",
-            tasks="""
-basic|List operations|Create a List<int>, add three values and print the count.||3|List|Use Add and Count.
-basic|Filter with LINQ|Print only values above 10 from a list of numbers.||20 15|Where|Use a lambda.
-intermediate|Average|Print the average of a list of scores with one decimal.||83.7|Average|Format with :F1.
-intermediate|Dictionary lookup|Store three names with xp values and print one value.||750|Dictionary|Use TryGetValue.
-advanced|Transform and sort|Select squares of even numbers, sorted descending.||16, 4|Select, OrderByDescending|Chain operators then ToList.
-""",
             quiz="""
 When does a LINQ query execute?|When it is enumerated;When it is declared;At compile time;Never|0|Execution is deferred.|LINQ
 Which type stores key-value pairs?|Dictionary;List;Array;Queue|0|Dictionary maps keys to values.|Collections

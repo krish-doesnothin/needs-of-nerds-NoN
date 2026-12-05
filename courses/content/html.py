@@ -18,13 +18,6 @@ COURSE = course(
             mistakes="Putting visible content inside head; Forgetting the lang attribute, which harms accessibility",
             notes="Save files as .html and open them directly in a browser to test.",
             terms="Element: a tag plus its content; Attribute: a name-value setting on an element",
-            tasks="""
-basic|Page skeleton|Create a complete HTML document with a title and one h1.||Works in browser|doctype, head, body|Include charset and viewport.
-basic|Two headings|Create a page with an h1 and an h2 describing your favourite language.||Two headings|h1, h2|Only one h1 per page.
-intermediate|Document metadata|Add a description meta tag and a page title about your portfolio.||Title shows|meta|Use name="description".
-intermediate|Nested structure|Build a page with header, main and footer containers.||Three sections|semantic tags|Use the landmark elements.
-advanced|Valid checklist|Write a page that includes doctype, lang, charset, viewport, title and one h1, then list each requirement as a comment.||valid page|structure|HTML comments use <!-- -->.
-""",
             quiz="""
 Which element contains visible page content?|body;head;meta;title|0|The body holds rendered content.|Structure
 What does the viewport meta tag do?|Fits the page to mobile width;Sets the language;Adds a favicon;Loads CSS|0|It controls mobile layout scaling.|Responsive
@@ -41,13 +34,6 @@ What does the viewport meta tag do?|Fits the page to mobile width;Sets the langu
             mistakes="Using headings to make text bigger instead of choosing the right level; Placing list items outside a list",
             notes="Never skip heading levels: h1 then h2 then h3 keeps the outline logical.",
             terms="Semantic element: a tag that describes meaning; Nesting: placing an element inside another",
-            tasks="""
-basic|Heading outline|Create an h1, two h2 sections and a paragraph under each.||Outline|h2|Keep levels in order.
-basic|Bulleted list|Create a list of three languages as bullets.||3 items|ul, li|One li per item.
-intermediate|Numbered steps|Write a four-step setup guide as an ordered list.||4 steps|ol, li|Use ol for order.
-intermediate|Emphasis|Write a paragraph where one word is strong and another is emphasised.||Marked text|strong, em|Do not use b and i for meaning.
-advanced|Nested lists|Create a course outline with a numbered list containing a nested bulleted list.||Nested|nesting|Place the ul inside an li.
-""",
             quiz="""
 Which list is numbered automatically?|ol;ul;dl;li|0|An ordered list numbers its items.|Lists
 What does strong mean?|Important content;Bigger text;A link;An image|0|It conveys importance.|Semantics
@@ -64,13 +50,6 @@ What does strong mean?|Important content;Bigger text;A link;An image|0|It convey
             mistakes="Leaving alt empty for meaningful images; Linking to an external site without rel=\"noopener\" alongside target=_blank",
             notes="Decorative images may use alt=\"\", but informative images always need a description.",
             terms="href: the destination of a link; Alt text: the textual alternative for an image",
-            tasks="""
-basic|Two links|Create one internal link to /courses/ and one external link to a documentation site.||Two links|a, href|Use descriptive link text.
-basic|Image with alt|Embed an image with a meaningful alt description.||Image renders|img, alt|Do not write "image of" in alt.
-intermediate|Figure caption|Wrap an image in figure with a figcaption.||Caption visible|figure, figcaption|Caption describes the image.
-intermediate|Jump link|Add an id to a section and link to it from the top of the page.||Scrolls down|id, href="#id"|Targets need matching ids.
-advanced|Accessible gallery|Build three figures, each with its own caption and alt text, inside a section.||Gallery|figure, alt|Keep captions short.
-""",
             quiz="""
 Which attribute holds an image's text alternative?|alt;title;src;desc|0|alt describes the image for assistive tech.|Accessibility
 What does href define?|The link destination;The link colour;The target window only;The link text|0|href points at a URL or file.|Links
@@ -87,13 +66,6 @@ What does href define?|The link destination;The link colour;The target window on
             mistakes="Using a placeholder instead of a label; Forgetting the name attribute, so the field is not submitted",
             notes="match label's for attribute to the input's id exactly.",
             terms="Form control: an input, select or textarea; name attribute: the key sent to the server",
-            tasks="""
-basic|Email form|Create a form with a labelled email input and a submit button.||Renders|form, label, input|Match for and id.
-basic|Textarea|Add a labelled textarea for a short bio.||Renders|textarea|Give it an id and name.
-intermediate|Select menu|Build a select with three language options and a submit button.||Options|select, option|Each option needs a value.
-intermediate|Required validation|Add required and minlength=8 to a password input.||Validation blocks|required|Use native attributes.
-advanced|Complete signup|Build a signup form with name, email, password, a checkbox for terms and a submit button.||Full form|form|Label every control.
-""",
             quiz="""
 What links a label to its input?|The for attribute matching the input id;The name attribute;The class attribute;Placement only|0|for must match id.|Forms
 Which method sends data in the request body?|post;get;put;query|0|POST puts data in the body.|Methods
@@ -110,13 +82,6 @@ Which method sends data in the request body?|post;get;put;query|0|POST puts data
             mistakes="Using div for everything and losing landmarks; Adding role=\"button\" to a div instead of using button",
             notes="If you need ARIA to make a div behave like a native element, use the native element instead.",
             terms="Landmark: a semantic region assistive tech can jump to; Focus order: the sequence keyboard users tab through",
-            tasks="""
-basic|Landmark page|Create a header, main and footer around your content.||Renders|header, main, footer|One main per page.
-basic|Labelled nav|Add a nav with aria-label describing its purpose.||Labelled|nav|Use a short label.
-intermediate|Article cards|Create two article elements, each with an h2 and a paragraph.||Two cards|article|Headings introduce articles.
-intermediate|Skip link|Add a skip-to-content link that targets the main element.||Focusable link|href="#main"|Give main an id.
-advanced|Accessible audit|Rebuild a page using only semantic elements and list three accessibility improvements you made.||Improved page|semantics, a11y|Include headings in order.
-""",
             quiz="""
 Why prefer native elements over ARIA?|They include behaviour and keyboard support;They look better;They load faster;They need no CSS|0|Native semantics are free and reliable.|Accessibility
 How many main elements should a page have?|One;Two;Any number;None|0|A single main landmark is expected.|Landmarks

@@ -18,13 +18,6 @@ COURSE = course(
             mistakes="Adding a semicolon habit from other languages (Go inserts them automatically); Leaving an imported package unused, which is a compile error",
             notes="Run with go run main.go, build with go build.",
             terms="Package: a directory of Go files compiled together; Goroutine: a lightweight thread of execution",
-            tasks="""
-basic|Hello Go|Print Hello, nerd! with fmt.Println.||Hello, nerd!|fmt|Import fmt.
-basic|Two lines|Print your name and language on separate lines.||Ada\nGo|Println|Two calls.
-intermediate|Arithmetic output|Print the sum and product of 6 and 7.||13 42|Println|Pass two arguments.
-intermediate|Printf format|Print Value: 42 using fmt.Printf and %d.||Value: 42|Printf|Use the right verb.
-advanced|Multiple verbs|Print a name and xp with %s and %d in one Printf.||Ada 750|Printf|Order matters.
-""",
             quiz="""
 Which function marks an executable program?|main;start;init;run|0|Execution begins at main.|Programs
 Which package provides Println?|fmt;main;os;strings|0|fmt handles formatted output.|Packages
@@ -41,13 +34,6 @@ Which package provides Println?|fmt;main;os;strings|0|fmt handles formatted outp
             mistakes="Trying to assign an int to a float64 variable without conversion; Declaring a variable and never using it",
             notes="Unused variables are compile errors in Go, which keeps code clean.",
             terms="Zero value: the default value of an uninitialised type; Type conversion: explicitly changing a value's type",
-            tasks="""
-basic|Declare and print|Declare a string and an int and print both.||Ada 750|var, :=|Use := inside main.
-basic|Zero values|Declare variables without values and print them.||0 false|zero values|Print a string, int and bool.
-intermediate|Convert a number|Convert an int to float64, multiply by 1.5 and print it.||15|conversion|float64(x).
-intermediate|Constant|Declare a constant for the pass mark and print it with a score.||60|constants|Use const.
-advanced|Type inspection|Print the types of an int, float64, string and bool with %T.||int float64 string bool|Printf|One Printf call.
-""",
             quiz="""
 Which declares and assigns inside a function?|:=;var;let;const|0|Short declaration infers the type.|Declarations
 What is the zero value of a bool?|false;true;0;nil|0|Booleans default to false.|Zero values
@@ -64,13 +50,6 @@ What is the zero value of a bool?|false;true;0;nil|0|Booleans default to false.|
             mistakes="Adding parentheses around the if condition, which Go rejects; Ignoring the error return value",
             notes="switch cases do not fall through unless you write fallthrough explicitly.",
             terms="Multiple return values: a function result tuple; Error value: a returned value describing failure",
-            tasks="""
-basic|Even or odd|Read an int and print even or odd.||8|even|if, %|No surrounding parentheses.
-basic|Sum to N|Print 1 + ... + n using a for loop.|5|15|for|Standard three-clause loop.
-intermediate|Two-value function|Write divmod returning quotient and remainder, then print both.||3 2|multiple returns|Return two values.
-intermediate|FizzBuzz|Print numbers 1-15, replacing multiples of 3 with Fizz, 5 with Buzz and both with FizzBuzz.||1 2 Fizz 4 Buzz|switch, if|Check both divisibility first.
-advanced|Prime check|Write isPrime(n int) bool and print the result for 13.||true|functions, for|Test divisors up to sqrt.
-""",
             quiz="""
 How many loop keywords does Go have?|One (for);Two (for, while);Three;None|0|for covers every loop form.|Loops
 How does Go report failures?|By returning an error value;By throwing exceptions;By crashing;By logging only|0|Errors are ordinary values.|Errors
@@ -87,13 +66,6 @@ How does Go report failures?|By returning an error value;By throwing exceptions;
             mistakes="Copying a slice header and expecting independent data; Writing to a nil map, which panics",
             notes="Maps are unordered; sort keys if output order matters.",
             terms="Slice: a growable view over an array; Struct tag: metadata used by encoders such as encoding/json",
-            tasks="""
-basic|Define a struct|Define Student with Name and XP and print an instance.||Ada 750|struct|Use field names in the literal.
-basic|Append to slice|Create a slice of three ints with append and print the length.||3|slices|append returns a new slice.
-intermediate|Slice sum|Print the sum of a slice of five numbers.||15|range|Loop with for range.
-intermediate|Map lookup|Store two students in a map and print one value with the ok check.||750 true|maps|value, ok := m[key].
-advanced|Sort structs|Sort a slice of Student by XP descending using sort.Slice.||highest first|sort|Return scores[i] > scores[j].
-""",
             quiz="""
 What does append return?|A new slice;Nothing;An index;An error|0|Assign the result back.|Slices
 What does the second map return value mean?|Whether the key exists;The value type;The map length;An error|0|ok is true when the key is present.|Maps
@@ -110,13 +82,6 @@ What does the second map return value mean?|Whether the key exists;The value typ
             mistakes="Starting goroutines without waiting, so main exits first; Sending on an unbuffered channel with no receiver and deadlocking",
             notes="Use sync.WaitGroup to wait for a group of goroutines, or errgroup for error propagation.",
             terms="Interface satisfaction: implementing methods without declaring it; Channel: a typed pipe for communication between goroutines",
-            tasks="""
-basic|Implement an interface|Define Speaker and a type that satisfies it, then call the method through the interface.||hello|interface|Method signature must match exactly.
-basic|Return an error|Write a function returning an error when input is empty and print it.||not found|errors.New|Return nil on success.
-intermediate|Wrap an error|Wrap an error with fmt.Errorf and %w, then check it with errors.Is.||true|%w, errors.Is|Return the wrapped error.
-intermediate|Wait for goroutines|Start two goroutines that print and wait with a WaitGroup.||two lines|sync.WaitGroup|Add before starting, Done at the end.
-advanced|Channel sum|Send three numbers through a channel and print their sum.||6|channels|Close the channel and range over it.
-""",
             quiz="""
 How does a type satisfy a Go interface?|By implementing its methods;By declaring implements;By embedding the interface;By registering it|0|Satisfaction is implicit.|Interfaces
 What is a channel for?|Passing values between goroutines;Storing files;Formatting output;Logging|0|Channels synchronise communication.|Concurrency

@@ -7,8 +7,6 @@ from accounts.models import get_profile
 from core.models import Announcement
 from courses.models import Chapter, ChapterProgress, Enrollment, Language
 from gamification.service import recent_xp
-from practice.models import Problem, Submission
-from projects_app.models import Project
 from quizzes.models import QuizAttempt
 
 
@@ -53,21 +51,16 @@ def home(request):
 def manage(request):
     learners = Profile.objects.select_related("user").order_by("-xp")[:8]
     attempts = QuizAttempt.objects.select_related("user", "chapter")[:10]
-    submissions = Submission.objects.select_related("user", "problem")[:10]
     context = {
         "counts": {
             "languages": Language.objects.count(),
             "chapters": Chapter.objects.count(),
-            "problems": Problem.objects.count(),
             "quizzes": QuizAttempt.objects.count(),
             "students": Profile.objects.count(),
-            "projects": Project.objects.count(),
-            "submissions": Submission.objects.count(),
             "enrollments": Enrollment.objects.count(),
         },
         "learners": learners,
         "attempts": attempts,
-        "submissions": submissions,
         "announcements": Announcement.objects.all()[:5],
         "pass_rate": round(
             100

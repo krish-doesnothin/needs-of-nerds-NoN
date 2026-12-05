@@ -8,16 +8,14 @@
 {% endblock %}
 
 {% block content %}
-<div class="grid four" style="margin-bottom: 18px;">
+<div class="grid three" style="margin-bottom: 18px;">
   <div class="card stat-card"><span class="stat-icon">▤</span><div><div class="value">{{ counts.languages }}</div><div class="label">Languages</div></div></div>
   <div class="card stat-card"><span class="stat-icon">❐</span><div><div class="value">{{ counts.chapters }}</div><div class="label">Chapters</div></div></div>
-  <div class="card stat-card"><span class="stat-icon">⌘</span><div><div class="value">{{ counts.problems }}</div><div class="label">Practice problems</div></div></div>
   <div class="card stat-card"><span class="stat-icon">★</span><div><div class="value">{{ counts.students }}</div><div class="label">Student profiles</div></div></div>
 </div>
 
-<div class="grid four" style="margin-bottom: 18px;">
+<div class="grid three" style="margin-bottom: 18px;">
   <div class="card stat-card"><span class="stat-icon">◈</span><div><div class="value">{{ counts.quizzes }}</div><div class="label">Quiz attempts</div></div></div>
-  <div class="card stat-card"><span class="stat-icon">◱</span><div><div class="value">{{ counts.submissions }}</div><div class="label">Code submissions</div></div></div>
   <div class="card stat-card"><span class="stat-icon">▦</span><div><div class="value">{{ counts.enrollments }}</div><div class="label">Enrollments</div></div></div>
   <div class="card stat-card"><span class="stat-icon">✓</span><div><div class="value">{{ pass_rate }}%</div><div class="label">Quiz pass rate</div></div></div>
 </div>
@@ -43,18 +41,6 @@
       </div>
     </article>
 
-    <article class="card">
-      <div class="card-title"><h2>Latest submissions</h2><a class="card-link" href="/admin/practice/submission/">Review queue →</a></div>
-      <div class="list">
-        {% for submission in submissions %}
-        <div class="list-row">
-          <span class="dot">⌘</span>
-          <div class="grow"><strong>{{ submission.problem.title }}</strong><small>{{ submission.user.username }} · {{ submission.created_at|date:"M j, H:i" }}</small></div>
-          <span class="tag muted">{{ submission.get_status_display }}</span>
-        </div>
-        {% empty %}<p class="small muted">No submissions yet.</p>{% endfor %}
-      </div>
-    </article>
   </div>
 
   <aside style="display: flex; flex-direction: column; gap: 18px;">
@@ -64,9 +50,6 @@
         <a class="nav-course" href="/admin/courses/language/">Languages &amp; chapters</a>
         <a class="nav-course" href="/admin/courses/category/">Categories</a>
         <a class="nav-course" href="/admin/quizzes/quizquestion/">Quiz questions</a>
-        <a class="nav-course" href="/admin/practice/problem/">Practice problem bank</a>
-        <a class="nav-course" href="/admin/playgrounds/playground/">Playground templates</a>
-        <a class="nav-course" href="/admin/projects_app/project/">Projects</a>
         <a class="nav-course" href="/admin/handbook/handbookentry/">Handbook entries</a>
         <a class="nav-course" href="/admin/gamification/achievement/">Achievements</a>
         <a class="nav-course" href="/admin/core/announcement/">Announcements</a>

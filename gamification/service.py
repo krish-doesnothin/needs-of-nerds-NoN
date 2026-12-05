@@ -8,9 +8,6 @@ XP = {
     "chapter": 25,
     "quiz_pass": 20,
     "quiz_perfect": 15,
-    "problem": 15,
-    "project": 120,
-    "challenge": 30,
 }
 
 
@@ -36,8 +33,6 @@ def evaluate_achievements(user, profile=None):
     """Unlock achievements whose criteria is met. Returns the newly earned ones."""
     from courses.models import ChapterProgress, Enrollment
     from gamification.models import Achievement, UserAchievement
-    from practice.models import Submission
-    from projects_app.models import ProjectProgress
     from quizzes.models import QuizAttempt
 
     profile = profile or Profile.objects.get_or_create(user=user)[0]
@@ -45,8 +40,6 @@ def evaluate_achievements(user, profile=None):
         "chapters": ChapterProgress.objects.filter(user=user, completed=True).count(),
         "quiz_passes": QuizAttempt.objects.filter(user=user, passed=True).count(),
         "perfect_quizzes": QuizAttempt.objects.filter(user=user, percent=100).count(),
-        "submissions": Submission.objects.filter(user=user).count(),
-        "projects": ProjectProgress.objects.filter(user=user, completed=True).count(),
         "xp": profile.xp,
     }
     finished = 0

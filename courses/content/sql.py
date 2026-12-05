@@ -18,13 +18,6 @@ COURSE = course(
             mistakes="Forgetting the semicolon in some clients; Using SELECT * everywhere and transferring columns you do not need",
             notes="SQL keywords are case-insensitive; table and column names depend on the database.",
             terms="Row: one record in a table; Primary key: the column that uniquely identifies a row",
-            tasks="""
-basic|Select all|Return every column from the students table.||all rows|SELECT *|Use FROM students.
-basic|Select columns|Return only name and xp.||two columns|SELECT|List the columns.
-intermediate|Alias a column|Return name as student_name.||student_name|AS|Use AS for a readable alias.
-intermediate|Insert a row|Insert a student named Grace with 900 XP.||1 row|INSERT|List columns and values.
-advanced|Create a table|Create chapters with id, title and order_number.||table created|CREATE TABLE|Choose sensible types.
-""",
             quiz="""
 Which clause chooses the table?|FROM;WHERE;SELECT;ORDER BY|0|FROM names the source table.|SELECT
 What is a primary key?|A unique identifier for a row;Any column;A foreign table;An index name|0|It identifies rows uniquely.|Keys
@@ -41,13 +34,6 @@ What is a primary key?|A unique identifier for a row;Any column;A foreign table;
             mistakes="Using = to test for NULL instead of IS NULL; Forgetting that AND binds tighter than OR without parentheses",
             notes="NULL is unknown, so comparisons with NULL are not true; use IS NULL or IS NOT NULL.",
             terms="Predicate: the condition in WHERE; Pattern matching: using LIKE with % wildcards",
-            tasks="""
-basic|Filter one value|Return students with xp greater than 700.||rows|WHERE|Use >.
-basic|Sort results|Return student names ordered by xp descending.||highest first|ORDER BY DESC|Add the direction.
-intermediate|Multiple conditions|Return chapters where section is beginner and order_number is below 5.||rows|AND|Quote text values.
-intermediate|Pattern search|Return titles starting with Introduction.||rows|LIKE|Use 'Introduction%'.
-advanced|Top three|Return the three highest xp values with LIMIT.||3 rows|LIMIT|Sort before limiting.
-""",
             quiz="""
 Which tests for missing values?|IS NULL;= NULL;== NULL;IS EMPTY|0|NULL needs IS NULL.|NULL
 Which clause limits rows returned?|LIMIT;TOP only;WHERE;HAVING|0|LIMIT caps the result size.|Sorting
@@ -64,13 +50,6 @@ Which clause limits rows returned?|LIMIT;TOP only;WHERE;HAVING|0|LIMIT caps the 
             mistakes="Putting an aggregate in WHERE instead of HAVING; Selecting a non-grouped column without an aggregate",
             notes="Every selected column must either be grouped or wrapped in an aggregate.",
             terms="Aggregate function: a function that summarises many rows; Group: rows sharing the grouped columns",
-            tasks="""
-basic|Count rows|Count all students.||1|COUNT(*)|Use AS for the label.
-basic|Sum a column|Return the total XP of all students.||750|SUM|One aggregate.
-intermediate|Count by group|Count chapters per section.||beginner | 3|GROUP BY|Select the grouped column.
-intermediate|Average|Return the average percent of quiz attempts.||78|AVG|Round if needed.
-advanced|Having filter|Return courses with more than five chapters.||rows|HAVING|Aggregate then filter.
-""",
             quiz="""
 Which filters groups after aggregation?|HAVING;WHERE;GROUP BY;ORDER BY|0|HAVING works on aggregated results.|Grouping
 Which function counts rows?|COUNT;SUM;TOTAL;LEN|0|COUNT counts rows or non-null values.|Aggregates
@@ -87,13 +66,6 @@ Which function counts rows?|COUNT;SUM;TOTAL;LEN|0|COUNT counts rows or non-null 
             mistakes="Forgetting the join condition, which produces a cross product; Filtering the right table in WHERE and turning a LEFT JOIN into an inner one",
             notes="Always alias tables in multi-table queries to keep columns readable.",
             terms="Foreign key: a column referencing another table's primary key; Left join: keeps unmatched rows from the left table",
-            tasks="""
-basic|Inner join|Return chapter titles with their language names.||rows|INNER JOIN|Join on language_id.
-basic|Count per parent|Count chapters per language.||rows|JOIN, COUNT|Group by language.
-intermediate|Left join|List every language with the number of chapters, including zero.||zero rows included|LEFT JOIN|Count the child id.
-intermediate|Three tables|Join attempts, students and chapters to show name, chapter and percent.||rows|joins|Match keys carefully.
-advanced|Unmatched rows|Find languages with no chapters using LEFT JOIN and IS NULL.||rows|LEFT JOIN, IS NULL|Filter on c.id IS NULL.
-""",
             quiz="""
 Which join keeps unmatched left rows?|LEFT JOIN;INNER JOIN;CROSS JOIN;SELF JOIN|0|LEFT keeps all left rows.|Joins
 What does a foreign key do?|References another table's key;Encrypts values;Sorts rows;Counts rows|0|It links tables.|Keys
@@ -110,13 +82,6 @@ What does a foreign key do?|References another table's key;Encrypts values;Sorts
             mistakes="Indexing every column and slowing writes; Leaving a transaction open and holding locks",
             notes="Indexes help WHERE, JOIN and ORDER BY columns; check the query plan before adding more.",
             terms="Index: a lookup structure that speeds reads; Transaction: an all-or-nothing group of statements",
-            tasks="""
-basic|Create an index|Create an index on students(xp).||index created|CREATE INDEX|Name it clearly.
-basic|Transaction|Wrap two inserts in BEGIN and COMMIT.||committed|BEGIN, COMMIT|Both statements succeed together.
-intermediate|Subquery|Return students whose xp is above the average XP.||rows|subquery|Use (SELECT AVG(xp)).
-intermediate|CTE|Write a CTE that totals xp per student and select from it.||rows|WITH|Name the CTE.
-advanced|Rollback|Start a transaction, update a row, roll it back and verify the value is unchanged.||unchanged|ROLLBACK|Check before and after.
-""",
             quiz="""
 What does COMMIT do?|Makes transaction changes permanent;Undoes changes;Creates an index;Deletes rows|0|COMMIT persists the work.|Transactions
 Which makes filtered reads faster?|An index;A view;A trigger;A comment|0|Indexes speed lookups.|Performance

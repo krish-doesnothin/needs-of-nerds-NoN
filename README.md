@@ -31,15 +31,11 @@ custom administration overview.
 - 20 courses: Python (34 chapters), C, C++, Java, C#, HTML, CSS, JavaScript, TypeScript,
   PHP, Go, Rust, Kotlin, Swift, Ruby, Dart, SQL, R, Bash, and Data Structures & Algorithms.
 - Every chapter has objectives, an explanation, definitions, syntax, a code example,
-  expected output, a real-world note, common mistakes, notes, a summary, 5 practice tasks
+  expected output, a real-world note, common mistakes, notes, a summary
   and 4 quiz questions (2 authored + 1 output prediction + 1 definition, all generated
   from authored content).
-- 5–10 question banks per chapter across basic, intermediate and advanced difficulty.
-- Dedicated playground per language with save, submit-for-review, reset and (for HTML/CSS)
-  a sandboxed markup preview.
 - Quiz gating at 60%, server-side grading, attempt history and weak-concept feedback.
 - XP, seven levels and badges with one-time XP awards.
-- Projects library (beginner → advanced) with completion tracking.
 - Handbook with syntax, definitions, commands/errors, revision notes and interview
   questions, searchable and bookmarkable.
 - Student dashboard and staff administration overview.
@@ -52,10 +48,7 @@ core/                landing page, announcements, context processor
 accounts/            profile, registration, login, profile editing
 courses/             categories, languages, chapters, enrollment, progress, content/
 quizzes/             quiz questions and attempts
-practice/            problem bank and submissions
-playgrounds/         per-language editors and saved snippets
-gamification/        XP engine, achievements, leaderboards
-projects_app/        project library and completion
+gamification/        XP engine and achievements
 handbook/            reference entries and bookmarks
 dashboard/           student dashboard and staff overview
 templates/           base layout, app shell, page templates
@@ -69,11 +62,9 @@ points.
 
 ## Code execution
 
-The platform **stores** submissions and never fabricates results. Automatic execution is
-disabled (`CODE_EXECUTION_ENABLED = False`). Running C, C++, Java, Go, Rust or any other
-language requires its compiler/interpreter inside a sandboxed worker, which is intentionally
-outside this deployment. Python execution is not enabled either; it would need the same
-sandbox review first.
+There is no in-browser editor or code runner: the platform never fabricates a result it did
+not actually produce. Running any language would require its compiler/interpreter inside a
+sandboxed worker, which is intentionally outside this deployment.
 
 ## Design system
 

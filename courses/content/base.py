@@ -17,35 +17,6 @@ def parse_terms(raw):
     return terms
 
 
-def parse_problems(raw):
-    problems = []
-    for index, line in enumerate(
-        [line for line in (raw or "").strip().splitlines() if line.strip()], start=1
-    ):
-        parts = [part.strip() for part in line.split("|")]
-        parts += [""] * (7 - len(parts))
-        difficulty, title, statement, sample_in, sample_out, concepts, hints = parts[:7]
-        if difficulty not in {"basic", "intermediate", "advanced"}:
-            difficulty = "basic"
-        problems.append(
-            {
-                "title": title,
-                "difficulty": difficulty,
-                "statement": statement,
-                "sample_input": "" if sample_in in {"", "-", "—"} else sample_in,
-                "sample_output": sample_out,
-                "concepts": concepts,
-                "hints": split_semicolons(hints),
-                "order": index,
-                "input_format": "Provided on standard input, as shown in the sample."
-                if sample_in not in {"", "-", "—"}
-                else "No input.",
-                "output_format": "Print the result exactly as the sample output shows.",
-            }
-        )
-    return problems
-
-
 def parse_quiz(raw):
     questions = []
     for index, line in enumerate(
@@ -88,7 +59,6 @@ def chapter(
     mistakes="",
     notes="",
     terms="",
-    tasks="",
     quiz="",
     summary="",
     kind="code",
@@ -115,7 +85,6 @@ def chapter(
         or ["Type every example yourself and change one thing to see what happens."],
         "summary": summary.strip(),
         "terms": parse_terms(terms),
-        "problems": parse_problems(tasks),
         "quiz": parse_quiz(quiz),
         "kind": kind,
     }

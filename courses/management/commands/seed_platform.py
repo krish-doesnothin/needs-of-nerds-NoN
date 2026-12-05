@@ -3,30 +3,12 @@ from django.core.management.base import BaseCommand
 
 from core.models import Announcement
 from courses.content import COURSES
-from courses.content.catalog import ACHIEVEMENTS, CATEGORIES, PROJECTS
+from courses.content.catalog import ACHIEVEMENTS, CATEGORIES
 from courses.content.quizgen import build_questions
 from courses.models import Category, Chapter, Language
 from gamification.models import Achievement
 from handbook.models import HandbookEntry
-from playgrounds.models import Playground
-from practice.models import Problem
-from projects_app.models import Project
 from quizzes.models import QuizQuestion
-
-RUNTIME_NOTES = {
-    "python": "Python execution is disabled in this deployment. Saved code is stored for review until a sandboxed runner exists.",
-    "html": "Markup preview renders in a sandboxed iframe with scripts blocked. Nothing is executed on the server.",
-    "css": "CSS preview renders inside a sandboxed iframe. No server-side execution happens.",
-}
-
-
-def runtime_note(language):
-    if language.slug in RUNTIME_NOTES:
-        return RUNTIME_NOTES[language.slug]
-    return (
-        f"{language.name} needs its compiler or interpreter installed inside a sandboxed "
-        "worker before code can run. This editor saves and stores submissions only."
-    )
 
 
 class Command(BaseCommand):
@@ -42,7 +24,7 @@ class Command(BaseCommand):
             )
             categories[slug] = category
 
-        total_chapters = total_problems = total_questions = 0
+        total_chapters = total_questions = 0
 
         for spec in COURSES:
             language, _ = Language.objects.update_or_create(
@@ -87,29 +69,6 @@ class Command(BaseCommand):
                 chapter_objects.append(chapter_obj)
                 total_chapters += 1
 
-                for problem in chapter["problems"]:
-                    starter = (
-                        f"{spec['comment']} {problem['title']}\n"
-                        f"{spec['comment']} {problem['statement']}\n\n"
-                    )
-                    Problem.objects.update_or_create(
-                        chapter=chapter_obj,
-                        title=problem["title"],
-                        defaults={
-                            "difficulty": problem["difficulty"],
-                            "statement": problem["statement"],
-                            "input_format": problem["input_format"],
-                            "output_format": problem["output_format"],
-                            "sample_input": problem["sample_input"],
-                            "sample_output": problem["sample_output"],
-                            "hints": problem["hints"],
-                            "concepts": problem["concepts"],
-                            "starter_code": starter,
-                            "order": problem["order"],
-                        },
-                    )
-                    total_problems += 1
-
                 questions = build_questions(chapter, all_terms, index)
                 for order, question in enumerate(questions, start=1):
                     QuizQuestion.objects.update_or_create(
@@ -129,41 +88,20 @@ class Command(BaseCommand):
                 # Remove quiz items beyond the current authored length.
                 QuizQuestion.objects.filter(chapter=chapter_obj, order__gt=len(questions)).delete()
 
-            self._seed_playground(language, spec, chapter_objects)
             self._seed_handbook(language, spec)
             self.stdout.write(
-                f"  {language.name}: {len(chapter_objects)} chapters, "
-                f"{sum(c['problems'].__len__() for c in spec['chapters'])} tasks"
+                f"  {language.name}: {len(chapter_objects)} chapters"
             )
 
-        self._seed_projects()
         self._seed_achievements()
         self._seed_announcements()
 
         self.stdout.write(
             self.style.SUCCESS(
                 f"Done: {Language.objects.count()} courses, {total_chapters} chapters, "
-                f"{total_problems} problems, {total_questions} quiz questions, "
+                f"{total_questions} quiz questions, "
                 f"{HandbookEntry.objects.count()} handbook entries."
             )
-        )
-
-    def _seed_playground(self, language, spec, chapter_objects):
-        first = spec["chapters"][0]
-        preview_mode = "markup" if language.slug in {"html", "css"} else "code"
-        Playground.objects.update_or_create(
-            language=language,
-            defaults={
-                "template_code": first["example_code"],
-                "sample_input": first["problems"][0]["sample_input"] if first["problems"] else "",
-                "expected_output": first["example_output"],
-                "instructions": (
-                    f"Write and store {language.name} programs. Save snippets to build a personal "
-                    "library; reset restores the starter program."
-                ),
-                "runtime_note": runtime_note(language),
-                "preview_mode": preview_mode,
-            },
         )
 
     def _seed_handbook(self, language, spec):
@@ -183,30 +121,6 @@ class Command(BaseCommand):
                 defaults={
                     "summary": summary[:220],
                     "order": order,
-                },
-            )
-
-    def _seed_projects(self):
-        for data in PROJECTS:
-            language = None
-            if data.get("language"):
-                language = Language.objects.filter(slug=data["language"]).first()
-            Project.objects.update_or_create(
-                slug=data["slug"],
-                defaults={
-                    "title": data["title"],
-                    "level": data["level"],
-                    "language": language,
-                    "tagline": data["tagline"],
-                    "description": data["description"],
-                    "technologies": data["technologies"],
-                    "objectives": data["objectives"],
-                    "concepts": data["concepts"],
-                    "steps": data["steps"],
-                    "code_example": data["code_example"],
-                    "expected_output": data["expected_output"],
-                    "estimated_hours": data["estimated_hours"],
-                    "order": data["order"],
                 },
             )
 
@@ -234,17 +148,6 @@ class Command(BaseCommand):
                 "body": (
                     "Start with any language: chapter one is always open. Pass each chapter quiz "
                     "with 60% or more to unlock the next chapter and earn XP."
-                ),
-                "is_published": True,
-            },
-        )
-        Announcement.objects.get_or_create(
-            title="About code execution",
-            defaults={
-                "body": (
-                    "Submissions are stored in your account. Automatic execution is disabled until "
-                    "each language runtime is installed inside a sandboxed worker, so the platform "
-                    "never shows a result it did not actually produce."
                 ),
                 "is_published": True,
             },

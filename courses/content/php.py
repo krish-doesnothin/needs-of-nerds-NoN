@@ -18,13 +18,6 @@ COURSE = course(
             mistakes="Forgetting <?php at the start so the code is sent as text; Leaving a closing ?> and adding whitespace that breaks headers",
             notes="Start the built-in server with php -S 127.0.0.1:8000 in the project folder.",
             terms="Server-side: code that runs on the server, not the browser; echo: the language construct that outputs text",
-            tasks="""
-basic|Hello PHP|Write a PHP file that echoes Hello, nerd!.||Hello, nerd!|echo|Start with <?php.
-basic|Two lines|Echo your name and language on two lines.||Ada\nPHP|echo, \\n|Escape the newline in double quotes.
-intermediate|Variables|Create two variables and echo them in one sentence.||Ada learns PHP|interpolation|Use {$var} inside double quotes.
-intermediate|Type inspection|Use var_dump on an int, a float and a string.||int(7)|var_dump|One line each.
-advanced|Strict types|Add strict_types=1 and explain in a comment what it changes.||No error|declare|It enforces argument types.
-""",
             quiz="""
 Where does PHP execute?|On the server;In the browser;In CSS;In the database|0|PHP runs server-side.|Runtime
 Which construct prints text?|echo;printline;console.log;out|0|echo outputs strings.|Output
@@ -41,13 +34,6 @@ Which construct prints text?|echo;printline;console.log;out|0|echo outputs strin
             mistakes="Forgetting the $ sigil; Expecting variables to interpolate inside single quotes",
             notes="Use === in PHP for strict comparison; == converts types first.",
             terms="Interpolation: inserting variables directly inside double-quoted strings; Concatenation: joining strings with the . operator",
-            tasks="""
-basic|Declare and echo|Create a name variable and echo Hello, <name>!.||Hello, Ada|variables, echo|Use double quotes for interpolation.
-basic|String length|Echo the length of a word.||6|strlen|Pass the string.
-intermediate|Uppercase|Convert a name to uppercase and echo it.||ADA|strtoupper|One function call.
-intermediate|Price format|Format 1234.5 as 1,234.50.||1,234.50|number_format|Two decimals.
-advanced|Strict comparison|Show the difference between 0 == "a" and 0 === "a" in PHP 8.||true false|===|Explain in a comment.
-""",
             quiz="""
 Which strings interpolate variables?|Double-quoted;Single-quoted;Heredoc only;All strings|0|Only double quotes interpolate.|Strings
 Which joins two strings in PHP?|.;+;,;&&|0|The dot concatenates.|Operators
@@ -64,13 +50,6 @@ Which joins two strings in PHP?|.;+;,;&&|0|The dot concatenates.|Operators
             mistakes="Using == to compare strings where 0 == \"a\" surprises you; Forgetting that array indexes start at 0",
             notes="count() works on arrays and Countable objects, not strings.",
             terms="Associative array: an array with named string keys; foreach: the loop that iterates arrays",
-            tasks="""
-basic|Loop numbers|Echo the numbers 1 to 5 separated by spaces.||1 2 3 4 5|for|Use a for loop.
-basic|Associative array|Create a student array with name and xp and echo each value.||Ada\n750|associative arrays|Use string keys.
-intermediate|Filter scores|Loop a score array and echo only values of 70 or more.||72 91|foreach, if|Nested condition.
-intermediate|Sum array|Echo the sum of an array of five numbers.||15|array_sum|One built-in call.
-advanced|Word frequency|Count how many times each word appears in a sentence.||a: 2|arrays|Use an associative array.
-""",
             quiz="""
 Which loop iterates an associative array?|foreach;for only;while;do-while|0|foreach handles keys and values.|Arrays
 What is [\"a\" => 1]?|An associative array;A syntax error;A string;An object|0|The arrow maps keys to values.|Arrays
@@ -87,13 +66,6 @@ What is [\"a\" => 1]?|An associative array;A syntax error;A string;An object|0|T
             mistakes="Echoing user input without escaping and allowing script injection; Trusting $_POST values to be the expected type",
             notes="Check $_SERVER['REQUEST_METHOD'] === 'POST' before reading POST data.",
             terms="Superglobal: a built-in array such as $_POST or $_GET; Escaping: converting characters so they display instead of executing",
-            tasks="""
-basic|Typed function|Write label(int $score): string returning pass or retry.||pass|functions, types|Use a ternary.
-basic|Read post value|Read a name from $_POST with a fallback and echo a greeting.||Hello, Ada|$_POST, ??|Use htmlspecialchars.
-intermediate|Validate email|Check filter_var($email, FILTER_VALIDATE_EMAIL) and echo valid or invalid.||valid|filter_var|Handle the false return.
-intermediate|Escape output|Echo a POST value with htmlspecialchars so HTML is shown as text.||<b>text</b>|htmlspecialchars|Pass ENT_QUOTES.
-advanced|Form handler|Build a handler that validates name and score, echoes errors, and only succeeds on POST.||errors shown|validation|Check REQUEST_METHOD first.
-""",
             quiz="""
 Which superglobal holds POSTed values?|$_POST;$_GET;$_SESSION;$POST|0|POST data arrives in $_POST.|Forms
 Why escape output?|To prevent script injection;To make it faster;To validate numbers;To store it|0|Escaping neutralises HTML.|Security
@@ -110,13 +82,6 @@ Why escape output?|To prevent script injection;To make it faster;To validate num
             mistakes="Concatenating input into SQL; Storing passwords with md5 or sha1; Starting a session after output has been sent",
             notes="Set PDO::ATTR_EMULATE_PREPARES to false for real server-side prepared statements.",
             terms="Prepared statement: SQL with placeholders executed separately from data; Session: server-side state linked to a browser cookie",
-            tasks="""
-basic|Connect with PDO|Open a SQLite database with PDO and echo connected.||connected|PDO|Wrap in try/catch.
-basic|Prepared select|Prepare a SELECT with a :min placeholder and execute it with a value.||rows|prepare, execute|Bind an array of parameters.
-intermediate|Insert safely|Insert a row using a prepared statement with two placeholders.||1 row|prepare, execute|Never concatenate values.
-intermediate|Hash a password|Hash a password and verify it, echoing verified.||verified|password_hash|Use PASSWORD_DEFAULT.
-advanced|Login session|On valid credentials, store the user id in $_SESSION and echo logged in.||logged in|session|Regenerate the session id.
-""",
             quiz="""
 Why use prepared statements?|They separate data from SQL and prevent injection;They run faster only;They escape HTML;They hash passwords|0|Parameters are never parsed as SQL.|Security
 Which function verifies a password hash?|password_verify;password_check;hash_equals;md5|0|It compares against the stored hash.|Passwords

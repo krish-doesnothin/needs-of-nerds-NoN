@@ -226,25 +226,6 @@
 }
 @media (max-width: 860px) { .journey { grid-template-columns: 1fr; } }
 
-/* Projects ---------------------------------------------------------------- */
-.project-tile {
-  border-radius: 16px; overflow: hidden; border: 1px solid var(--line);
-  background: rgba(17, 22, 48, 0.7); display: flex; flex-direction: column;
-  transition: transform .3s var(--spring), border-color .3s;
-}
-.project-tile:hover { transform: translateY(-4px); border-color: rgba(54, 217, 255, 0.4); }
-.project-visual {
-  height: 96px; display: grid; place-items: center; font-size: 1.6rem;
-  background:
-    radial-gradient(280px 120px at 30% 10%, rgba(118, 46, 255, 0.4), transparent 70%),
-    linear-gradient(135deg, #151A3A, #0D1025);
-  border-bottom: 1px solid var(--line);
-}
-.project-tile .body { padding: 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-.project-tile h3 { font-size: .96rem; margin: 0; }
-.project-tile p { color: var(--muted); font-size: .82rem; margin: 0; }
-.project-tile .foot { margin-top: auto; padding-top: 10px; }
-
 /* Why choose -------------------------------------------------------------- */
 .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .why-card { padding: 22px; border-radius: 16px; background: rgba(17, 22, 48, 0.6); border: 1px solid var(--line); transition: border-color .25s, background .25s; }
@@ -253,20 +234,6 @@
 .why-card h3 { font-size: .98rem; }
 .why-card p { color: var(--muted); font-size: .85rem; margin: 0; }
 @media (max-width: 860px) { .why-grid { grid-template-columns: 1fr; } }
-
-/* Achievement preview ------------------------------------------------------ */
-.achievement-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.ach-preview {
-  text-align: center; padding: 22px 14px; border-radius: 16px;
-  background: linear-gradient(160deg, rgba(255, 198, 92, 0.07), rgba(17, 22, 48, 0.7));
-  border: 1px solid rgba(255, 198, 92, 0.22);
-  transition: transform .3s var(--spring);
-}
-.ach-preview:hover { transform: translateY(-4px) rotate(-1deg); }
-.ach-preview .icon { font-size: 1.9rem; display: block; margin-bottom: 8px; }
-.ach-preview strong { display: block; font-size: .86rem; }
-.ach-preview small { font-size: .72rem; }
-@media (max-width: 760px) { .achievement-strip { grid-template-columns: repeat(2, 1fr); } }
 
 /* CTA + footer ------------------------------------------------------------ */
 .cta-band {

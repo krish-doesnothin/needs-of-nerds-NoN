@@ -18,13 +18,6 @@ COURSE = course(
             mistakes="Reassigning a final variable; Using const with a value only known at runtime",
             notes="DartPad runs Dart in the browser; flutter run builds an app.",
             terms="final: a variable assigned once at runtime; const: a value known and fixed at compile time",
-            tasks="""
-basic|Hello Dart|Print Hello, nerd! from main.||Hello, nerd!|print|Declare void main.
-basic|Two lines|Print your name and language on two lines.||Ada\nDart|print|Two calls.
-intermediate|Interpolation|Print Ada has 750 XP using interpolation.||Ada has 750 XP|interpolation|Use $variable.
-intermediate|final vs const|Declare a final and a const value and print both.||1 3|final, const|Pick literal values.
-advanced|Expression interpolation|Print the result of 6 * 7 inside a sentence using ${}.||The answer is 42|interpolation|Use ${expression}.
-""",
             quiz="""
 Which value is fixed at compile time?|const;final;var;late|0|const requires a compile-time constant.|Declarations
 Where does a Dart program start?|main;run;init;start|0|Execution begins at main.|Programs
@@ -41,13 +34,6 @@ Where does a Dart program start?|main;run;init;start|0|Execution begins at main.
             mistakes="Using ! on a value that might be null and crashing; Forgetting that int and double are distinct types",
             notes="Prefer ?? and pattern checks over ! in production code.",
             terms="Nullable type: a type that permits null, written with ?; Null assertion: ! promising a value is not null",
-            tasks="""
-basic|Typed variable|Declare an int, a double and a String and print them.||1 1.5 Ada|types|Annotate each.
-basic|Nullable fallback|Declare a nullable String and print a fallback with ??||guest|??|Leave it unassigned.
-intermediate|Safe method call|Print the length of a nullable String with ?. and a fallback.||0|?.|Combine with ??.
-intermediate|Parse a number|Use int.tryParse on "42" and print the result.||42|tryParse|It returns int?.
-advanced|Nullable record|Declare a nullable int, add 1 only when present and print the sum or 0.||42|if, null|Null check before use.
-""",
             quiz="""
 What does String? allow?|null;Only empty strings;Only numbers;Nothing|0|The ? makes the type nullable.|Null safety
 What does ?? do?|Supplies a fallback when null;Forces non-null;Compares values;Converts types|0|It returns the right side when null.|Operators
@@ -64,13 +50,6 @@ What does ?? do?|Supplies a fallback when null;Forces non-null;Compares values;C
             mistakes="Forgetting toList() after map and expecting a List; Using positional where named parameters were declared",
             notes="Named parameters use braces; required marks a named parameter as mandatory.",
             terms="Named parameter: an optional parameter passed by name in braces; Iterable: a lazily evaluated sequence",
-            tasks="""
-basic|Add function|Write int add(int a, int b) and print add(2, 3).||5|functions|Return an int.
-basic|Named parameter|Write greet({String name = "nerd"}) and print greet().||Hello, nerd|named parameters|Use braces.
-intermediate|Filter a list|Print only values above 10 from a list.||[20]|where|Call toList.
-intermediate|Map a list|Print squares of [1, 2, 3].||[1, 4, 9]|map|Use toList.
-advanced|Map lookup|Create a Map<String, int> and print a value with a fallback.||750|Map|Use [] with ??.
-""",
             quiz="""
 Which parameters are optional by default?|Named parameters in braces;Positional parameters;Required only;All parameters|0|Braces mark named optionals.|Functions
 Which method filters an iterable?|where;map;reduce;toList|0|where keeps matching items.|Collections
@@ -87,13 +66,6 @@ Which method filters an iterable?|where;map;reduce;toList|0|where keeps matching
             mistakes="Forgetting that final fields must be set in the constructor; Using extends when a mixin is the right tool",
             notes="Cascade syntax (..) calls several methods on the same object.",
             terms="Named constructor: an alternative constructor such as Student.fresh; Mixin: reusable behaviour added with with",
-            tasks="""
-basic|Simple class|Create a class with a final name and print an instance.||Ada|class|Use a constructor parameter.
-basic|toString override|Override toString so printing shows the name.||Ada|@override|Return a string.
-intermediate|Named constructor|Add Student.fresh that sets xp to 0 and use it.||0|named constructor|Use : xp = 0.
-intermediate|Mutable field|Add addXp that updates a non-final xp field.||50|mutation|Remove final.
-advanced|Mixin behaviour|Create a mixin with describe() and apply it to a subclass.||ready|mixin, with|Use the with keyword.
-""",
             quiz="""
 Which adds reusable behaviour without inheritance?|A mixin;An interface;A factory;A constant|0|Mixins are applied with with.|Mixins
 What does final mean for a field?|It cannot be reassigned;It is private;It is static;It is optional|0|Final fields are set once.|Fields
@@ -110,13 +82,6 @@ What does final mean for a field?|It cannot be reassigned;It is private;It is st
             mistakes="Forgetting await and printing a Future instance; Not handling a rejected Future, which surfaces as an uncaught error",
             notes="Use Future.wait to run several futures concurrently and collect their results.",
             terms="Future: a value that will be available later; Stream: a sequence of asynchronous events",
-            tasks="""
-basic|Async value|Write a function returning Future<int> with 42 and print it with await.||42|Future, async|Use await inside main.
-basic|Error handling|Make an async function throw and catch it, printing the message.||failed|try/catch|Throw inside async.
-intermediate|Delay|Write a function that awaits Future.delayed and returns done.||done|Future.delayed|Pass a Duration.
-intermediate|Stream values|Create a stream yielding 1, 2 and 3, then print each.||1 2 3|async*, yield|Use await for.
-advanced|Parallel futures|Run two futures with Future.wait and print both results.||[1, 2]|Future.wait|Await the list.
-""",
             quiz="""
 What represents a single asynchronous value?|Future;Stream;List;Map|0|Future resolves once.|Async
 Which keyword produces stream values?|yield;return;await;emit|0|async* functions yield values.|Streams

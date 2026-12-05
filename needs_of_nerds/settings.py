@@ -18,10 +18,7 @@ INSTALLED_APPS = [
     "accounts",
     "courses",
     "quizzes",
-    "practice",
-    "playgrounds",
     "gamification",
-    "projects_app",
     "handbook",
     "dashboard",
 ]
@@ -88,7 +85,3 @@ LOGOUT_REDIRECT_URL = "core:landing"
 SESSION_COOKIE_AGE = 60 * 60 * 24 * 14
 SESSION_SAVE_EVERY_REQUEST = True
 X_FRAME_OPTIONS = "SAMEORIGIN"
-
-# Execution is deliberately disabled. Django only stores submissions until a
-# sandboxed execution worker and the matching language runtimes exist.
-CODE_EXECUTION_ENABLED = False

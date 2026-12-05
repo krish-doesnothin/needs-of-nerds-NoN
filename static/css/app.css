@@ -415,15 +415,6 @@ pre.code .n { color: #FFD98F; }
 .section-heading h2 { margin: 0; font-size: 1.05rem; }
 .section-heading .line { flex: 1; height: 1px; background: var(--line); }
 
-/* Playground -------------------------------------------------------------- */
-.playground-grid { display: grid; grid-template-columns: 1.35fr .85fr; gap: 18px; align-items: start; }
-.editor { width: 100%; min-height: 380px; background: #05060F; border-radius: 12px; border: 1px solid rgba(126, 143, 255, 0.22); padding: 14px; font-family: "JetBrains Mono", Consolas, monospace; font-size: .84rem; line-height: 1.6; color: #D7E3FF; tab-size: 4; }
-.editor:focus { outline: none; border-color: var(--purple-soft); box-shadow: 0 0 0 3px rgba(118, 46, 255, 0.2); }
-.preview-frame { width: 100%; min-height: 260px; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
-.snippet { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 9px; background: rgba(7, 8, 23, 0.5); }
-.snippet pre { margin: 8px 0 0; max-height: 110px; overflow: auto; font-size: .75rem; color: #B9C6E8; }
-.snippet-head { display: flex; justify-content: space-between; gap: 8px; font-size: .78rem; color: var(--muted); }
-
 /* Quiz -------------------------------------------------------------------- */
 .quiz-question { padding: 20px; border-radius: var(--radius); background: rgba(17, 22, 48, 0.75); border: 1px solid var(--line); margin-bottom: 16px; }
 .quiz-question h3 { font-size: .98rem; margin-bottom: 12px; }
@@ -438,16 +429,7 @@ pre.code .n { color: #FFD98F; }
 .score-hero.pass .score { color: var(--green); text-shadow: 0 0 40px rgba(56, 230, 160, 0.4); }
 .score-hero.fail .score { color: var(--danger); text-shadow: 0 0 40px rgba(255, 107, 138, 0.35); }
 
-/* Profile / achievements --------------------------------------------------- */
-.badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
-.badge { text-align: center; padding: 16px 10px; border-radius: 14px; border: 1px solid var(--line); background: rgba(7, 8, 23, 0.45); transition: transform .25s var(--spring), border-color .25s; }
-.badge:hover { transform: translateY(-3px); border-color: rgba(155, 92, 255, 0.45); }
-.badge .icon { font-size: 1.7rem; display: block; margin-bottom: 8px; filter: grayscale(1); opacity: .4; }
-.badge.earned .icon { filter: none; opacity: 1; }
-.badge strong { display: block; font-size: .8rem; }
-.badge small { font-size: .68rem; }
-.badge.earned { border-color: rgba(255, 198, 92, 0.4); background: rgba(255, 198, 92, 0.06); }
-
+/* Profile ----------------------------------------------------------------- */
 .hero-level { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 .level-copy { flex: 1; min-width: 220px; }
 .level-copy h2 { margin-bottom: 4px; }
@@ -479,7 +461,6 @@ pre.code .n { color: #FFD98F; }
 @media (max-width: 1080px) {
   .grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid.side { grid-template-columns: 1fr; }
-  .playground-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 900px) {
@@ -512,7 +493,6 @@ pre.code .n { color: #FFD98F; }
   .stat-card { padding: 15px; }
   .stat-card .value { font-size: 1.35rem; }
   .ring { width: 112px; height: 112px; }
-  .editor { min-height: 300px; font-size: .8rem; }
   .topbar h1 { font-size: 1.05rem; }
   .page-head { margin-bottom: 18px; }
   .btn { padding: 10px 16px; }
