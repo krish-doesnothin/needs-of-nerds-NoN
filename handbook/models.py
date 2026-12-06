@@ -11,6 +11,7 @@ DRIVE_PATH_RE = re.compile(r"/(file|document|presentation|spreadsheets)/d/([A-Za
 
 class HandbookEntry(models.Model):
     CATEGORIES = [
+        ("Web dev", "Web dev"),
         ("Practice", "Practice"),
         ("syntax", "Syntax reference"),
         ("definitions", "Definitions"),
