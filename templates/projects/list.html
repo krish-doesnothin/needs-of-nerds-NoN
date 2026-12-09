@@ -1,0 +1,27 @@
+{% extends "base_app.html" %}
+{% block title %}Projects — Needs Of Nerds{% endblock %}
+{% block page_title %}Projects{% endblock %}
+{% block page_sub %}Intermediate projects for every language. Each one has its own problem statement.{% endblock %}
+
+{% block content %}
+{% for row in rows %}
+<div class="section-heading" style="margin-top: {% if forloop.first %}0{% else %}30px{% endif %};">
+  <h2>{{ row.language.icon }} {{ row.language.name }}</h2>
+  <span class="line"></span>
+  <span class="small muted">Intermediate</span>
+</div>
+<div class="grid auto" style="margin-top: 14px;">
+  {% for project in row.projects %}
+  <article class="card course-card">
+    <h3>{{ project.title }}</h3>
+    <p class="desc">{{ project.problem_statement|truncatechars:160 }}</p>
+    <div class="foot">
+      <a class="btn btn-sm btn-primary" href="{% url 'projects:detail' row.language.slug project.slug %}">View project →</a>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% empty %}
+<div class="card"><p class="muted">No projects yet. Run <code>python manage.py seed_projects</code>.</p></div>
+{% endfor %}
+{% endblock %}

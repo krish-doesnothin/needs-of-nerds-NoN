@@ -21,6 +21,7 @@ INSTALLED_APPS = [
     "gamification",
     "handbook",
     "dashboard",
+    "projects",
 ]
 
 MIDDLEWARE = [

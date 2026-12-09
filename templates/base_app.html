@@ -24,6 +24,7 @@
       <span class="nav-label">Learn</span>
       <a class="nav-link {% if current == 'dashboard:home' %}active{% endif %}" href="{% url 'dashboard:home' %}"><i>▦</i> Dashboard</a>
       <a class="nav-link {% if current == 'courses:list' or current == 'courses:detail' or current == 'courses:chapter' %}active{% endif %}" href="{% url 'courses:list' %}"><i>▤</i> Courses</a>
+      <a class="nav-link {% if current == 'projects:list' or current == 'projects:detail' %}active{% endif %}" href="{% url 'projects:list' %}"><i>◆</i> Projects</a>
       <a class="nav-link {% if current == 'handbook:index' or current == 'handbook:detail' %}active{% endif %}" href="{% url 'handbook:index' %}"><i>❐</i> Handbook</a>
     </nav>
 
@@ -59,6 +60,7 @@
     <nav class="mobile-nav">
       <a class="{% if current == 'dashboard:home' %}active{% endif %}" href="{% url 'dashboard:home' %}">Dashboard</a>
       <a class="{% if current == 'courses:list' %}active{% endif %}" href="{% url 'courses:list' %}">Courses</a>
+      <a class="{% if current == 'projects:list' %}active{% endif %}" href="{% url 'projects:list' %}">Projects</a>
       <a class="{% if current == 'handbook:index' %}active{% endif %}" href="{% url 'handbook:index' %}">Handbook</a>
       <a class="{% if current == 'accounts:profile' %}active{% endif %}" href="{% url 'accounts:profile' %}">Profile</a>
       {% if request.user.is_staff %}<a href="{% url 'dashboard:manage' %}">Admin</a>{% endif %}

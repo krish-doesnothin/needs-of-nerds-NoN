@@ -1,0 +1,38 @@
+{% extends "base_app.html" %}
+{% block title %}{{ project.title }} — Needs Of Nerds{% endblock %}
+{% block page_title %}{{ project.title }}{% endblock %}
+{% block page_sub %}{{ language.name }} · Intermediate project{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h3>Problem statement</h3>
+  <p>{{ project.problem_statement }}</p>
+</div>
+
+{% if project.requirements %}
+<div class="card" style="margin-top: 20px;">
+  <h3>Requirements</h3>
+  <ul>
+    {% for item in project.requirements %}<li>{{ item }}</li>{% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+{% if project.stretch_goal %}
+<div class="card" style="margin-top: 20px;">
+  <h3>Stretch goal</h3>
+  <p>{{ project.stretch_goal }}</p>
+</div>
+{% endif %}
+
+<div class="card" style="margin-top: 20px;">
+  <h3>More {{ language.name }} projects</h3>
+  <ul>
+    {% for other in siblings %}
+      <li><a href="{% url 'projects:detail' language.slug other.slug %}">{{ other.title }}</a></li>
+    {% endfor %}
+  </ul>
+</div>
+
+<p style="margin-top: 20px;"><a class="btn btn-sm" href="{% url 'projects:list' %}">← All projects</a></p>
+{% endblock %}
