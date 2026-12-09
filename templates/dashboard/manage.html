@@ -1,0 +1,82 @@
+{% extends "base_app.html" %}
+{% block title %}Admin panel — Needs Of Nerds{% endblock %}
+{% block page_title %}Administration{% endblock %}
+{% block page_sub %}Platform health, learner activity and content shortcuts.{% endblock %}
+
+{% block topbar_actions %}
+<a class="btn btn-primary btn-sm" href="/admin/courses/language/add/">+ Add language</a>
+{% endblock %}
+
+{% block content %}
+<div class="grid three" style="margin-bottom: 18px;">
+  <div class="card stat-card"><span class="stat-icon">▤</span><div><div class="value">{{ counts.languages }}</div><div class="label">Languages</div></div></div>
+  <div class="card stat-card"><span class="stat-icon">❐</span><div><div class="value">{{ counts.chapters }}</div><div class="label">Chapters</div></div></div>
+  <div class="card stat-card"><span class="stat-icon">★</span><div><div class="value">{{ counts.students }}</div><div class="label">Student profiles</div></div></div>
+</div>
+
+<div class="grid three" style="margin-bottom: 18px;">
+  <div class="card stat-card"><span class="stat-icon">◈</span><div><div class="value">{{ counts.quizzes }}</div><div class="label">Quiz attempts</div></div></div>
+  <div class="card stat-card"><span class="stat-icon">▦</span><div><div class="value">{{ counts.enrollments }}</div><div class="label">Enrollments</div></div></div>
+  <div class="card stat-card"><span class="stat-icon">✓</span><div><div class="value">{{ pass_rate }}%</div><div class="label">Quiz pass rate</div></div></div>
+</div>
+
+<div class="grid side">
+  <div style="display: flex; flex-direction: column; gap: 18px;">
+    <article class="card">
+      <div class="card-title"><h2>Recent quiz attempts</h2><a class="card-link" href="/admin/quizzes/quizattempt/">All attempts →</a></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Student</th><th>Chapter</th><th>Score</th><th>Result</th></tr></thead>
+          <tbody>
+            {% for attempt in attempts %}
+            <tr>
+              <td>{{ attempt.user.username }}</td>
+              <td>{{ attempt.chapter.title|truncatechars:32 }}</td>
+              <td>{{ attempt.percent }}%</td>
+              <td><span class="tag {% if attempt.passed %}basic{% else %}advanced{% endif %}">{% if attempt.passed %}Passed{% else %}Retry{% endif %}</span></td>
+            </tr>
+            {% empty %}<tr><td colspan="4" class="muted">No attempts yet.</td></tr>{% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+  </div>
+
+  <aside style="display: flex; flex-direction: column; gap: 18px;">
+    <article class="card">
+      <h3>Content management</h3>
+      <div class="list">
+        <a class="nav-course" href="/admin/courses/language/">Languages &amp; chapters</a>
+        <a class="nav-course" href="/admin/courses/category/">Categories</a>
+        <a class="nav-course" href="/admin/quizzes/quizquestion/">Quiz questions</a>
+        <a class="nav-course" href="/admin/handbook/handbookentry/">Handbook entries</a>
+        <a class="nav-course" href="/admin/gamification/achievement/">Achievements</a>
+        <a class="nav-course" href="/admin/core/announcement/">Announcements</a>
+        <a class="nav-course" href="/admin/accounts/profile/">Student profiles</a>
+      </div>
+    </article>
+
+    <article class="card flat">
+      <h3>Top learners</h3>
+      <div class="list">
+        {% for learner in learners %}
+        <div class="list-row" style="padding: 8px 0;">
+          <span class="avatar" style="width: 28px; height: 28px; flex-basis: 28px; font-size: .68rem;">{{ learner.initials }}</span>
+          <div class="grow"><strong style="font-size: .84rem;">{{ learner.name }}</strong><small>{{ learner.level_info.name }}</small></div>
+          <span class="tag cyan">{{ learner.xp }} XP</span>
+        </div>
+        {% empty %}<p class="small muted">No learners yet.</p>{% endfor %}
+      </div>
+    </article>
+
+    <article class="card flat">
+      <h3>Announcements</h3>
+      {% for note in announcements %}
+      <div class="callout" style="margin-bottom: 10px;"><h4>{{ note.title }}</h4>{{ note.body|truncatewords:18 }}</div>
+      {% empty %}<p class="small muted">No announcements.</p>{% endfor %}
+      <a class="btn btn-ghost btn-block btn-sm" href="/admin/core/announcement/add/">Publish announcement</a>
+    </article>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block body_class %}app-body{% endblock %}
+
+{% block body %}
+{% with current=request.resolver_match.view_name %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="{% url 'core:landing' %}">
+      <span class="brand-mark">&lt;/&gt;</span>
+      <span>Needs Of Nerds<small>Think. Code. Create.</small></span>
+    </a>
+
+    {% if profile %}
+    <div class="profile-chip">
+      <span class="avatar">{{ profile.initials }}</span>
+      <div class="grow">
+        <strong>{{ profile.name }}</strong>
+        <span>{{ level.label }}</span>
+      </div>
+    </div>
+    {% endif %}
+
+    <nav class="nav-group">
+      <span class="nav-label">Learn</span>
+      <a class="nav-link {% if current == 'dashboard:home' %}active{% endif %}" href="{% url 'dashboard:home' %}"><i>▦</i> Dashboard</a>
+      <a class="nav-link {% if current == 'courses:list' or current == 'courses:detail' or current == 'courses:chapter' %}active{% endif %}" href="{% url 'courses:list' %}"><i>▤</i> Courses</a>
+      <a class="nav-link {% if current == 'handbook:index' or current == 'handbook:detail' %}active{% endif %}" href="{% url 'handbook:index' %}"><i>❐</i> Handbook</a>
+    </nav>
+
+    <nav class="nav-group">
+      <span class="nav-label">Progress</span>
+      <a class="nav-link {% if current == 'accounts:profile' %}active{% endif %}" href="{% url 'accounts:profile' %}"><i>⚙</i> Profile</a>
+      {% if request.user.is_staff %}
+      <a class="nav-link {% if current == 'dashboard:manage' %}active{% endif %}" href="{% url 'dashboard:manage' %}"><i>◱</i> Admin panel</a>
+      <a class="nav-link" href="/admin/"><i>⌗</i> Django admin</a>
+      {% endif %}
+    </nav>
+
+    {% if sidebar_courses %}
+    <nav class="nav-group">
+      <span class="nav-label">My courses</span>
+      <div class="nav-courses">
+        {% for course in sidebar_courses %}
+        <a class="nav-course" href="{% url 'courses:detail' course.slug %}"><b>{{ course.icon }}</b> {{ course.name }}</a>
+        {% endfor %}
+      </div>
+    </nav>
+    {% endif %}
+
+    <div class="sidebar-foot">
+      <form method="post" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button class="btn btn-ghost btn-sm btn-block" type="submit">Sign out</button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="main">
+    <nav class="mobile-nav">
+      <a class="{% if current == 'dashboard:home' %}active{% endif %}" href="{% url 'dashboard:home' %}">Dashboard</a>
+      <a class="{% if current == 'courses:list' %}active{% endif %}" href="{% url 'courses:list' %}">Courses</a>
+      <a class="{% if current == 'handbook:index' %}active{% endif %}" href="{% url 'handbook:index' %}">Handbook</a>
+      <a class="{% if current == 'accounts:profile' %}active{% endif %}" href="{% url 'accounts:profile' %}">Profile</a>
+      {% if request.user.is_staff %}<a href="{% url 'dashboard:manage' %}">Admin</a>{% endif %}
+    </nav>
+
+    <header class="topbar">
+      <div>
+        <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+        <span class="sub">{% block page_sub %}Keep building, one chapter at a time.{% endblock %}</span>
+      </div>
+      <div class="topbar-right">
+        {% if profile %}
+        <span class="pill xp">◈ {{ profile.xp }} XP</span>
+        {% endif %}
+        {% block topbar_actions %}{% endblock %}
+      </div>
+    </header>
+
+    <main class="content">
+      {% if messages %}
+      <div class="messages">
+        {% for message in messages %}
+        <div class="message {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endwith %}
+{% endblock %}

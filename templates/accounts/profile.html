@@ -1,0 +1,48 @@
+{% extends "base_app.html" %}
+{% block title %}My profile — Needs Of Nerds{% endblock %}
+{% block page_title %}My profile{% endblock %}
+{% block page_sub %}Your account details, level and learning identity.{% endblock %}
+
+{% block content %}
+<div class="grid side">
+  <article class="card">
+    <h2>Profile details</h2>
+    <p class="small muted">Username <strong>{{ request.user.username }}</strong> · joined {{ request.user.date_joined|date:"M j, Y" }}</p>
+    <form method="post" action="{% url 'accounts:profile' %}">
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}<small class="helptext">{{ field.help_text|safe }}</small>{% endif %}
+        {% if field.errors %}<ul class="errorlist">{% for error in field.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+      {% endfor %}
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">Save profile</button>
+        <a class="btn btn-ghost" href="{% url 'dashboard:home' %}">Back to dashboard</a>
+      </div>
+    </form>
+  </article>
+
+  <aside style="display: flex; flex-direction: column; gap: 16px;">
+    <article class="card center">
+      <span class="avatar" style="width: 78px; height: 78px; margin: 0 auto 12px; font-size: 1.4rem;">{{ profile.initials }}</span>
+      <h2 style="margin-bottom: 2px;">{{ profile.name }}</h2>
+      <span class="tag">{{ level.label }}</span>
+      <div class="mt-2">
+        <div class="bar"><span style="width: {{ level.percent }}%"></span></div>
+        <div class="bar-label"><span>{{ profile.xp }} XP</span><span>{% if level.next_at %}{{ level.next_at }} XP{% else %}Max{% endif %}</span></div>
+      </div>
+    </article>
+    <article class="card flat">
+      <h3>Account security</h3>
+      <p class="small muted">Passwords are hashed by Django and never stored in plain text. Sessions expire after two weeks of inactivity.</p>
+      <form method="post" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button class="btn btn-ghost btn-block btn-sm" type="submit">Sign out</button>
+      </form>
+    </article>
+  </aside>
+</div>
+{% endblock %}

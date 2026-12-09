@@ -1,0 +1,25 @@
+<article class="card course-card">
+  <div class="top">
+    <span class="lang-icon" style="border-color: {{ language.accent }}66; color: #fff; background: {{ language.accent }}22;">{{ language.icon }}</span>
+    <div class="grow">
+      <h3>{{ language.name }}</h3>
+      <span class="tag {% if language.difficulty == 'Beginner' %}basic{% elif language.difficulty == 'Intermediate' %}intermediate{% else %}advanced{% endif %}">{{ language.difficulty }}</span>
+    </div>
+  </div>
+  <p class="desc">{{ language.tagline }}</p>
+  <div class="course-meta">
+    <span><b>{{ language.chapter_count }}</b> chapters</span>
+    <span><b>{{ language.estimated_hours }}h</b> to finish</span>
+  </div>
+  {% if progress %}
+  <div>
+    <div class="bar-label"><span>{{ progress.done }}/{{ progress.total }} chapters</span><span>{{ progress.percent }}%</span></div>
+    <div class="bar thin"><span style="width: {{ progress.percent }}%"></span></div>
+  </div>
+  {% endif %}
+  <div class="foot">
+    <a class="btn btn-sm btn-primary" href="{% url 'courses:detail' language.slug %}">
+      {% if progress and progress.done %}Continue{% else %}Start Learning{% endif %} →
+    </a>
+  </div>
+</article>

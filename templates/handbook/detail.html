@@ -1,0 +1,61 @@
+{% extends "base_app.html" %}
+{% block title %}{{ entry.title }} — Handbook — Needs Of Nerds{% endblock %}
+{% block page_title %}{{ entry.title }}{% endblock %}
+{% block page_sub %}{{ entry.category_label }}{% if entry.language %} · {{ entry.language.name }}{% endif %}{% if entry.has_pdf %} · PDF · {{ entry.pdf_source }}{% endif %}{% endblock %}
+
+{% block content %}
+<div class="grid side">
+  <article class="card">
+    {% if entry.summary %}<p style="color: #C7CEEA; font-size: 1rem;">{{ entry.summary }}</p>{% endif %}
+
+    {% if entry.has_pdf %}
+      <div class="flex" style="gap: 10px; flex-wrap: wrap; margin: 10px 0 16px;">
+        <a class="btn btn-primary" href="{{ entry.pdf_url }}" target="_blank" rel="noopener noreferrer">Open PDF ↗</a>
+        <span class="tag">{{ entry.pdf_source }}</span>
+      </div>
+
+      {% if entry.embed_url %}
+      <div style="border: 1px solid rgba(155, 92, 255, 0.35); border-radius: 14px; overflow: hidden; background: #0D1025;">
+        <iframe src="{{ entry.embed_url }}" title="{{ entry.title }} PDF" style="width: 100%; height: 72vh; min-height: 420px; border: 0; display: block;" loading="lazy" referrerpolicy="no-referrer"></iframe>
+      </div>
+      <p class="small muted mt-1">PDF yahan load nahi ho raha? <a href="{{ entry.pdf_url }}" target="_blank" rel="noopener noreferrer">naye tab mein kholo ↗</a></p>
+      {% else %}
+      <p class="small muted">{{ entry.pdf_source }} ka PDF site ke andar embed nahi hota — upar wale “Open PDF” button se naye tab mein khulega.</p>
+      {% endif %}
+    {% else %}
+      <div class="card flat center" style="padding: 28px 18px;">
+        <p class="muted" style="margin: 0 0 6px;">Is section ka PDF abhi add nahi hua.</p>
+        <p class="small muted" style="margin: 0;">Admin <code>/admin/ → Handbook entries</code> mein is row ka <strong>PDF</strong> column bharega, phir yahan link aur preview dikh jayega.</p>
+      </div>
+    {% endif %}
+
+    <div class="divider"></div>
+    <form class="inline-form" method="post" action="{% url 'handbook:bookmark' entry.pk %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{% url 'handbook:detail' entry.pk %}">
+      <button class="btn {% if saved %}btn-ghost{% else %}btn-primary{% endif %} btn-sm" type="submit">{% if saved %}★ Remove bookmark{% else %}☆ Bookmark this section{% endif %}</button>
+      <a class="btn btn-ghost btn-sm" href="{% url 'handbook:index' %}">Back to handbook</a>
+    </form>
+  </article>
+
+  <aside style="display: flex; flex-direction: column; gap: 16px;">
+    <article class="card flat">
+      <h3>More sections</h3>
+      <div class="list">
+        {% for item in related %}
+        <a class="nav-course" href="{% url 'handbook:detail' item.pk %}"><span>{{ item.title }}</span>{% if item.has_pdf %}<span class="tag">PDF</span>{% endif %}</a>
+        {% empty %}
+        <p class="small muted" style="margin: 0;">No related sections.</p>
+        {% endfor %}
+      </div>
+    </article>
+    <article class="card flat">
+      <h3>Keep building</h3>
+      <p class="small muted">Apply this handbook in the matching course.</p>
+      {% if entry.language %}
+      <a class="btn btn-ghost btn-block btn-sm" href="{% url 'courses:detail' entry.language.slug %}">{{ entry.language.name }} course →</a>
+      {% endif %}
+    </article>
+  </aside>
+</div>
+{% endblock %}

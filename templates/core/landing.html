@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Needs Of Nerds — Think. Code. Create. Conquer.{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/landing.css' %}">{% endblock %}
+
+{% block body %}
+<div class="landing">
+  <nav class="landing-nav">
+    <a class="brand" href="{% url 'core:landing' %}">
+      <span class="brand-mark">&lt;/&gt;</span>
+      <span>Needs Of Nerds<small>Think. Code. Create. Conquer.</small></span>
+    </a>
+    <div class="landing-links">
+      <a href="#languages">Languages</a>
+      <a href="#journey">Journey</a>
+      <a href="#why">Why us</a>
+    </div>
+    <div class="landing-actions">
+      {% if request.user.is_authenticated %}
+        <a class="btn btn-primary btn-sm" href="{% url 'dashboard:home' %}">Dashboard →</a>
+      {% else %}
+        <a class="btn btn-ghost btn-sm" href="{% url 'accounts:login' %}">Login</a>
+        <a class="btn btn-primary btn-sm" href="{% url 'accounts:register' %}">Sign Up</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">Programming academy · beginner to advanced</span>
+      <h1>Your Coding<br>Journey <span class="accent">Starts Here.</span></h1>
+      <p class="hero-lead">
+        Master programming from your very first line of code to advanced, professional work.
+        Structured lessons, chapter quizzes and a PDF handbook for every section — all in
+        one focused platform.
+      </p>
+      <div class="hero-points">
+        <span>{{ stats.languages }} full courses</span>
+        <span>{{ stats.chapters }} chapters</span>
+      </div>
+      <div class="hero-cta">
+        {% if request.user.is_authenticated %}
+          <a class="btn btn-primary" href="{% url 'dashboard:home' %}">Go to Dashboard →</a>
+        {% else %}
+          <a class="btn btn-primary" href="{% url 'accounts:register' %}">Start Learning →</a>
+        {% endif %}
+        <a class="btn btn-ghost" href="{% url 'courses:list' %}">Explore Courses</a>
+      </div>
+
+      <div class="code-cards">
+        <div class="mini-code"><b>python</b><span class="b">print</span>(<span class="g">"Hello, nerd"</span>)</div>
+        <div class="mini-code"><b>rust</b><span class="k">let</span> x: <span class="y">i32</span> = 7;</div>
+        <div class="mini-code"><b>sql</b><span class="b">SELECT</span> * <span class="b">FROM</span> xp;</div>
+      </div>
+    </div>
+
+    <div class="scene" aria-hidden="true">
+      <div class="floating-symbols">
+        <span>{ }</span><span>&lt;/&gt;</span><span>#</span><span>=&gt;</span><span>; )</span>
+      </div>
+      <div class="chip py"><b>Py</b> Python</div>
+      <div class="chip c"><b>C</b> C</div>
+      <div class="chip cpp"><b>C++</b> C++</div>
+      <div class="chip js"><b>JS</b> JavaScript</div>
+      <div class="chip sql"><b>SQL</b> SQL</div>
+      <div class="chip java"><b>J</b> Java</div>
+      <div class="scene-stage">
+        <div class="laptop">
+          <div class="laptop-screen">
+            <div class="dot-row"><i></i><i></i><i></i></div>
+            <div class="code-line c1"></div>
+            <div class="code-line c2"></div>
+            <div class="code-line c3"></div>
+            <div class="code-line c4"></div>
+            <div class="code-line c5"></div>
+            <div class="big-code">&lt;/&gt;</div>
+          </div>
+          <div class="laptop-base"></div>
+        </div>
+        <div class="laptop-shadow"></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="stats-strip" aria-label="Platform statistics">
+    <div class="stat"><i>▤</i><div><strong>{{ stats.languages }}</strong><span>Courses &amp; languages</span></div></div>
+    <div class="stat"><i>◈</i><div><strong>{{ stats.chapters }}</strong><span>Structured chapters</span></div></div>
+  </section>
+
+  <section class="section" id="languages">
+    <div class="section-head">
+      <span class="eyebrow">Featured languages</span>
+      <h2>Pick a language. Follow the path.</h2>
+      <p>Every course runs beginner → intermediate → advanced with quizzes that unlock the next chapter.</p>
+    </div>
+    <div class="lang-grid">
+      {% for language in languages %}
+      <a class="lang-tile" href="{% url 'courses:detail' language.slug %}">
+        <span class="lang-icon" style="border-color: {{ language.accent }}66; background: {{ language.accent }}22;">{{ language.icon }}</span>
+        <span>
+          <strong>{{ language.name }}</strong>
+          <small>{{ language.chapter_count }} chapters · {{ language.difficulty }}</small>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="center mt-3"><a class="btn btn-ghost" href="{% url 'courses:list' %}">Browse all {{ stats.languages }} courses →</a></div>
+  </section>
+
+  <section class="section" id="journey">
+    <div class="section-head">
+      <span class="eyebrow">The learning journey</span>
+      <h2>Learn. Practice. Prove it.</h2>
+      <p>A repeatable loop that turns reading into real skill.</p>
+    </div>
+    <div class="journey">
+      <article class="journey-card">
+        <span class="step">Step 01</span>
+        <h3>Study the chapter</h3>
+        <p>Objectives, syntax, worked examples, expected output, common mistakes and a summary — short enough to finish in one sitting.</p>
+        <span class="num">1</span>
+      </article>
+      <article class="journey-card">
+        <span class="step">Step 02</span>
+        <h3>Open the handbook</h3>
+        <p>Every chapter has a matching handbook section with its own PDF — syntax, definitions, commands and common errors, one click away.</p>
+        <span class="num">2</span>
+      </article>
+      <article class="journey-card">
+        <span class="step">Step 03</span>
+        <h3>Pass the quiz, earn XP</h3>
+        <p>Score 60% or higher to complete the chapter and unlock the next one. Perfect scores earn bonus XP.</p>
+        <span class="num">3</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="section-head">
+      <span class="eyebrow">Why Needs Of Nerds</span>
+      <h2>Built like a course, not a content dump.</h2>
+      <p>Server-side progress, honest tooling, and no fake “run” buttons.</p>
+    </div>
+    <div class="why-grid">
+      <article class="why-card"><div class="ico">▤</div><h3>Structured roadmaps</h3><p>Three clear levels per language, ordered so each chapter only depends on what you already know.</p></article>
+      <article class="why-card"><div class="ico">◈</div><h3>Progress that is real</h3><p>Completion, quiz scores and XP live in the database — never in a cookie you can edit.</p></article>
+      <article class="why-card"><div class="ico">❐</div><h3>Handbook on hand</h3><p>PDF handbooks for syntax, definitions, commands and common errors — open or bookmark any section while you build.</p></article>
+      <article class="why-card"><div class="ico">★</div><h3>Motivation with rules</h3><p>XP is awarded once per milestone, so repeating the same quiz cannot inflate your XP.</p></article>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <span class="eyebrow">Ready when you are</span>
+    <h2>Think. Code. Create. Conquer.</h2>
+    <p>Create a free account and start chapter one of any language today. Your XP and progress stay with you.</p>
+    <div class="btn-row">
+      {% if request.user.is_authenticated %}
+        <a class="btn btn-primary" href="{% url 'dashboard:home' %}">Continue learning →</a>
+        <a class="btn btn-ghost" href="{% url 'courses:list' %}">All courses</a>
+      {% else %}
+        <a class="btn btn-primary" href="{% url 'accounts:register' %}">Create free account →</a>
+        <a class="btn btn-ghost" href="{% url 'accounts:login' %}">I already have one</a>
+      {% endif %}
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>
+      <a class="brand" href="{% url 'core:landing' %}"><span class="brand-mark">&lt;/&gt;</span><span>Needs Of Nerds<small>Think. Code. Create. Conquer.</small></span></a>
+      <p>A gamified programming academy: structured courses, chapter quizzes and PDF handbooks.</p>
+    </div>
+    <div>
+      <h4>Learn</h4>
+      <a href="{% url 'courses:list' %}">All courses</a>
+      <a href="{% url 'handbook:index' %}">Handbook</a>
+    </div>
+    <div>
+      <h4>Progress</h4>
+      <a href="{% url 'dashboard:home' %}">Dashboard</a>
+    </div>
+    <div>
+      <h4>Account</h4>
+      <a href="{% url 'accounts:register' %}">Create account</a>
+      <a href="{% url 'accounts:login' %}">Sign in</a>
+      <a href="{% url 'accounts:profile' %}">Profile</a>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <span>© {% now "Y" %} Needs Of Nerds. Built with Django, HTML and CSS.</span>
+    <span>Think. Code. Create. Conquer.</span>
+  </div>
+</div>
+{% endblock %}

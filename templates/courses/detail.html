@@ -1,0 +1,104 @@
+{% extends "base_app.html" %}
+{% block title %}{{ language.name }} course — Needs Of Nerds{% endblock %}
+{% block page_title %}{{ language.name }}{% endblock %}
+{% block page_sub %}{{ language.tagline }}{% endblock %}
+
+{% block content %}
+<div class="grid side">
+  <div>
+    <article class="card glow">
+      <div class="flex" style="gap: 16px; align-items: flex-start;">
+        <span class="lang-icon" style="width: 62px; height: 62px; flex-basis: 62px; font-size: 1.05rem; border-color: {{ language.accent }}77; background: {{ language.accent }}22;">{{ language.icon }}</span>
+        <div class="grow">
+          <div class="flex" style="gap: 8px; flex-wrap: wrap;">
+            <span class="tag">{{ language.category.name }}</span>
+            <span class="tag {% if language.difficulty == 'Beginner' %}basic{% elif language.difficulty == 'Intermediate' %}intermediate{% else %}advanced{% endif %}">{{ language.difficulty }}</span>
+            <span class="tag muted">{{ language.chapter_count }} chapters</span>
+            <span class="tag muted">≈ {{ language.estimated_hours }}h</span>
+          </div>
+          <p class="mt-1" style="color: #C7CEEA;">{{ language.description }}</p>
+        </div>
+      </div>
+      <div class="mt-2">
+        <div class="bar-label"><span>{{ progress.done }} of {{ progress.total }} chapters complete</span><span>{{ progress.percent }}%</span></div>
+        <div class="bar lg"><span style="width: {{ progress.percent }}%"></span></div>
+      </div>
+      <div class="btn-row mt-2">
+        {% if first_open %}
+          <a class="btn btn-primary" href="{% url 'courses:chapter' language.slug first_open.chapter.slug %}">
+            {% if progress.done %}Continue: {{ first_open.chapter.title }}{% else %}Start Learning{% endif %} →
+          </a>
+        {% elif progress.total and progress.done == progress.total %}
+          <span class="pill cyan">Course complete — every chapter passed ✓</span>
+        {% endif %}
+
+      </div>
+    </article>
+
+    {% for key, label, blurb in sections %}
+      <div class="section-heading">
+        <h2>{{ label }}</h2>
+        <span class="line"></span>
+        <span class="small muted">{{ blurb }}</span>
+      </div>
+      <div class="card flat" style="padding: 10px;">
+        {% for state in states %}
+          {% if state.chapter.section == key %}
+          <div class="chapter-item {% if state.completed %}done{% elif not state.unlocked %}locked{% endif %}">
+            <span class="chapter-num">{% if state.completed %}✓{% else %}{{ state.chapter.order }}{% endif %}</span>
+            <div class="grow">
+              <strong>{{ state.chapter.title }}</strong>
+              <small>
+                {{ state.chapter.minutes }} min read{% if state.best %} · best quiz {{ state.best.percent }}%{% endif %}
+              </small>
+            </div>
+            {% if state.completed %}
+              <span class="tag green">Completed</span>
+              <a class="btn btn-ghost btn-sm" href="{% url 'courses:chapter' language.slug state.chapter.slug %}">Review</a>
+            {% elif state.unlocked %}
+              <a class="btn btn-primary btn-sm" href="{% url 'courses:chapter' language.slug state.chapter.slug %}">Open</a>
+            {% else %}
+              <span class="tag muted">🔒 Locked</span>
+            {% endif %}
+          </div>
+          {% endif %}
+        {% endfor %}
+        {% if not states %}
+          <p class="muted" style="padding: 12px;">Chapters for this course are being prepared.</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+
+  <aside style="display: flex; flex-direction: column; gap: 16px;">
+    <article class="card center">
+      <div class="ring" style="--value: {{ progress.percent }}; margin: 6px auto 14px;">
+        <div><b>{{ progress.percent }}%</b><small>complete</small></div>
+      </div>
+      <h3 style="margin-bottom: 4px;">{{ progress.done }}/{{ progress.total }} chapters</h3>
+      <p class="small muted">Finish a chapter by passing its quiz with at least 60%.</p>
+    </article>
+
+    <article class="card">
+      <h3>How unlocking works</h3>
+      <div class="callout cyan">
+        Chapter 1 is open. Every later chapter unlocks when the previous chapter’s quiz is passed.
+      </div>
+      <ul class="small" style="color: #C2C9E6; padding-left: 18px; margin: 0;">
+        <li>Quizzes are graded on the server.</li>
+        <li>Below 60% you can retry immediately.</li>
+        <li>Passing awards XP once, not on every retake.</li>
+        <li>Locked chapters cannot be opened by typing a URL.</li>
+      </ul>
+    </article>
+
+    <article class="card flat">
+      <div class="flex-between">
+        <h3 style="margin: 0;">Reference</h3>
+        <a class="card-link" href="{% url 'handbook:index' %}?language={{ language.slug }}">Handbook →</a>
+      </div>
+      <p class="small muted mt-1">{{ language.name }} PDF handbooks — syntax, definitions, errors and interview notes — live in the handbook.</p>
+    </article>
+  </aside>
+</div>
+{% endblock %}

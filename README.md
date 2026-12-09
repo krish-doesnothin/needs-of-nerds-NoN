@@ -1,0 +1,83 @@
+# NEEDS OF NERDS
+
+**Think. Code. Create. Conquer.**
+
+A gamified programming learning platform built with **only Django, HTML5 and CSS3**.
+No JavaScript, no frontend frameworks, no CSS frameworks. Every interaction is a normal
+HTML form and a Django POST request.
+
+## Run it
+
+```bash
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_platform
+python manage.py runserver 127.0.0.1:8000
+```
+
+Open <http://127.0.0.1:8000/>.
+
+Create an administrator for the content CMS:
+
+```bash
+python manage.py createsuperuser
+```
+
+Then visit `/admin/` for full content management and `/dashboard/manage/` for the
+custom administration overview.
+
+## What is included
+
+- 20 courses: Python (34 chapters), C, C++, Java, C#, HTML, CSS, JavaScript, TypeScript,
+  PHP, Go, Rust, Kotlin, Swift, Ruby, Dart, SQL, R, Bash, and Data Structures & Algorithms.
+- Every chapter has objectives, an explanation, definitions, syntax, a code example,
+  expected output, a real-world note, common mistakes, notes, a summary
+  and 4 quiz questions (2 authored + 1 output prediction + 1 definition, all generated
+  from authored content).
+- Quiz gating at 60%, server-side grading, attempt history and weak-concept feedback.
+- XP, seven levels and badges with one-time XP awards.
+- Handbook with syntax, definitions, commands/errors, revision notes and interview
+  questions, searchable and bookmarkable.
+- Student dashboard and staff administration overview.
+
+## Architecture
+
+```
+needs_of_nerds/      settings, root URLs
+core/                landing page, announcements, context processor
+accounts/            profile, registration, login, profile editing
+courses/             categories, languages, chapters, enrollment, progress, content/
+quizzes/             quiz questions and attempts
+gamification/        XP engine and achievements
+handbook/            reference entries and bookmarks
+dashboard/           student dashboard and staff overview
+templates/           base layout, app shell, page templates
+static/css/          design system, landing, auth
+courses/content/     authored course data (one module per language)
+```
+
+Progress, XP and unlocking are stored in SQLite through the ORM — never in cookies.
+Every XP award uses a unique event key, so repeating a quiz or resubmitting a task cannot farm
+points.
+
+## Code execution
+
+There is no in-browser editor or code runner: the platform never fabricates a result it did
+not actually produce. Running any language would require its compiler/interpreter inside a
+sandboxed worker, which is intentionally outside this deployment.
+
+## Design system
+
+| Token | Value |
+| --- | --- |
+| Background | `#070817` |
+| Secondary background | `#0D1025` |
+| Card | `#111630` |
+| Primary purple | `#762EFF` |
+| Secondary purple | `#9B5CFF` |
+| Cyan | `#36D9FF` |
+| Primary text | `#FFFFFF` |
+| Secondary text | `#A9B0CC` |
+
+Animations, 3D transforms and glow effects are pure CSS. The sidebar collapses to a compact
+scrollable navigation strip under 900px, and all tables scroll horizontally on small screens.

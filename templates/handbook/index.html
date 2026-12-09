@@ -1,0 +1,58 @@
+{% extends "base_app.html" %}
+{% block title %}Programming handbook — Needs Of Nerds{% endblock %}
+{% block page_title %}Programming handbook{% endblock %}
+{% block page_sub %}PDF handbook for every section — uploaded by the admin. {{ entries_count }} sections.{% endblock %}
+
+{% block content %}
+<form class="filter-bar" method="get" action="{% url 'handbook:index' %}">
+  <input class="input" type="search" name="q" value="{{ query }}" placeholder="Search topics, syntax or error messages…">
+  <select name="category">
+    <option value="">All categories</option>
+    {% for key, label in categories %}
+    <option value="{{ key }}" {% if active_category == key %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <select name="language">
+    <option value="">All languages</option>
+    {% for language in languages %}
+    <option value="{{ language.slug }}" {% if active_language == language.slug %}selected{% endif %}>{{ language.name }}</option>
+    {% endfor %}
+  </select>
+  <label class="small muted flex" style="gap: 6px;">
+    <input type="checkbox" name="saved" value="1" {% if bookmarks_only %}checked{% endif %}> Saved only
+  </label>
+  <button class="btn btn-primary btn-sm" type="submit">Search</button>
+  <a class="btn btn-ghost btn-sm" href="{% url 'handbook:index' %}">Clear</a>
+</form>
+
+{% for label, entries in grouped.items %}
+<div class="section-heading" style="margin-top: {% if forloop.first %}0{% else %}28px{% endif %};">
+  <h2>{{ label }}</h2><span class="line"></span><span class="small muted">{{ entries|length }} sections</span>
+</div>
+<div class="grid three" style="margin-top: 14px;">
+  {% for entry in entries %}
+  <article class="card course-card">
+    <div class="flex-between">
+      <span class="tag muted">{{ entry.language.name|default:"General" }}</span>
+      {% if entry.has_pdf %}<span class="tag">PDF · {{ entry.pdf_source }}</span>{% else %}<span class="tag muted">PDF pending</span>{% endif %}
+    </div>
+    <h3>{{ entry.title }}</h3>
+    <p class="desc">{{ entry.summary|truncatewords:18 }}</p>
+    <div class="foot">
+      {% if entry.has_pdf %}
+      <a class="btn btn-primary btn-sm" href="{{ entry.pdf_url }}" target="_blank" rel="noopener noreferrer">Open PDF ↗</a>
+      <a class="btn btn-ghost btn-sm" href="{% url 'handbook:detail' entry.pk %}">Details</a>
+      {% else %}
+      <a class="btn btn-ghost btn-sm" href="{% url 'handbook:detail' entry.pk %}">Section →</a>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% empty %}
+<div class="card center">
+  <p class="muted">No entries matched that search.</p>
+  <a class="btn btn-ghost" href="{% url 'handbook:index' %}">Reset filters</a>
+</div>
+{% endfor %}
+{% endblock %}

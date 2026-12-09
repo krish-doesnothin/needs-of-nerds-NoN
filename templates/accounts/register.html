@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Create account — Needs Of Nerds{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/auth.css' %}">{% endblock %}
+
+{% block body %}
+<div class="auth-page">
+  <section class="auth-side">
+    <a class="brand" href="{% url 'core:landing' %}"><span class="brand-mark">&lt;/&gt;</span><span>Needs Of Nerds<small>Think. Code. Create. Conquer.</small></span></a>
+    <div>
+      <span class="eyebrow">Start learning</span>
+      <h1>Twenty courses. <span class="accent">One path forward.</span></h1>
+      <ul>
+        <li>Structured beginner → advanced chapters</li>
+        <li>Quizzes that unlock the next chapter</li>
+        <li>XP, levels and badges</li>
+      </ul>
+    </div>
+    <div class="auth-orbit">&lt;/&gt;</div>
+  </section>
+
+  <section class="auth-form-wrap">
+    <div class="card auth-card">
+      <span class="eyebrow">Free account</span>
+      <h2>Join Needs Of Nerds</h2>
+      <p class="small muted">Progress is stored in the database against your account.</p>
+
+      {% if form.non_field_errors %}<div class="message error">{{ form.non_field_errors }}</div>{% endif %}
+      <form method="post" action="{% url 'accounts:register' %}">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<small class="helptext">{{ field.help_text|safe }}</small>{% endif %}
+          {% if field.errors %}<ul class="errorlist">{% for error in field.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+        {% endfor %}
+        <button class="btn btn-primary" type="submit">Create account →</button>
+      </form>
+      <p class="auth-alt">Already a nerd? <a href="{% url 'accounts:login' %}">Sign in</a></p>
+      <p class="auth-alt" style="margin-top: 6px;"><a href="{% url 'core:landing' %}">← Back to home</a></p>
+    </div>
+  </section>
+</div>
+{% endblock %}

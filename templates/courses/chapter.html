@@ -1,0 +1,124 @@
+{% extends "base_app.html" %}
+{% block title %}{{ chapter.title }} — {{ language.name }} — Needs Of Nerds{% endblock %}
+{% block page_title %}{{ chapter.title }}{% endblock %}
+{% block page_sub %}{{ language.name }} · Chapter {{ chapter.order }} · {{ chapter.section_label }}{% endblock %}
+
+{% block content %}
+<div class="grid side">
+  <div>
+    <article class="card">
+      <span class="eyebrow">Learning objectives</span>
+      <ul style="margin: 0 0 6px; padding-left: 20px; color: #D7DDF5;">
+        {% for objective in chapter.objectives %}<li>{{ objective }}</li>{% endfor %}
+      </ul>
+    </article>
+
+    <article class="card mt-2">
+      <h2>Detailed explanation</h2>
+      <div style="color: #C7CEEA;">{{ chapter.explanation|linebreaks }}</div>
+
+      {% if chapter.terms %}
+      <h3 class="mt-3">Important definitions</h3>
+      <div class="list">
+        {% for term in chapter.terms %}
+        <div class="list-row">
+          <span class="dot">§</span>
+          <div class="grow"><strong>{{ term.term }}</strong><small>{{ term.meaning }}</small></div>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if chapter.syntax %}
+      <h3 class="mt-3">Syntax</h3>
+      <pre class="code">{{ chapter.syntax }}</pre>
+      {% endif %}
+
+      {% if chapter.example_code %}
+      <h3>Code example</h3>
+      <div class="code-head"><span>{{ language.name }} example</span><span>chapter {{ chapter.order }}</span></div>
+      <pre class="code">{{ chapter.example_code }}</pre>
+      {% endif %}
+
+      {% if chapter.example_output %}
+      <h3>Expected output</h3>
+      <div class="output-block">{{ chapter.example_output }}</div>
+      {% endif %}
+
+      {% if chapter.real_world %}
+      <h3>Real-world example</h3>
+      <p style="color: #C7CEEA;">{{ chapter.real_world }}</p>
+      {% endif %}
+
+      {% if chapter.mistakes %}
+      <div class="callout warn">
+        <h4>Common mistakes</h4>
+        <ul>{% for mistake in chapter.mistakes %}<li>{{ mistake }}</li>{% endfor %}</ul>
+      </div>
+      {% endif %}
+
+      {% if chapter.notes %}
+      <div class="callout cyan">
+        <h4>Important notes</h4>
+        <ul>{% for note in chapter.notes %}<li>{{ note }}</li>{% endfor %}</ul>
+      </div>
+      {% endif %}
+
+      {% if chapter.summary %}
+      <h3>Chapter summary</h3>
+      <p style="color: #C7CEEA;">{{ chapter.summary }}</p>
+      {% endif %}
+    </article>
+
+    <div class="card mt-2 flex-between">
+      <div>
+        {% if previous_chapter %}
+        <a class="btn btn-ghost btn-sm" href="{% url 'courses:chapter' language.slug previous_chapter.slug %}">← {{ previous_chapter.title }}</a>
+        {% endif %}
+      </div>
+      <div>
+        {% if can_go_next and next_chapter %}
+        <a class="btn btn-primary btn-sm" href="{% url 'courses:chapter' language.slug next_chapter.slug %}">{{ next_chapter.title }} →</a>
+        {% elif next_chapter %}
+        <span class="tag muted">🔒 Pass the quiz to unlock the next chapter</span>
+        {% else %}
+        <span class="tag green">Last chapter of this course</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <aside style="display: flex; flex-direction: column; gap: 16px;">
+    <article class="card">
+      <span class="eyebrow">Chapter quiz</span>
+      {% if progress and progress.completed %}
+        <h3 style="margin: 0 0 6px;">Chapter completed ✓</h3>
+        <p class="small muted">Best score {{ best_attempt.percent|default:"—" }}%. You can retake the quiz for practice; XP is only awarded once.</p>
+        <a class="btn btn-ghost btn-block" href="{% url 'quizzes:take' chapter.id %}">Retake quiz</a>
+      {% else %}
+        <h3 style="margin: 0 0 6px;">Pass with 60% or more</h3>
+        <p class="small muted">Passing marks this chapter complete, awards XP and unlocks chapter {{ chapter.order|add:1 }}.</p>
+        {% if best_attempt %}
+        <p class="small" style="color: #FFD98F;">Last attempt: {{ best_attempt.percent }}% — retry when ready.</p>
+        {% endif %}
+        <a class="btn btn-primary btn-block" href="{% url 'quizzes:take' chapter.id %}">Take the quiz →</a>
+      {% endif %}
+      {% if best_attempt %}<p class="small muted mt-1">Best score {{ best_attempt.percent }}% on {{ best_attempt.total }} questions</p>{% endif %}
+    </article>
+
+    <article class="card flat">
+      <div class="flex-between">
+        <h3 style="margin: 0;">Course roadmap</h3>
+        <a class="card-link" href="{% url 'courses:detail' language.slug %}">All →</a>
+      </div>
+      <div class="list mt-1">
+        {% for item in language.chapters.all %}
+        <a class="nav-course {% if item.id == chapter.id %}active{% endif %}" href="{% if item.id == chapter.id %}#{% else %}{% url 'courses:chapter' language.slug item.slug %}{% endif %}" style="{% if item.id == chapter.id %}color: #fff; background: rgba(118,46,255,.14);{% endif %}">
+          <span>{{ item.order }}.</span> <span class="grow">{{ item.title }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </article>
+  </aside>
+</div>
+{% endblock %}

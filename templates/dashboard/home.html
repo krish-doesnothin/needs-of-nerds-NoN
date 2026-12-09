@@ -1,0 +1,118 @@
+{% extends "base_app.html" %}
+{% block title %}Dashboard — Needs Of Nerds{% endblock %}
+{% block page_title %}Welcome back, {{ profile.name }}{% endblock %}
+{% block page_sub %}Track your progress and continue your learning journey.{% endblock %}
+
+{% block content %}
+<div class="grid two" style="margin-bottom: 18px;">
+  <div class="card stat-card">
+    <span class="stat-icon">◈</span>
+    <div><div class="value">{{ profile.xp }}</div><div class="label">Total XP</div></div>
+  </div>
+  <div class="card stat-card">
+    <span class="stat-icon" style="background: rgba(54,217,255,.14); border-color: rgba(54,217,255,.3);">✦</span>
+    <div><div class="value">{{ level.number }}</div><div class="label">{{ level.name }}</div></div>
+  </div>
+</div>
+
+<div class="grid side">
+  <div style="display: flex; flex-direction: column; gap: 18px;">
+    <article class="card">
+      <div class="hero-level">
+        <div class="avatar" style="width: 62px; height: 62px; flex-basis: 62px; font-size: 1.1rem;">{{ profile.initials }}</div>
+        <div class="level-copy">
+          <span class="eyebrow">{{ level.label }}</span>
+          <h2 style="margin: 0;">{{ profile.name }}</h2>
+          <p class="small muted" style="margin: 4px 0 10px;">
+            {{ done_total }} chapters completed across {{ enrollments|length }} course{{ enrollments|length|pluralize }} · {{ profile.xp }} XP
+          </p>
+          <div class="bar"><span style="width: {{ level.percent }}%"></span></div>
+          <div class="bar-label">
+            <span>{{ level.into_level }} / {{ level.span }} XP this level</span>
+            <span>{% if level.next_at %}{{ level.next_at }} XP to Level {{ level.number|add:1 }}{% else %}Max level reached{% endif %}</span>
+          </div>
+        </div>
+        <div class="ring" style="--value: {{ overall }};">
+          <div><b>{{ overall }}%</b><small>overall</small></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-title">
+        <h2>Your learning progress</h2>
+        <a class="card-link" href="{% url 'courses:list' %}">Browse courses →</a>
+      </div>
+      {% for enrollment in enrollments %}
+      <div class="list-row" style="align-items: flex-start;">
+        <span class="lang-icon" style="width: 36px; height: 36px; flex-basis: 36px; font-size: .7rem; border-color: {{ enrollment.language.accent }}66; background: {{ enrollment.language.accent }}22;">{{ enrollment.language.icon }}</span>
+        <div class="grow">
+          <strong>{{ enrollment.language.name }}</strong>
+          <small>{{ enrollment.done }}/{{ enrollment.total }} chapters · {{ enrollment.percent_value }}% complete</small>
+          <div class="bar thin mt-1"><span style="width: {{ enrollment.bar_width }}"></span></div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-end;">
+          {% if enrollment.next %}
+          <a class="btn btn-primary btn-sm" href="{% url 'courses:chapter' enrollment.language.slug enrollment.next.slug %}">Resume</a>
+          <small>{{ enrollment.next.title|truncatechars:22 }}</small>
+          {% else %}
+          <span class="tag green">Complete ✓</span>
+          {% endif %}
+        </div>
+      </div>
+      {% empty %}
+      <p class="muted">You have not started a course yet.</p>
+      <a class="btn btn-primary" href="{% url 'courses:list' %}">Choose your first course →</a>
+      {% endfor %}
+    </article>
+
+    <article class="card">
+      <div class="card-title"><h2>Recently completed</h2><a class="card-link" href="{% url 'courses:list' %}">All courses →</a></div>
+      <div class="list">
+        {% for item in recent_chapters %}
+        <div class="list-row">
+          <span class="dot">✓</span>
+          <div class="grow">
+            <strong>{{ item.chapter.title }}</strong>
+            <small>{{ item.chapter.language.name }} · completed {{ item.completed_at|date:"M j, Y" }}</small>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="{% url 'courses:chapter' item.chapter.language.slug item.chapter.slug %}">Review</a>
+        </div>
+        {% empty %}
+        <p class="small muted">Nothing completed yet. Chapter one is waiting.</p>
+        {% endfor %}
+      </div>
+    </article>
+
+  </div>
+
+  <aside style="display: flex; flex-direction: column; gap: 18px;">
+    <article class="card">
+      <div class="card-title"><h3>XP activity</h3></div>
+      <div class="list">
+        {% for event in xp_events %}
+        <div class="list-row" style="padding: 8px 0;">
+          <span class="dot">+</span>
+          <div class="grow"><strong style="font-size: .82rem;">{{ event.note|default:event.kind }}</strong><small>{{ event.created_at|date:"M j, H:i" }}</small></div>
+          <span class="tag cyan">+{{ event.amount }}</span>
+        </div>
+        {% empty %}
+        <p class="small muted">No XP yet. Pass a quiz to get started.</p>
+        {% endfor %}
+      </div>
+    </article>
+
+    {% if announcements %}
+    <article class="card flat">
+      <h3>Announcements</h3>
+      {% for note in announcements %}
+      <div class="callout" style="margin-bottom: 10px;">
+        <h4>{{ note.title }}</h4>
+        {{ note.body|truncatewords:24 }}
+      </div>
+      {% endfor %}
+    </article>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

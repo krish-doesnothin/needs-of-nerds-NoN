@@ -1,0 +1,80 @@
+{% extends "base_app.html" %}
+{% block title %}Quiz result — Needs Of Nerds{% endblock %}
+{% block page_title %}Quiz result{% endblock %}
+{% block page_sub %}{{ attempt.chapter.language.name }} · {{ attempt.chapter.title }}{% endblock %}
+
+{% block content %}
+<div class="grid side">
+  <div>
+    <article class="card score-hero {% if attempt.passed %}pass{% else %}fail{% endif %}">
+      {% if attempt.passed %}
+        <span class="eyebrow">Congratulations 🎉</span>
+      {% else %}
+        <span class="eyebrow" style="color: var(--danger);">Not passed yet</span>
+      {% endif %}
+      <div class="score">{{ attempt.percent }}%</div>
+      <p class="mt-1"><strong>{{ attempt.score }} of {{ attempt.total }}</strong> answers correct</p>
+      {% if attempt.passed %}
+        <div class="btn-row" style="justify-content: center;">
+          <span class="tag green">Chapter completed ✓</span>
+          <span class="tag cyan">XP awarded</span>
+          {% if attempt.percent == 100 %}<span class="tag">Perfect score bonus</span>{% endif %}
+        </div>
+        <p class="small muted mt-2" style="margin-bottom: 0;">The next chapter is unlocked. Keep going.</p>
+      {% else %}
+        <p class="small muted">You need 60% to unlock the next chapter. Read the explanations below, revise the chapter, then retry.</p>
+      {% endif %}
+    </article>
+
+    <article class="card mt-2">
+      <span class="eyebrow">Answer review</span>
+      <h2>What you got right and wrong</h2>
+      {% for answer in attempt.answers %}
+      <div class="quiz-question" style="padding: 16px;">
+        <div class="flex-between" style="margin-bottom: 8px;">
+          <span class="small muted">Question {{ forloop.counter }}</span>
+          <span class="tag {% if answer.correct %}basic{% else %}advanced{% endif %}">{% if answer.correct %}Correct{% else %}Incorrect{% endif %}</span>
+        </div>
+        <h3 style="font-size: .94rem;">{{ answer.prompt }}</h3>
+        <div class="option {% if answer.correct %}correct{% else %}wrong{% endif %}" style="cursor: default;">
+          <span>Your answer: <strong>{{ answer.chosen_text }}</strong></span>
+        </div>
+        {% if not answer.correct %}
+        <div class="option correct" style="cursor: default;">
+          <span>Correct answer: <strong>{{ answer.correct_text }}</strong></span>
+        </div>
+        {% endif %}
+        {% if answer.explanation %}<p class="small muted" style="margin: 8px 0 0;">{{ answer.explanation }}</p>{% endif %}
+      </div>
+      {% endfor %}
+    </article>
+  </div>
+
+  <aside style="display: flex; flex-direction: column; gap: 16px;">
+    {% if attempt.weak_concepts %}
+    <article class="card">
+      <span class="eyebrow">Revision focus</span>
+      <h3>Weak concepts</h3>
+      <div class="btn-row">
+        {% for concept in attempt.weak_concepts %}<span class="tag advanced">{{ concept }}</span>{% endfor %}
+      </div>
+      <p class="small muted mt-2">Re-read the chapter sections covering these ideas: objectives, definitions, syntax and the worked example.</p>
+      <a class="btn btn-ghost btn-block btn-sm" href="{% url 'courses:chapter' attempt.chapter.language.slug attempt.chapter.slug %}">Review “{{ attempt.chapter.title }}”</a>
+    </article>
+    {% endif %}
+
+    <article class="card">
+      <h3>Next steps</h3>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-sm" href="{% url 'quizzes:take' attempt.chapter.id %}">{% if attempt.passed %}Retake for practice{% else %}Retry quiz{% endif %}</a>
+        <a class="btn btn-ghost btn-sm" href="{% url 'courses:chapter' attempt.chapter.language.slug attempt.chapter.slug %}">Chapter page</a>
+        {% if next_chapter %}
+        <a class="btn btn-cyan btn-sm" href="{% url 'courses:chapter' attempt.chapter.language.slug next_chapter.slug %}">Next chapter →</a>
+        {% endif %}
+      </div>
+      <p class="small muted mt-2" style="margin-bottom: 0;">Submitted {{ attempt.created_at|date:"M j, Y · H:i" }} · attempt stored in your history.</p>
+    </article>
+
+  </aside>
+</div>
+{% endblock %}

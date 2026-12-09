@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Sign in — Needs Of Nerds{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/auth.css' %}">{% endblock %}
+
+{% block body %}
+<div class="auth-page">
+  <section class="auth-side">
+    <a class="brand" href="{% url 'core:landing' %}"><span class="brand-mark">&lt;/&gt;</span><span>Needs Of Nerds<small>Think. Code. Create. Conquer.</small></span></a>
+    <div>
+      <span class="eyebrow">Welcome back</span>
+      <h1>Pick up where <span class="accent">you left off.</span></h1>
+      <ul>
+        <li>Your chapter progress and XP are waiting</li>
+        <li>Quiz results and progress saved</li>
+        <li>Badges intact</li>
+      </ul>
+    </div>
+    <div class="auth-orbit">&lt;/&gt;</div>
+  </section>
+
+  <section class="auth-form-wrap">
+    <div class="card auth-card">
+      <span class="eyebrow">Student sign in</span>
+      <h2>Continue your journey</h2>
+      <p class="small muted">Use the username and password you registered with.</p>
+
+      {% if form.non_field_errors %}<div class="message error">{{ form.non_field_errors }}</div>{% endif %}
+      <form method="post" action="{% url 'accounts:login' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <div class="field">
+          <label for="id_username">Username</label>
+          <input class="input" id="id_username" type="text" name="username" autocomplete="username" required autofocus>
+        </div>
+        <div class="field">
+          <label for="id_password">Password</label>
+          <input class="input" id="id_password" type="password" name="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn-primary" type="submit">Sign in →</button>
+      </form>
+      <p class="auth-alt">New here? <a href="{% url 'accounts:register' %}">Create a free account</a></p>
+      <p class="auth-alt" style="margin-top: 6px;"><a href="{% url 'core:landing' %}">← Back to home</a></p>
+    </div>
+  </section>
+</div>
+{% endblock %}

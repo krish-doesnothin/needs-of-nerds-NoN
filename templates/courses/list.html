@@ -1,0 +1,23 @@
+{% extends "base_app.html" %}
+{% block title %}Courses — Needs Of Nerds{% endblock %}
+{% block page_title %}Course library{% endblock %}
+{% block page_sub %}Twenty tracks, three levels each. Pick your next language.{% endblock %}
+
+{% block content %}
+{% for row in rows %}
+<div class="section-heading" style="margin-top: {% if forloop.first %}0{% else %}30px{% endif %};">
+  <h2>{{ row.category.name }}</h2>
+  <span class="line"></span>
+  <span class="small muted">{{ row.category.description }}</span>
+</div>
+<div class="grid auto" style="margin-top: 14px;">
+  {% for language in row.languages %}
+    {% include "partials/course_card.html" with language=language progress=language.progress enrolled_ids=enrolled_ids %}
+  {% empty %}
+    <p class="muted">No courses in this category yet.</p>
+  {% endfor %}
+</div>
+{% empty %}
+<div class="card"><p class="muted">The course library is empty. Run <code>python manage.py seed_platform</code>.</p></div>
+{% endfor %}
+{% endblock %}
