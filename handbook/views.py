@@ -8,6 +8,8 @@ from handbook.models import Bookmark, HandbookEntry
 
 
 def handbook_index(request):
+    if not request.user.is_authenticated:
+        return redirect("accounts:login")
     query = request.GET.get("q", "").strip()
     category = request.GET.get("category", "")
     language_slug = request.GET.get("language", "")
@@ -53,6 +55,8 @@ def handbook_index(request):
 
 
 def handbook_detail(request, pk):
+    if not request.user.is_authenticated:
+        return redirect("accounts:login")
     entry = get_object_or_404(HandbookEntry.objects.select_related("language"), pk=pk)
     saved = (
         request.user.is_authenticated

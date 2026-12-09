@@ -18,7 +18,7 @@
   </div>
   {% endif %}
   <div class="foot">
-    <a class="btn btn-sm btn-primary" href="{% url 'courses:detail' language.slug %}">
+    <a class="btn btn-sm btn-primary" href="{% url 'courses:start' language.slug %}">
       {% if progress and progress.done %}Continue{% else %}Start Learning{% endif %} →
     </a>
   </div>

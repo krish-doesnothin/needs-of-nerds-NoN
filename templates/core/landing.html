@@ -42,7 +42,7 @@
         {% if request.user.is_authenticated %}
           <a class="btn btn-primary" href="{% url 'dashboard:home' %}">Go to Dashboard →</a>
         {% else %}
-          <a class="btn btn-primary" href="{% url 'accounts:register' %}">Start Learning →</a>
+          <a class="btn btn-primary" href="{% url 'accounts:login' %}">Start Learning →</a>
         {% endif %}
         <a class="btn btn-ghost" href="{% url 'courses:list' %}">Explore Courses</a>
       </div>

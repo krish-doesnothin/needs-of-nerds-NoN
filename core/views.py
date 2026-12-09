@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 
 from courses.models import Chapter, Language
 from handbook.models import HandbookEntry
@@ -21,3 +21,9 @@ def landing(request):
             "stats": stats,
         },
     )
+
+
+def go(request):
+    if request.user.is_authenticated:
+        return redirect("dashboard:home")
+    return redirect("accounts:login")

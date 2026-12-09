@@ -1,11 +1,13 @@
 from django.http import Http404
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 
 from courses.models import Language
 from projects.models import Project
 
 
 def project_list(request):
+    if not request.user.is_authenticated:
+        return redirect("accounts:login")
     languages = (
         Language.objects.filter(is_published=True, projects__isnull=False)
         .distinct()
@@ -23,6 +25,8 @@ def project_list(request):
 
 
 def project_detail(request, language_slug, project_slug):
+    if not request.user.is_authenticated:
+        return redirect("accounts:login")
     language = get_object_or_404(Language, slug=language_slug, is_published=True)
     project = get_object_or_404(Project, language=language, slug=project_slug)
     if not project:

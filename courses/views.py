@@ -14,6 +14,8 @@ from quizzes.models import QuizAttempt
 
 
 def course_list(request):
+    if not request.user.is_authenticated:
+        return redirect("accounts:login")
     categories = Category.objects.prefetch_related("languages").all()
     rows = []
     for category in categories:
@@ -33,7 +35,23 @@ def course_list(request):
     )
 
 
+def start_course(request, slug):
+    if not request.user.is_authenticated:
+        return redirect("accounts:login")
+    language = get_object_or_404(Language, slug=slug, is_published=True)
+    ensure_enrollment(request.user, language)
+    states = chapter_states(request.user, language)
+    first_open = next((s for s in states if s["unlocked"] and not s["completed"]), None)
+    if first_open is not None:
+        return redirect(
+            "courses:chapter", language.slug, first_open["chapter"].slug
+        )
+    return redirect("courses:detail", slug=language.slug)
+
+
 def course_detail(request, slug):
+    if not request.user.is_authenticated:
+        return redirect("accounts:login")
     language = get_object_or_404(Language, slug=slug, is_published=True)
     states = chapter_states(request.user, language)
     progress = language_progress(request.user, language)
@@ -67,6 +85,8 @@ def course_detail(request, slug):
 
 
 def chapter_detail(request, language_slug, chapter_slug):
+    if not request.user.is_authenticated:
+        return redirect("accounts:login")
     language = get_object_or_404(Language, slug=language_slug, is_published=True)
     chapter = get_object_or_404(Chapter, language=language, slug=chapter_slug)
     if not can_open(request.user, chapter):

@@ -6,4 +6,5 @@ app_name = "core"
 
 urlpatterns = [
     path("", views.landing, name="landing"),
+    path("go/", views.go, name="go"),
 ]
