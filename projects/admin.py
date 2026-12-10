@@ -14,4 +14,5 @@ class ProjectAdmin(admin.ModelAdmin):
     fieldsets = (
         (None, {"fields": ("language", "title", "slug", "section", "order")}),
         ("Content", {"fields": ("problem_statement", "requirements", "stretch_goal")}),
+        ("Solution", {"fields": ("solution",)}),
     )

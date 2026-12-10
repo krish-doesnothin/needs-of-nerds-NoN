@@ -5,6 +5,7 @@ from django.utils.text import slugify
 from courses.models import Language
 from projects.content import PROJECTS
 from projects.models import Project
+from projects.solutions import SOLUTIONS
 
 
 class Command(BaseCommand):
@@ -27,6 +28,7 @@ class Command(BaseCommand):
                         "problem_statement": statement,
                         "requirements": requirements,
                         "stretch_goal": stretch,
+                        "solution": SOLUTIONS.get((language_name, title), ""),
                         "order": order,
                     },
                 )

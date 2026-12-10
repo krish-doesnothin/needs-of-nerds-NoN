@@ -34,5 +34,21 @@
   </ul>
 </div>
 
+{% if project.solution %}
+<div class="card" style="margin-top: 20px;">
+  <h3>Try it yourself first</h3>
+  <p class="muted">Work on the project before you look at the solution. You learn more that way.</p>
+  <a class="btn btn-primary" href="#solution">Show Solution</a>
+</div>
+
+<div class="solution-modal" id="solution">
+  <div class="solution-box">
+    <p class="solution-warning">Before solution try it on your own.</p>
+    <pre class="solution-code"><code>{{ project.solution }}</code></pre>
+    <a class="btn btn-ghost" href="#">Close</a>
+  </div>
+</div>
+{% endif %}
+
 <p style="margin-top: 20px;"><a class="btn btn-sm" href="{% url 'projects:list' %}">← All projects</a></p>
 {% endblock %}

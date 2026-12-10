@@ -5,12 +5,7 @@ from django.utils import timezone
 
 from courses.models import Chapter, ChapterProgress
 from courses.progress import can_open
-from gamification.service import (
-    award_xp,
-    evaluate_achievements,
-    level_number,
-    notify_level_up,
-)
+from gamification.service import award_xp, level_number, notify_level_up
 from quizzes.models import QuizAttempt
 
 PASS_PERCENT = 60
@@ -88,7 +83,6 @@ def take_quiz(request, chapter_id):
                 request,
                 f"You scored {percent}%. You need {PASS_PERCENT}% to unlock the next chapter — review and retry.",
             )
-        evaluate_achievements(request.user)
         if passed:
             notify_level_up(request, level_before)
         return redirect("quizzes:result", attempt_id=attempt.id)

@@ -35,7 +35,7 @@ custom administration overview.
   and 4 quiz questions (2 authored + 1 output prediction + 1 definition, all generated
   from authored content).
 - Quiz gating at 60%, server-side grading, attempt history and weak-concept feedback.
-- XP, seven levels and badges with one-time XP awards.
+- XP and seven levels with one-time XP awards.
 - Handbook with syntax, definitions, commands/errors, revision notes and interview
   questions, searchable and bookmarkable.
 - Student dashboard and staff administration overview.
@@ -48,7 +48,7 @@ core/                landing page, announcements, context processor
 accounts/            profile, registration, login, profile editing
 courses/             categories, languages, chapters, enrollment, progress, content/
 quizzes/             quiz questions and attempts
-gamification/        XP engine and achievements
+gamification/        XP engine
 handbook/            reference entries and bookmarks
 dashboard/           student dashboard and staff overview
 templates/           base layout, app shell, page templates

@@ -3,10 +3,9 @@ from django.core.management.base import BaseCommand
 
 from core.models import Announcement
 from courses.content import COURSES
-from courses.content.catalog import ACHIEVEMENTS, CATEGORIES
+from courses.content.catalog import CATEGORIES
 from courses.content.quizgen import build_questions
 from courses.models import Category, Chapter, Language
-from gamification.models import Achievement
 from handbook.models import HandbookEntry
 from quizzes.models import QuizQuestion
 
@@ -93,7 +92,6 @@ class Command(BaseCommand):
                 f"  {language.name}: {len(chapter_objects)} chapters"
             )
 
-        self._seed_achievements()
         self._seed_announcements()
 
         self.stdout.write(
@@ -120,23 +118,6 @@ class Command(BaseCommand):
                 title=title,
                 defaults={
                     "summary": summary[:220],
-                    "order": order,
-                },
-            )
-
-    def _seed_achievements(self):
-        for order, (code, name, description, icon, metric, threshold, xp, _) in enumerate(
-            ACHIEVEMENTS, start=1
-        ):
-            Achievement.objects.update_or_create(
-                code=code,
-                defaults={
-                    "name": name,
-                    "description": description,
-                    "icon": icon,
-                    "metric": metric,
-                    "threshold": threshold,
-                    "xp_reward": xp,
                     "order": order,
                 },
             )

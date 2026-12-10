@@ -16,6 +16,7 @@ class Project(models.Model):
     problem_statement = models.TextField(unique=True)
     requirements = models.JSONField(default=list, blank=True)
     stretch_goal = models.TextField(blank=True)
+    solution = models.TextField(blank=True)
     order = models.PositiveIntegerField(default=1)
 
     class Meta:

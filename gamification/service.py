@@ -1,4 +1,4 @@
-"""All XP and achievement logic lives here: the server stays authoritative."""
+"""All XP logic lives here: the server stays authoritative."""
 from django.db import transaction
 from django.db.models import F
 
@@ -25,45 +25,7 @@ def award_xp(user, key, kind, amount=None, note=""):
     if created:
         Profile.objects.filter(pk=profile.pk).update(xp=F("xp") + amount)
         profile.refresh_from_db()
-    evaluate_achievements(user, profile)
     return created
-
-
-def evaluate_achievements(user, profile=None):
-    """Unlock achievements whose criteria is met. Returns the newly earned ones."""
-    from courses.models import ChapterProgress, Enrollment
-    from gamification.models import Achievement, UserAchievement
-    from quizzes.models import QuizAttempt
-
-    profile = profile or Profile.objects.get_or_create(user=user)[0]
-    stats = {
-        "chapters": ChapterProgress.objects.filter(user=user, completed=True).count(),
-        "quiz_passes": QuizAttempt.objects.filter(user=user, passed=True).count(),
-        "perfect_quizzes": QuizAttempt.objects.filter(user=user, percent=100).count(),
-        "xp": profile.xp,
-    }
-    finished = 0
-    for enrollment in Enrollment.objects.filter(user=user).select_related("language"):
-        total = enrollment.language.chapters.count()
-        done = ChapterProgress.objects.filter(
-            user=user, chapter__language=enrollment.language, completed=True
-        ).count()
-        if total and done >= total:
-            finished += 1
-    stats["courses"] = finished
-
-    earned = []
-    for achievement in Achievement.objects.all():
-        if stats.get(achievement.metric, 0) < achievement.threshold:
-            continue
-        if UserAchievement.objects.filter(user=user, achievement=achievement).exists():
-            continue
-        UserAchievement.objects.create(user=user, achievement=achievement)
-        earned.append(achievement)
-        if achievement.xp_reward:
-            Profile.objects.filter(pk=profile.pk).update(xp=F("xp") + achievement.xp_reward)
-            profile.refresh_from_db()
-    return earned
 
 
 def level_number(user):
