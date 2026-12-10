@@ -19,7 +19,7 @@
   <div style="display: flex; flex-direction: column; gap: 18px;">
     <article class="card">
       <div class="hero-level">
-        <div class="avatar" style="width: 62px; height: 62px; flex-basis: 62px; font-size: 1.1rem;">{{ profile.initials }}</div>
+        <div class="avatar" style="width: 62px; height: 62px; flex-basis: 62px; font-size: 1.1rem;">{% if profile.has_avatar %}<span class="avatar-pic">{{ profile.avatar }}</span>{% else %}{{ profile.initials }}{% endif %}</div>
         <div class="level-copy">
           <span class="eyebrow">{{ level.label }}</span>
           <h2 style="margin: 0;">{{ profile.name }}</h2>

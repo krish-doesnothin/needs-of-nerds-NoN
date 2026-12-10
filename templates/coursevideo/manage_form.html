@@ -1,0 +1,40 @@
+{% extends "base_app.html" %}
+{% block title %}{{ heading }} — Course Video{% endblock %}
+{% block page_title %}{{ heading }}{% endblock %}
+{% block page_sub %}Paste a YouTube link. The website reads the ID and the thumbnail for you.{% endblock %}
+
+{% block topbar_actions %}
+<a class="btn btn-ghost btn-sm" href="{% url 'coursevideo:manage_list' %}">← Manage courses</a>
+{% endblock %}
+
+{% block content %}
+<article class="card form-card">
+  <form method="post" action="">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+    <ul class="errorlist">{% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}</ul>
+    {% endif %}
+
+    {% for field in form %}
+    <div class="field">
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% if field.help_text %}<span class="helptext">{{ field.help_text }}</span>{% endif %}
+      {% if field.errors %}<ul class="errorlist">{% for error in field.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    {% endfor %}
+
+    {% if course and course.thumbnail_url %}
+    <div class="field">
+      <span class="helptext">Thumbnail from the saved link:</span>
+      <img class="video-thumb-preview" src="{{ course.thumbnail_url }}" alt="Course thumbnail">
+    </div>
+    {% endif %}
+
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">{% if course %}Save changes{% else %}Add course{% endif %}</button>
+      <a class="btn btn-ghost" href="{% url 'coursevideo:manage_list' %}">Cancel</a>
+    </div>
+  </form>
+</article>
+{% endblock %}

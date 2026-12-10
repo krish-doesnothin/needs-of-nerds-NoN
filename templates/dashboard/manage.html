@@ -51,6 +51,7 @@
         <a class="nav-course" href="/admin/courses/category/">Categories</a>
         <a class="nav-course" href="/admin/quizzes/quizquestion/">Quiz questions</a>
         <a class="nav-course" href="/admin/handbook/handbookentry/">Handbook entries</a>
+        <a class="nav-course" href="{% url 'coursevideo:manage_list' %}">Course videos</a>
         <a class="nav-course" href="/admin/core/announcement/">Announcements</a>
         <a class="nav-course" href="/admin/accounts/profile/">Student profiles</a>
       </div>
@@ -61,7 +62,7 @@
       <div class="list">
         {% for learner in learners %}
         <div class="list-row" style="padding: 8px 0;">
-          <span class="avatar" style="width: 28px; height: 28px; flex-basis: 28px; font-size: .68rem;">{{ learner.initials }}</span>
+          <span class="avatar" style="width: 28px; height: 28px; flex-basis: 28px; font-size: .68rem;">{% if learner.has_avatar %}<span class="avatar-pic">{{ learner.avatar }}</span>{% else %}{{ learner.initials }}{% endif %}</span>
           <div class="grow"><strong style="font-size: .84rem;">{{ learner.name }}</strong><small>{{ learner.level_info.name }}</small></div>
           <span class="tag cyan">{{ learner.xp }} XP</span>
         </div>

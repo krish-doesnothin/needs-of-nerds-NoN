@@ -266,6 +266,40 @@
 @media (max-width: 860px) { .footer { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .footer { grid-template-columns: 1fr; } }
 
+/* Small screens ----------------------------------------------------------- */
+@media (max-width: 560px) {
+  .landing-nav { padding: 12px 16px; gap: 10px; }
+  .landing-nav .brand { font-size: .95rem; gap: 9px; }
+  .landing-nav .brand small { display: none; }
+  .landing-nav .brand-mark { width: 34px; height: 34px; font-size: .72rem; }
+  .landing-actions { gap: 6px; }
+  .landing-actions .btn { padding: 8px 12px; font-size: .78rem; }
+  .hero { padding-top: 30px; }
+  .hero-cta .btn { flex: 1 1 100%; }
+  .code-cards { flex-wrap: wrap; }
+  .mini-code { flex: 1 1 140px; }
+  .scene { min-height: 300px; }
+  .scene-stage { width: 290px; height: 250px; }
+  .laptop { width: 220px; }
+  .laptop-screen { height: 132px; padding: 12px; }
+  .laptop-screen .big-code { font-size: 1.15rem; }
+  .laptop-shadow { width: 240px; bottom: 6px; }
+  .chip { padding: 6px 9px; font-size: .68rem; }
+  .chip.cpp { right: 0; }
+  .chip.js { bottom: 66px; }
+  .chip.sql { bottom: 38px; }
+  .chip.java { bottom: 4px; }
+  .stats-strip { padding: 16px; gap: 10px; }
+  .footer-bottom { flex-direction: column; gap: 4px; }
+}
+
+@media (max-width: 380px) {
+  .landing-nav .brand { font-size: .88rem; }
+  .landing-actions .btn { padding: 7px 10px; font-size: .74rem; }
+  .hero h1 { font-size: 2rem; }
+  .tabs { gap: 6px; }
+}
+
 /* Reduced motion ---------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   .scene-stage, .chip, .floating-symbols span { animation: none; }

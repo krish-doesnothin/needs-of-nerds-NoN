@@ -22,6 +22,7 @@ INSTALLED_APPS = [
     "handbook",
     "dashboard",
     "projects",
+    "coursevideo",
 ]
 
 MIDDLEWARE = [

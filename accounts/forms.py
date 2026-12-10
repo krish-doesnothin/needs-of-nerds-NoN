@@ -46,10 +46,17 @@ class RegisterForm(UserCreationForm):
 
 class ProfileForm(forms.ModelForm):
     email = forms.EmailField(required=True)
+    avatar = forms.ChoiceField(
+        choices=[("", "Use my initials")] + Profile.AVATARS,
+        required=False,
+        label="Profile picture",
+        help_text="Pick a picture, or keep your initials.",
+        widget=forms.RadioSelect(attrs={"class": "avatar-radio"}),
+    )
 
     class Meta:
         model = Profile
-        fields = ("display_name", "bio", "country", "favourite_language")
+        fields = ("avatar", "display_name", "bio", "country", "favourite_language")
         widgets = {
             "bio": forms.Textarea(attrs={"rows": 3, "placeholder": "A short line about you"}),
             "country": forms.TextInput(attrs={"placeholder": "Denmark"}),

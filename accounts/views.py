@@ -5,7 +5,7 @@ from django.shortcuts import redirect, render
 from django.urls import reverse
 
 from accounts.forms import ProfileForm, RegisterForm
-from accounts.models import get_profile
+from accounts.models import Profile, get_profile
 
 
 def register(request):
@@ -40,5 +40,10 @@ def profile(request):
     return render(
         request,
         "accounts/profile.html",
-        {"form": form, "profile": profile_obj, "level": profile_obj.level_info()},
+        {
+            "form": form,
+            "profile": profile_obj,
+            "level": profile_obj.level_info(),
+            "avatar_options": Profile.AVATARS,
+        },
     )

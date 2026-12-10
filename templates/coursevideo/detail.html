@@ -1,0 +1,123 @@
+{% extends "base_app.html" %}
+{% block title %}{{ course.title }} — Course Video{% endblock %}
+{% block page_title %}{{ course.title }}{% endblock %}
+{% block page_sub %}{{ course.category_label }} · {{ course.type_label }}{% if course.instructor_name %} · {{ course.instructor_name }}{% endif %}{% endblock %}
+
+{% block topbar_actions %}
+<a class="btn btn-ghost btn-sm" href="{% url 'coursevideo:list' %}">← All courses</a>
+{% endblock %}
+
+{% block content %}
+<div class="grid side">
+  <div style="display: flex; flex-direction: column; gap: 18px;">
+    <article class="card" style="padding: 0; overflow: hidden;">
+      <div class="video-frame">
+        {% if embed_url %}
+        <iframe src="{{ embed_url }}"
+                title="{{ course.title }}"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen></iframe>
+        {% else %}
+        <div class="video-frame-empty">
+          <b>▶</b>
+          <span>This link has no player address. The admin must add a valid YouTube link.</span>
+        </div>
+        {% endif %}
+      </div>
+    </article>
+
+    <p class="small muted copyright-note">
+      © {% if course.instructor_name %}{{ course.instructor_name }}{% else %}The original creator{% endif %}. This video belongs to its respected creator. All rights are reserved by the owner. Needs Of Nerds only links to public YouTube content and claims no ownership.
+    </p>
+
+    {% if playlist_items %}
+    <article class="card">
+      <div class="card-title" style="margin-bottom: 10px;">
+        <h2>Videos in this playlist</h2>
+        <span class="small muted">{{ playlist_items|length }} video{{ playlist_items|length|pluralize }}</span>
+      </div>
+      <div class="playlist-list">
+        {% for item in playlist_items %}
+        <a class="playlist-item{% if item.video_id == playing_id %} is-playing{% endif %}"
+           href="{% url 'coursevideo:detail' course.pk %}?v={{ item.video_id }}">
+          <span class="playlist-thumb">
+            <img src="{{ item.thumbnail_url }}" alt="" loading="lazy">
+            <span class="playlist-index">{{ forloop.counter }}</span>
+          </span>
+          <span class="grow">
+            <strong>{{ item.title|truncatechars:90 }}</strong>
+            <small>{% if item.video_id == playing_id %}Now playing{% else %}Play this video{% endif %}</small>
+          </span>
+        </a>
+        {% endfor %}
+      </div>
+    </article>
+    {% elif course.is_playlist %}
+    <article class="card">
+      <div class="card-title" style="margin-bottom: 10px;">
+        <h2>Videos in this playlist</h2>
+      </div>
+      <p class="muted small" style="margin: 0 0 12px;">The video list is not loaded yet.</p>
+      {% if request.user.is_staff %}
+      <form method="post" action="{% url 'coursevideo:manage_refresh' course.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="detail">
+        <button class="btn btn-ghost btn-sm" type="submit">Load the video list</button>
+      </form>
+      {% endif %}
+    </article>
+    {% endif %}
+
+    <article class="card">
+      <div class="video-tags" style="margin-bottom: 12px;">
+        <span class="tag">{{ course.category_label }}</span>
+        <span class="tag cyan">{{ course.type_label }}</span>
+        {% if course.is_featured %}<span class="tag green">Featured</span>{% endif %}
+      </div>
+      <h2>About this course</h2>
+      <p>{{ course.description|linebreaksbr|default:"No description yet." }}</p>
+      {% if course.is_playlist %}
+      <div class="callout cyan">This is a full playlist. Choose a video from the list to play it here.</div>
+      {% endif %}
+      <div class="callout">
+        <strong>Copyright:</strong> all videos belong to the respected creator{% if course.instructor_name %} ({{ course.instructor_name }}){% endif %}. The content, music and images are the property of the owner. Needs Of Nerds does not own this material.
+      </div>
+      <div class="divider"></div>
+      <div class="btn-row">
+        <a class="btn btn-ghost" href="{% url 'coursevideo:list' %}">← Back to courses</a>
+        <form method="post" action="{% url 'coursevideo:toggle_save' course.pk %}">
+          {% csrf_token %}
+          <button class="btn btn-primary" type="submit">{% if saved %}★ Remove from saved{% else %}☆ Save course{% endif %}</button>
+        </form>
+      </div>
+    </article>
+  </div>
+
+  <aside style="display: flex; flex-direction: column; gap: 18px;">
+    <article class="card flat">
+      <h3>Course details</h3>
+      <div class="list">
+        <div class="list-row"><span class="dot">▤</span><div class="grow"><strong>Category</strong><small>{{ course.category_label }}</small></div></div>
+        <div class="list-row"><span class="dot">▶</span><div class="grow"><strong>Type</strong><small>{{ course.get_content_type_display }}</small></div></div>
+        <div class="list-row"><span class="dot">◉</span><div class="grow"><strong>Instructor</strong><small>{{ course.instructor_name|default:"Not given" }}</small></div></div>
+        <div class="list-row"><span class="dot">◔</span><div class="grow"><strong>Added</strong><small>{{ course.created_at|date:"M j, Y" }}</small></div></div>
+      </div>
+      {% if request.user.is_staff %}
+      <a class="btn btn-ghost btn-block btn-sm mt-2" href="{% url 'coursevideo:manage_edit' course.pk %}">Edit this course</a>
+      {% endif %}
+    </article>
+
+    {% if related %}
+    <article class="card flat">
+      <h3>More in {{ course.category_label }}</h3>
+      <div class="list">
+        {% for item in related %}
+        <a class="nav-course" href="{% url 'coursevideo:detail' item.pk %}"><b>▶</b> {{ item.title|truncatechars:32 }}</a>
+        {% endfor %}
+      </div>
+    </article>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

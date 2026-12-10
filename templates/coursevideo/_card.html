@@ -1,0 +1,25 @@
+<article class="card video-card">
+  <a class="video-thumb" href="{% url 'coursevideo:detail' course.pk %}">
+    {% include "coursevideo/_thumb.html" with course=course %}
+    <span class="video-play">▶</span>
+  </a>
+  <div class="video-body">
+    <div class="video-tags">
+      <span class="tag">{{ course.category_label }}</span>
+      <span class="tag cyan">{{ course.type_label }}</span>
+      {% if course.is_featured %}<span class="tag green">Featured</span>{% endif %}
+      {% if not course.is_published %}<span class="tag muted">Unpublished</span>{% endif %}
+    </div>
+    <h3><a href="{% url 'coursevideo:detail' course.pk %}">{{ course.title }}</a></h3>
+    <p class="desc">{{ course.description|truncatewords:18|default:"No description yet." }}</p>
+    {% if course.instructor_name %}<small class="video-instructor">◉ {{ course.instructor_name }}</small>{% endif %}
+    <div class="foot">
+      <a class="btn btn-primary btn-sm" href="{% url 'coursevideo:detail' course.pk %}">Watch Course →</a>
+      <form method="post" action="{% url 'coursevideo:toggle_save' course.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="detail">
+        <button class="btn btn-ghost btn-sm" type="submit">{% if course.pk in saved_ids %}★ Saved{% else %}☆ Save{% endif %}</button>
+      </form>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,8 @@
+{% if course.has_thumbnail %}
+<img class="video-thumb-img" src="{{ course.thumbnail_url }}" alt="{{ course.title }} thumbnail" loading="lazy">
+{% else %}
+<span class="video-thumb-fallback">
+  <b>▶</b>
+  <span>{{ course.type_label }}</span>
+</span>
+{% endif %}

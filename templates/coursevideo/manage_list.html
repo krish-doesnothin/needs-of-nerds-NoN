@@ -1,0 +1,49 @@
+{% extends "base_app.html" %}
+{% block title %}Manage course videos — Needs Of Nerds{% endblock %}
+{% block page_title %}Manage course videos{% endblock %}
+{% block page_sub %}{{ total }} course{{ total|pluralize }} in the library. Add, edit, publish or delete.{% endblock %}
+
+{% block topbar_actions %}
+<a class="btn btn-primary btn-sm" href="{% url 'coursevideo:manage_create' %}">+ Add course</a>
+{% endblock %}
+
+{% block content %}
+<article class="card">
+  <div class="card-title">
+    <h2>All courses</h2>
+    <a class="card-link" href="{% url 'coursevideo:list' %}">Open student view →</a>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Course</th><th>Category</th><th>Type</th><th>Published</th><th>Featured</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        {% for course in courses %}
+        <tr>
+          <td><strong>{{ course.title }}</strong><br><small class="muted">{{ course.instructor_name|default:"No instructor" }}</small></td>
+          <td>{{ course.category_label }}</td>
+          <td>{{ course.type_label }}</td>
+          <td><span class="tag {% if course.is_published %}green{% else %}muted{% endif %}">{% if course.is_published %}Live{% else %}Hidden{% endif %}</span></td>
+          <td>{% if course.is_featured %}<span class="tag">★</span>{% else %}<span class="muted">—</span>{% endif %}</td>
+          <td>
+            <div class="btn-row">
+              <a class="btn btn-ghost btn-sm" href="{% url 'coursevideo:manage_edit' course.pk %}">Edit</a>
+              {% if course.is_playlist %}
+              <form method="post" action="{% url 'coursevideo:manage_refresh' course.pk %}">
+                {% csrf_token %}
+                <button class="btn btn-ghost btn-sm" type="submit">Reload videos</button>
+              </form>
+              {% endif %}
+              <a class="btn btn-ghost btn-sm" href="{% url 'coursevideo:manage_delete' course.pk %}">Delete</a>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="muted">No courses yet. Use “Add course” to add the first one.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</article>
+{% endblock %}

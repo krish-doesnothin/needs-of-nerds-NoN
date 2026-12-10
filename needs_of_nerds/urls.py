@@ -10,4 +10,5 @@ urlpatterns = [
     path("handbook/", include("handbook.urls")),
     path("dashboard/", include("dashboard.urls")),
     path("projects/", include("projects.urls")),
+    path("course-video/", include("coursevideo.urls")),
 ]

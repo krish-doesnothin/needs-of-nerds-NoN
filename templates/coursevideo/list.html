@@ -1,0 +1,111 @@
+{% extends "base_app.html" %}
+{% block title %}Course Video — Needs Of Nerds{% endblock %}
+{% block page_title %}Course Video{% endblock %}
+{% block page_sub %}Full playlists and single video lessons, picked for programmers.{% endblock %}
+
+{% block topbar_actions %}
+{% if request.user.is_staff %}
+<a class="btn btn-primary btn-sm" href="{% url 'coursevideo:manage_create' %}">+ Add course</a>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<form class="filter-bar" method="get" action="{% url 'coursevideo:list' %}">
+  <input class="input" type="search" name="q" value="{{ query }}" placeholder="Search course, language or instructor…">
+  <select name="category">
+    <option value="">All categories</option>
+    {% for key, label in categories %}
+    <option value="{{ key }}" {% if active_category == key %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <select name="type">
+    <option value="">All types</option>
+    <option value="playlist" {% if active_type == 'playlist' %}selected{% endif %}>Playlists</option>
+    <option value="video" {% if active_type == 'video' %}selected{% endif %}>Individual videos</option>
+  </select>
+  <label class="small muted flex" style="gap: 6px;">
+    <input type="checkbox" name="saved" value="1" {% if saved_only %}checked{% endif %}> Saved only
+  </label>
+  <button class="btn btn-primary btn-sm" type="submit">Search</button>
+  <a class="btn btn-ghost btn-sm" href="{% url 'coursevideo:list' %}">Clear</a>
+</form>
+
+{% if featured %}
+<div class="section-heading" style="margin-top: 0;">
+  <h2>★ Featured courses</h2><span class="line"></span><span class="small muted">Chosen by the admin</span>
+</div>
+<div class="grid three" style="margin-top: 14px;">
+  {% for course in featured %}
+  <article class="card video-card featured">
+    <a class="video-thumb" href="{% url 'coursevideo:detail' course.pk %}">
+      {% include "coursevideo/_thumb.html" with course=course %}
+      <span class="video-play">▶</span>
+    </a>
+    <div class="video-body">
+      <div class="video-tags">
+        <span class="tag">{{ course.category_label }}</span>
+        <span class="tag cyan">{{ course.type_label }}</span>
+        <span class="tag green">Featured</span>
+      </div>
+      <h3><a href="{% url 'coursevideo:detail' course.pk %}">{{ course.title }}</a></h3>
+      <p class="desc">{{ course.description|truncatewords:18 }}</p>
+      {% if course.instructor_name %}<small class="video-instructor">◉ {{ course.instructor_name }}</small>{% endif %}
+      <div class="foot">
+        <a class="btn btn-primary btn-sm" href="{% url 'coursevideo:detail' course.pk %}">Watch Course →</a>
+        <form method="post" action="{% url 'coursevideo:toggle_save' course.pk %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="detail">
+          <button class="btn btn-ghost btn-sm" type="submit">{% if course.pk in saved_ids %}★ Saved{% else %}☆ Save{% endif %}</button>
+        </form>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if playlists %}
+<div class="section-heading" style="margin-top: {% if featured %}30px{% else %}0{% endif %};">
+  <h2>Complete courses</h2><span class="line"></span><span class="small muted">{{ playlists|length }} playlist{{ playlists|length|pluralize }}</span>
+</div>
+<div class="grid three" style="margin-top: 14px;">
+  {% for course in playlists %}
+  {% include "coursevideo/_card.html" with course=course saved_ids=saved_ids %}
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if videos %}
+<div class="section-heading" style="margin-top: {% if featured or playlists %}30px{% else %}0{% endif %};">
+  <h2>Individual videos</h2><span class="line"></span><span class="small muted">{{ videos|length }} video{{ videos|length|pluralize }}</span>
+</div>
+<div class="grid three" style="margin-top: 14px;">
+  {% for course in videos %}
+  {% include "coursevideo/_card.html" with course=course saved_ids=saved_ids %}
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if featured or playlists or videos %}
+<p class="small muted copyright-note" style="margin-top: 26px;">
+  © All course videos belong to their respected creators. Every video, title and thumbnail is the property of its owner. All rights are reserved by the original owners. Needs Of Nerds only collects public YouTube links and claims no ownership.
+</p>
+{% endif %}
+
+{% if not featured and not playlists and not videos %}
+<div class="card center" style="padding: 46px 24px;">
+  <div class="empty-icon">▶</div>
+  {% if query or active_category or active_type or saved_only %}
+  <h2>No courses matched that search</h2>
+  <p class="muted">Try a different word, category or content type.</p>
+  <a class="btn btn-ghost" href="{% url 'coursevideo:list' %}">Reset filters</a>
+  {% else %}
+  <h2>No courses available yet. Check back soon!</h2>
+  <p class="muted">The admin is adding video courses for you.</p>
+  {% if request.user.is_staff %}
+  <a class="btn btn-primary" href="{% url 'coursevideo:manage_create' %}">+ Add the first course</a>
+  {% endif %}
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

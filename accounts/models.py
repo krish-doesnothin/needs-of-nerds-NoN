@@ -14,6 +14,29 @@ LEVELS = [
 
 
 class Profile(models.Model):
+    # Ready-made profile pictures. The value is the picture itself, so the
+    # template can show it without any extra file or lookup.
+    AVATARS = [
+        ("🐍", "Python snake"),
+        ("🦊", "Fox"),
+        ("🐼", "Panda"),
+        ("🐧", "Penguin"),
+        ("🦉", "Owl"),
+        ("🐳", "Whale"),
+        ("🚀", "Rocket"),
+        ("🤖", "Robot"),
+        ("👾", "Space alien"),
+        ("🧠", "Big brain"),
+        ("⚡", "Fast coder"),
+        ("🔥", "On fire"),
+        ("🌙", "Night owl"),
+        ("🎯", "Focused"),
+        ("🎮", "Gamer"),
+        ("☕", "Coffee coder"),
+        ("🧩", "Problem solver"),
+        ("💡", "Idea maker"),
+    ]
+
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="profile"
     )
@@ -21,6 +44,12 @@ class Profile(models.Model):
     bio = models.CharField(max_length=240, blank=True)
     country = models.CharField(max_length=60, blank=True)
     favourite_language = models.CharField(max_length=40, blank=True)
+    avatar = models.CharField(
+        max_length=8,
+        blank=True,
+        choices=AVATARS,
+        help_text="Pick a profile picture. Leave it empty to show your initials.",
+    )
     xp = models.PositiveIntegerField(default=0)
     streak = models.PositiveIntegerField(default=0)
     last_active = models.DateField(null=True, blank=True)
@@ -35,6 +64,10 @@ class Profile(models.Model):
     @property
     def name(self):
         return self.display_name or self.user.get_full_name() or self.user.username
+
+    @property
+    def has_avatar(self):
+        return bool(self.avatar)
 
     @property
     def initials(self):

@@ -49,6 +49,7 @@ class ProfileAdmin(admin.ModelAdmin):
                 "fields": (
                     "user",
                     "display_name",
+                    "avatar",
                     "bio",
                     "country",
                     "favourite_language",
@@ -116,6 +117,7 @@ class ProfileInline(admin.StackedInline):
     readonly_fields = ("created_at",)
     fields = (
         "display_name",
+        "avatar",
         "bio",
         "country",
         "favourite_language",
