@@ -1,0 +1,5 @@
+<nav class="ex-lang-nav" aria-label="Languages">
+  {% for item in languages %}
+  <a href="{{ item.get_absolute_url }}" {% if item.id == language.id %}class="active"{% endif %}>{{ item.name }}</a>
+  {% endfor %}
+</nav>

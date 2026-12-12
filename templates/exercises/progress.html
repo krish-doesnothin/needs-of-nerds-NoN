@@ -1,0 +1,71 @@
+{% extends "base_app.html" %}
+{% block title %}Exercise progress — Needs Of Nerds{% endblock %}
+{% block page_title %}Exercise Progress{% endblock %}
+{% block page_sub %}{{ summary.attempted }}/{{ summary.questions }} exercises attempted · {{ summary.percent }}% overall{% endblock %}
+
+{% block topbar_actions %}
+<a class="btn btn-ghost btn-sm" href="{% url 'exercises:arena' %}">Exercise Arena</a>
+{% endblock %}
+
+{% block content %}
+<div class="grid three" style="margin-bottom: 18px;">
+  <div class="card stat-card">
+    <span class="stat-icon">✎</span>
+    <div><div class="value">{{ summary.attempted }}</div><div class="label">Exercises attempted</div></div>
+  </div>
+  <div class="card stat-card">
+    <span class="stat-icon" style="background: rgba(56,230,160,.14); border-color: rgba(56,230,160,.3);">✓</span>
+    <div><div class="value">{{ summary.correct }}</div><div class="label">Correct answers</div></div>
+  </div>
+  <div class="card stat-card">
+    <span class="stat-icon" style="background: rgba(54,217,255,.14); border-color: rgba(54,217,255,.3);">%</span>
+    <div><div class="value">{{ summary.percent }}%</div><div class="label">Overall progress</div></div>
+  </div>
+</div>
+
+<div class="grid side">
+  <div>
+    <article class="card">
+      <div class="card-title"><h2>Progress by language</h2><span class="small muted">{{ cards|length }} languages</span></div>
+      {% for card in cards %}
+      <div class="list-row" style="align-items: flex-start;">
+        <span class="lang-icon" style="width: 38px; height: 38px; flex-basis: 38px; font-size: .74rem; border-color: {{ card.language.accent }}66; background: {{ card.language.accent }}22;">{{ card.language.icon }}</span>
+        <div class="grow">
+          <strong>{{ card.language.name }}</strong>
+          <small>{{ card.attempted }}/{{ card.questions }} attempted · {{ card.correct }} correct · {{ card.completed }}/{{ card.categories }} categories complete</small>
+          <div class="bar thin mt-1"><span style="width: {{ card.percent }}%"></span></div>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="{{ card.language.get_absolute_url }}">Practice</a>
+      </div>
+      {% empty %}
+      <p class="muted">No languages are active yet.</p>
+      {% endfor %}
+    </article>
+  </div>
+
+  <aside style="display: flex; flex-direction: column; gap: 18px;">
+    <article class="card">
+      <div class="card-title"><h3>Recent attempts</h3></div>
+      <div class="list">
+        {% for row in recent %}
+        <div class="list-row" style="padding: 8px 0;">
+          <span class="dot">{% if row.is_correct %}✓{% else %}·{% endif %}</span>
+          <div class="grow">
+            <strong style="font-size: .82rem;">{{ row.question.title|truncatechars:46 }}</strong>
+            <small>{{ row.question.category.language.name }} · {{ row.question.category.name }} · {{ row.updated_at|date:"M j, H:i" }}</small>
+          </div>
+          <span class="tag {% if row.is_correct %}green{% else %}muted{% endif %}">{% if row.is_correct %}Correct{% else %}Retry{% endif %}</span>
+        </div>
+        {% empty %}
+        <p class="small muted" style="margin-bottom: 0;">No attempts yet. Open the arena and answer your first question.</p>
+        {% endfor %}
+      </div>
+    </article>
+    <article class="card flat">
+      <h3>XP</h3>
+      <p class="small muted" style="margin-bottom: 0;">A correct answer gives 10 XP one time. Level progress shows on your dashboard and profile.</p>
+      <a class="btn btn-ghost btn-sm btn-block mt-2" href="{% url 'dashboard:home' %}">Open dashboard</a>
+    </article>
+  </aside>
+</div>
+{% endblock %}

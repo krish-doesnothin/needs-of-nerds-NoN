@@ -8,6 +8,7 @@ XP = {
     "chapter": 25,
     "quiz_pass": 20,
     "quiz_perfect": 15,
+    "exercise": 10,
 }
 
 

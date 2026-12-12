@@ -1,0 +1,9 @@
+<div class="ex-sidebar card flat">
+  <span class="nav-label">Categories</span>
+  {% for item in sidebar %}
+  <a class="ex-side-link {% if item.category.id == category.id %}active{% endif %}" href="{{ item.category.get_absolute_url }}">
+    <span>{{ item.category.name }}</span>
+    <span class="small muted">{{ item.data.attempted }}/{{ item.data.total }}</span>
+  </a>
+  {% endfor %}
+</div>

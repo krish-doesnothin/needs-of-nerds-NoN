@@ -1,0 +1,129 @@
+{% extends "base_app.html" %}
+{% load exercise_tags %}
+{% block title %}{{ category.name }} exercises — {{ language.name }}{% endblock %}
+{% block page_title %}{{ language.name }} · {{ category.name }}{% endblock %}
+{% block page_sub %}{{ total }} exercise{{ total|pluralize }} · {{ attempted }}/{{ total }} attempted{% endblock %}
+
+{% block topbar_actions %}
+<a class="btn btn-ghost btn-sm" href="{{ language.get_absolute_url }}">← All categories</a>
+{% endblock %}
+
+{% block content %}
+{% include "exercises/includes/language_nav.html" %}
+
+<div class="ex-layout">
+  {% include "exercises/includes/category_sidebar.html" %}
+
+  <div>
+    <article class="card" style="margin-bottom: 18px;">
+      <div class="flex-between">
+        <div>
+          <span class="eyebrow">Category</span>
+          <h2 style="margin: 0;">{{ category.name }}</h2>
+          {% if category.description %}<p class="small muted" style="margin: 6px 0 0;">{{ category.description }}</p>{% endif %}
+        </div>
+        <div class="btn-row">
+          {% if previous_category %}<a class="btn btn-ghost btn-sm" href="{{ previous_category.get_absolute_url }}">← Previous</a>{% endif %}
+          {% if next_category %}<a class="btn btn-ghost btn-sm" href="{{ next_category.get_absolute_url }}">Next →</a>{% endif %}
+        </div>
+      </div>
+
+      <div class="bar mt-2"><span style="width: {{ percent_done }}%"></span></div>
+      <div class="bar-label">
+        <span>{{ attempted }}/{{ total }} Attempted</span>
+        <span>{{ percent_done }}%</span>
+      </div>
+
+      {% if unlocked %}
+      <div class="callout cyan" style="margin-bottom: 0;">
+        <h4>All solutions unlocked</h4>
+        Congratulations! You attempted every question in this category.
+        <div class="btn-row mt-1">
+          <a class="btn btn-cyan btn-sm" href="{% url 'exercises:solutions' language.slug category.slug %}">VIEW ALL SOLUTIONS</a>
+        </div>
+      </div>
+      {% else %}
+      <p class="small muted" style="margin: 8px 0 0;">
+        Solutions are locked. Attempt all {{ total }} questions in this category to unlock them.
+      </p>
+      {% endif %}
+    </article>
+
+    <div class="tabs">
+      {% for key, label in difficulties %}
+      <a class="tab {% if difficulty == key %}active{% endif %}" href="{{ category.get_absolute_url }}?difficulty={{ key }}">{{ label }}</a>
+      {% endfor %}
+    </div>
+
+    {% for question in questions %}
+    <article class="q-card">
+      <div class="q-head">
+        <span class="chapter-num">{{ forloop.counter }}</span>
+        <div class="grow">
+          <span class="small muted">Question {{ forloop.counter }} of {{ questions|length }} · {{ question.get_question_type_display }}</span>
+          <h3 style="margin: 2px 0 0;">{{ question.title }}</h3>
+        </div>
+        <span class="tag {{ question.difficulty_class }}">{{ question.get_difficulty_display }}</span>
+        {% with attempt=attempts|get_item:question.id %}
+        {% if attempt %}
+        <span class="tag {% if attempt.is_correct %}green{% else %}muted{% endif %}">{% if attempt.is_correct %}Correct{% else %}Attempted{% endif %}</span>
+        {% endif %}
+        {% endwith %}
+      </div>
+
+      <p class="q-text">{{ question.question_text|linebreaksbr }}</p>
+      {% if question.code %}<pre class="code">{{ question.code }}</pre>{% endif %}
+
+      {% with attempt=attempts|get_item:question.id %}
+      {% if attempt %}
+      <div class="callout {% if attempt.is_correct %}cyan{% else %}warn{% endif %} small">
+        <h4>Your last answer</h4>
+        <div class="mono" style="white-space: pre-wrap;">{{ attempt.answer_display }}</div>
+      </div>
+      {% endif %}
+      {% endwith %}
+
+      <form method="post" action="{% url 'exercises:answer' language.slug category.slug %}">
+        {% csrf_token %}
+        <input type="hidden" name="question_id" value="{{ question.id }}">
+        <input type="hidden" name="difficulty" value="{{ difficulty }}">
+
+        {% if question.is_mcq %}
+          {% for option in question.options %}
+          <label class="option">
+            <input type="radio" name="answer" value="{{ forloop.counter0 }}" required>
+            <span>{{ option }}</span>
+          </label>
+          {% endfor %}
+        {% elif question.question_type == "write" or question.question_type == "complete_code" or question.question_type == "debug" %}
+          <label class="field">
+            <span class="small muted">Your code</span>
+            <textarea name="code_submission" rows="8" placeholder="Write your code here…"></textarea>
+          </label>
+        {% else %}
+          <label class="field">
+            <span class="small muted">Your answer</span>
+            <input class="input" type="text" name="answer" placeholder="Type your answer here…" required>
+          </label>
+        {% endif %}
+
+        <button class="btn btn-primary btn-sm" type="submit">{% if question.id in attempts %}Update answer{% else %}Submit answer{% endif %}</button>
+      </form>
+    </article>
+    {% empty %}
+    <div class="card center">
+      <div class="empty-icon">?</div>
+      <h3>No questions for this filter</h3>
+      <p class="muted">There are no {{ difficulty }} questions in this category yet.</p>
+      <a class="btn btn-ghost btn-sm" href="{{ category.get_absolute_url }}">Show all questions</a>
+    </div>
+    {% endfor %}
+
+    <div class="card flex-between">
+      {% if previous_category %}<a class="btn btn-ghost btn-sm" href="{{ previous_category.get_absolute_url }}">← {{ previous_category.name }}</a>{% else %}<span></span>{% endif %}
+      {% if unlocked %}<a class="btn btn-cyan btn-sm" href="{% url 'exercises:solutions' language.slug category.slug %}">VIEW ALL SOLUTIONS</a>{% endif %}
+      {% if next_category %}<a class="btn btn-primary btn-sm" href="{{ next_category.get_absolute_url }}">{{ next_category.name }} →</a>{% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

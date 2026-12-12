@@ -1,0 +1,51 @@
+{% extends "base_app.html" %}
+{% block title %}Exercise Arena — Needs Of Nerds{% endblock %}
+{% block page_title %}Exercise Arena{% endblock %}
+{% block page_sub %}Practice {{ cards|length }} programming languages with real questions and simple solutions.{% endblock %}
+
+{% block topbar_actions %}
+<a class="btn btn-ghost btn-sm" href="{% url 'exercises:progress' %}">My progress</a>
+{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <span class="eyebrow">Practice</span>
+    <h2>Pick a language and start solving</h2>
+    <p>Answer the questions one by one. Your work is saved in your account. Solutions unlock after you attempt every question in a category.</p>
+  </div>
+  <span class="pill cyan">{{ totals.attempted }}/{{ totals.questions }} attempted</span>
+</div>
+
+<div class="grid three">
+  {% for card in cards %}
+  <article class="card course-card">
+    <div class="top">
+      <span class="lang-icon" style="border-color: {{ card.language.accent }}66; background: {{ card.language.accent }}22;">{{ card.language.icon }}</span>
+      <div class="grow">
+        <h3>{{ card.language.name }}</h3>
+        <small class="muted">{{ card.categories }} categories · {{ card.questions }} exercises</small>
+      </div>
+    </div>
+    <p class="desc">{{ card.language.description|default:"Practice questions, from easy to hard." }}</p>
+    <div class="bar thin"><span style="width: {{ card.percent }}%"></span></div>
+    <div class="bar-label">
+      <span>{{ card.attempted }}/{{ card.questions }} attempted</span>
+      <span>{{ card.percent }}%</span>
+    </div>
+    <div class="foot">
+      <a class="btn btn-primary btn-sm" href="{{ card.language.get_absolute_url }}">Start practicing →</a>
+      {% if card.attempted %}<span class="tag green">In progress</span>{% endif %}
+    </div>
+  </article>
+  {% empty %}
+  <div class="card center" style="padding: 46px 24px;">
+    <div class="empty-icon">✎</div>
+    <h2>No exercises yet</h2>
+    <p class="muted">The admin is adding the exercise question bank.</p>
+  </div>
+  {% endfor %}
+</div>
+
+<p class="small muted mt-3" style="margin-bottom: 0;">Every answer is checked on the server. Wrong answers still count as an attempt, so you can unlock solutions and learn from them.</p>
+{% endblock %}

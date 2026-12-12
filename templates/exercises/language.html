@@ -1,0 +1,72 @@
+{% extends "base_app.html" %}
+{% block title %}{{ language.name }} exercises — Needs Of Nerds{% endblock %}
+{% block page_title %}{{ language.name }} Exercises{% endblock %}
+{% block page_sub %}{{ rows|length }} categories · {{ exercise_total }} exercises · {{ done_percent }}% done{% endblock %}
+
+{% block topbar_actions %}
+<a class="btn btn-ghost btn-sm" href="{% url 'exercises:arena' %}">← Exercise Arena</a>
+{% endblock %}
+
+{% block content %}
+{% include "exercises/includes/language_nav.html" %}
+
+<form class="filter-bar" method="get" action="{{ language.get_absolute_url }}">
+  <input class="input" type="search" name="search" value="{{ search }}" placeholder="Filter categories (e.g. heading, table, form, etc.)">
+  <button class="btn btn-primary btn-sm" type="submit">Search</button>
+  {% if search %}<a class="btn btn-ghost btn-sm" href="{{ language.get_absolute_url }}">Clear</a>{% endif %}
+  <span class="pill cyan" style="margin-left: auto;">{{ done_total }}/{{ exercise_total }} DONE</span>
+</form>
+
+<div class="grid side">
+  <div>
+    <div class="section-heading" style="margin-top: 0;">
+      <h2>{% if search %}Results for “{{ search }}”{% else %}All categories{% endif %}</h2>
+      <span class="line"></span>
+      <span class="small muted">{{ rows|length }} categor{{ rows|length|pluralize:"y,ies" }}</span>
+    </div>
+
+    {% for row in rows %}
+    <article class="cat-card {% if row.done %}done{% endif %}">
+      <div class="cat-main">
+        <h3>{{ row.category.name }}</h3>
+        <small class="muted">{{ row.total }} exercise{{ row.total|pluralize }}</small>
+      </div>
+      <div class="cat-progress">
+        <span class="small {% if row.done %}done-text{% endif %}">{{ row.attempted }}/{{ row.total }} Completed</span>
+        <div class="bar thin"><span style="width: {{ row.percent }}%"></span></div>
+      </div>
+      {% if row.done %}<span class="tag green">Completed ✓</span>{% elif row.attempted %}<span class="tag intermediate">In progress</span>{% else %}<span class="tag muted">New</span>{% endif %}
+      <a class="btn btn-ghost btn-sm" href="{{ row.category.get_absolute_url }}">Open</a>
+    </article>
+    {% empty %}
+    <div class="card center">
+      <h3>No categories matched that search</h3>
+      <p class="muted">Try another word, for example “loop” or “form”.</p>
+      <a class="btn btn-ghost btn-sm" href="{{ language.get_absolute_url }}">Show all categories</a>
+    </div>
+    {% endfor %}
+  </div>
+
+  <aside style="display: flex; flex-direction: column; gap: 18px;">
+    <article class="card">
+      <span class="eyebrow">Progress</span>
+      <h3>{{ language.name }} completion</h3>
+      <div class="bar"><span style="width: {{ done_percent }}%"></span></div>
+      <div class="bar-label">
+        <span>{{ done_total }}/{{ exercise_total }} done</span>
+        <span>{{ completed_categories }}/{{ rows|length }} categories</span>
+      </div>
+      <p class="small muted" style="margin-bottom: 0;">A category counts as complete when you attempt every question in it.</p>
+    </article>
+    <article class="card flat">
+      <h3>How it works</h3>
+      <ul class="small muted" style="padding-left: 18px; margin: 0;">
+        <li>Open a category and answer the questions.</li>
+        <li>Every answer is saved. You can change it later.</li>
+        <li>Solutions unlock when all questions are attempted.</li>
+        <li>Correct answers give XP.</li>
+      </ul>
+    </article>
+  </aside>
+</div>
+{% endblock %}

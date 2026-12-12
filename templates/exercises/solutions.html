@@ -1,0 +1,65 @@
+{% extends "base_app.html" %}
+{% block title %}Solutions — {{ category.name }} · {{ language.name }}{% endblock %}
+{% block page_title %}{{ language.name }} · {{ category.name }} Solutions{% endblock %}
+{% block page_sub %}All {{ total }} questions attempted · solutions unlocked{% endblock %}
+
+{% block topbar_actions %}
+<a class="btn btn-ghost btn-sm" href="{{ category.get_absolute_url }}">← Back to exercises</a>
+{% endblock %}
+
+{% block content %}
+{% include "exercises/includes/language_nav.html" %}
+
+<div class="callout cyan">
+  <h4>Solved</h4>
+  You attempted all {{ total }} questions in {{ category.name }}. Read each answer, then try to explain it in your own words.
+</div>
+
+{% for row in rows %}
+<article class="q-card">
+  <div class="q-head">
+    <span class="chapter-num">{{ forloop.counter }}</span>
+    <div class="grow">
+      <span class="small muted">Question {{ forloop.counter }} of {{ total }} · {{ row.question.get_question_type_display }}</span>
+      <h3 style="margin: 2px 0 0;">{{ row.question.title }}</h3>
+    </div>
+    <span class="tag {{ row.question.difficulty_class }}">{{ row.question.get_difficulty_display }}</span>
+  </div>
+
+  <p class="q-text">{{ row.question.question_text|linebreaksbr }}</p>
+
+  {% if row.attempt %}
+  <div class="callout {% if row.attempt.is_correct %}cyan{% else %}warn{% endif %} small">
+    <h4>Your answer · {% if row.attempt.is_correct %}Correct{% else %}Incorrect{% endif %}</h4>
+    <div class="mono" style="white-space: pre-wrap;">{{ row.attempt.answer_display }}</div>
+  </div>
+  {% endif %}
+
+  <div class="solution-block">
+    <span class="eyebrow">Correct answer</span>
+    <div class="mono answer-box">{{ row.question.correct_display }}</div>
+  </div>
+
+  {% if row.question.solution_code %}
+  <div class="solution-block">
+    <span class="eyebrow">Code solution</span>
+    <pre class="code">{{ row.question.solution_code }}</pre>
+  </div>
+  {% endif %}
+
+  {% if row.question.expected_output %}
+  <div class="solution-block">
+    <span class="eyebrow">Expected output</span>
+    <div class="output-block">{{ row.question.expected_output }}</div>
+  </div>
+  {% endif %}
+
+  {% if row.question.explanation %}
+  <div class="solution-block">
+    <span class="eyebrow">Simple explanation</span>
+    <div class="solution-text">{{ row.question.explanation|linebreaks }}</div>
+  </div>
+  {% endif %}
+</article>
+{% endfor %}
+{% endblock %}
