@@ -1,11 +1,46 @@
 """Django settings for the Needs Of Nerds platform."""
+import os
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = "django-insecure-needs-of-nerds-development-key-change-in-production"
-DEBUG = True
-ALLOWED_HOSTS = ["127.0.0.1", "localhost", "testserver", "needsofnerds-git-main-mohommaddanish073-4039.vercel.app", "needsofnerds.vercel.app", "needsofnerds-fzlgsb0lw-mohommaddanish073-4039.vercel.app"]
+# True when the code runs on Vercel.
+ON_VERCEL = bool(os.environ.get("VERCEL"))
+
+SECRET_KEY = os.environ.get(
+    "DJANGO_SECRET_KEY",
+    "django-insecure-needs-of-nerds-development-key-change-in-production",
+)
+
+# DEBUG stays on for local work and turns off on Vercel. DJANGO_DEBUG can force it.
+_debug_env = os.environ.get("DJANGO_DEBUG")
+if _debug_env is None:
+    DEBUG = not ON_VERCEL
+else:
+    DEBUG = _debug_env.strip().lower() in {"1", "true", "yes", "on"}
+
+# ".vercel.app" matches every Vercel URL (production and preview).
+ALLOWED_HOSTS = ["127.0.0.1", "localhost", "testserver", ".vercel.app"]
+
+# The URL of this one deployment, given by Vercel itself.
+VERCEL_URL = os.environ.get("VERCEL_URL", "").strip()
+if VERCEL_URL:
+    ALLOWED_HOSTS.append(VERCEL_URL)
+
+ALLOWED_HOSTS += [
+    host.strip()
+    for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "").split(",")
+    if host.strip()
+]
+
+# Django needs the full origin of a Vercel site to accept form posts (login, admin).
+CSRF_TRUSTED_ORIGINS = ["https://*.vercel.app"]
+CSRF_TRUSTED_ORIGINS += [
+    origin.strip()
+    for origin in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",")
+    if origin.strip()
+]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -55,12 +90,28 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "needs_of_nerds.wsgi.application"
 
+# Local work uses SQLite. Set DATABASE_URL (for example a Postgres URL) to use a
+# hosted database, because the Vercel file system cannot store SQLite writes.
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
         "NAME": BASE_DIR / "db.sqlite3",
     }
 }
+
+DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
+if DATABASE_URL.startswith(("postgres://", "postgresql://")):
+    _db = urlparse(DATABASE_URL)
+    DATABASES["default"] = {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": _db.path.lstrip("/"),
+        "USER": unquote(_db.username or ""),
+        "PASSWORD": unquote(_db.password or ""),
+        "HOST": _db.hostname or "",
+        "PORT": str(_db.port or ""),
+        "CONN_MAX_AGE": 0,
+        "OPTIONS": {"sslmode": "require"},
+    }
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
