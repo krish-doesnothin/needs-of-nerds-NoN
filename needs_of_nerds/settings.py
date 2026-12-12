@@ -5,7 +5,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = "django-insecure-needs-of-nerds-development-key-change-in-production"
 DEBUG = True
-ALLOWED_HOSTS = ["127.0.0.1", "localhost", "testserver", "needsofnerds-fzlgsb0lw-mohommaddanish073-4039.vercel.app"]
+ALLOWED_HOSTS = ["127.0.0.1", "localhost", "testserver", "needsofnerds-git-main-mohommaddanish073-4039.vercel.app", "needsofnerds.vercel.app", "needsofnerds-fzlgsb0lw-mohommaddanish073-4039.vercel.app"]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
